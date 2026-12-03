@@ -1,0 +1,164 @@
+<!--
+Created using JS Bin
+http://jsbin.com
+
+Copyright (c) 2026 by anonymous (http://jsbin.com/xigerenoye/1/edit)
+
+Released under the MIT license: http://jsbin.mit-license.org
+-->
+<meta name="robots" content="noindex">
+<style id="jsbin-css">
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:#fff;color:#111;max-width:430px;margin:0 auto;padding-bottom:84px}
+body.dark{background:#111827;color:#F9FAFB}body.dark .hdr,body.dark .nav,body.dark .card{background:#111827;color:#F9FAFB;border-color:#1F2937}body.dark .sbox,body.dark .ccard,body.dark .banner,body.dark .scard,body.dark .inp,body.dark .cimg,body.dark .cat-box{background:#1F2937;color:#F9FAFB}body.dark .ctit,body.dark .ct,body.dark .tab.act,body.dark .p-row{color:#F9FAFB}
+.scr{display:none}.scr.act{display:block}.hdr{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;position:sticky;top:0;z-index:10}.ibtn{background:none;border:none;font-size:22px;cursor:pointer;color:inherit}.sbox{flex:1;height:42px;background:#F3F4F6;border-radius:12px;display:flex;align-items:center;padding:0 14px;gap:8px}.sbox input{border:none;background:transparent;width:100%;font-size:15px;outline:none;color:inherit}
+.cats{display:flex;gap:12px;padding:10px 16px 16px;overflow-x:auto}.citem{display:flex;flex-direction:column;align-items:center;width:82px;flex-shrink:0;cursor:pointer}.ccard{width:82px;height:82px;background:#F2F4F7;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:7px;border:2px solid transparent;font-size:40px}.citem.act .ccard{border-color:#188BF6;background:#EFF6FF}.ctit{font-size:13px;text-align:center;color:#1F2937}
+.banner{margin:0 16px 20px;background:#F3F4F6;border-radius:20px;padding:22px 18px;text-align:center}.btxt{font-size:16px;font-weight:500;margin-bottom:16px}.btn{width:100%;height:46px;background:#188BF6;color:#fff;border:none;border-radius:13px;font-size:15px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.tabs{display:flex;gap:20px;padding:0 16px 14px}.tab{background:none;border:none;font-size:23px;font-weight:700;color:#9CA3AF;cursor:pointer}.tab.act{color:#111}.pbox{padding:0 16px 16px;display:none}.pbox.act{display:block}.scard{background:#F3F4F6;border-radius:16px;padding:14px;margin-bottom:12px}
+.grid,.m-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}.card{border-radius:16px;overflow:hidden;border:1.5px solid #F3F4F6;cursor:pointer;background:#fff}.card.vip{border:2px solid #FACC15}.cimg{height:145px;background:#F3F4F6;display:flex;align-items:center;justify-content:center;font-size:48px}.cinf{padding:10px 12px}.cpr{font-size:16px;font-weight:700}.ct{font-size:14px;color:#374151;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:3px 0}.cm{font-size:12px;color:#9CA3AF}
+.ptit{font-size:22px;font-weight:700;padding:16px;display:flex;align-items:center;gap:12px}.fbox{padding:0 16px;display:flex;flex-direction:column;gap:12px}.inp{width:100%;height:46px;background:#F3F4F6;border:none;border-radius:13px;padding:0 14px;font-size:15px;outline:none;color:inherit}.prow{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #F3F4F6;font-size:14px}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px 20px}.cat-box{background:#F4F5F7;border-radius:16px;height:110px;padding:12px;position:relative;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}.cat-ico{position:absolute;right:8px;bottom:6px;font-size:36px}
+.p-head{display:flex;align-items:center;gap:16px;padding:18px 16px 14px}.p-ava{width:70px;height:70px;border-radius:50%;background:#E5E7EB;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700}.p-row{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;font-size:16px;cursor:pointer}
+.m-tile{border-radius:16px;padding:16px;color:#111;display:flex;flex-direction:column;gap:10px;cursor:pointer;font-size:15px;font-weight:500}.sw{width:46px;height:26px;background:#E5E7EB;border-radius:13px;position:relative}.sw::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;background:#6B7280;border-radius:50%}.sw.on{background:#188BF6}.sw.on::after{left:23px;background:#fff}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:70px;background:#fff;border-top:1px solid #F3F4F6;display:flex;justify-content:space-around;align-items:center;padding-bottom:6px;z-index:20}.nitem{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:4px;color:#8E8E93;font-size:11.5px;cursor:pointer}.nitem.act{color:#188BF6}
+
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<div id="s-home" class="scr act">
+  <div class="hdr"><button class="ibtn" onclick="go('cat')">🎛️</button><div class="sbox"><span>🔍</span><input id="q" placeholder="Напр: колодки на Камри" oninput="search()"></div><button class="ibtn" onclick="go('chat')">💬</button><button class="ibtn" onclick="go('prof')">👤</button></div>
+  <div class="cats">
+    <div class="citem" data-c="Мастера" onclick="fcat(this)"><div class="ccard">🔧</div><span class="ctit">Мастера / СТО</span></div>
+    <div class="citem" onclick="qfind('колодки на Камри')"><div class="ccard">⚙️</div><span class="ctit">Запчасти</span></div>
+    <div class="citem" data-c="Авто" onclick="fcat(this)"><div class="ccard">🚙</div><span class="ctit">Авто</span></div>
+    <div class="citem" data-c="Вакансии" onclick="fcat(this)"><div class="ccard">💼</div><span class="ctit">Работа</span></div>
+  </div>
+  <div id="pbox" class="pbox"></div>
+  <div id="ban" class="banner"><p class="btxt">Напишите «колодки на Камри» — покажем наличие и цены в магазинах Кавказа</p><button class="btn" onclick="qfind('колодки на Камри')">Найти колодки на Камри</button></div>
+  <div class="tabs"><button class="tab act" onclick="ftab(this,'fresh')">Свежие</button><button class="tab" onclick="ftab(this,'rec')">Мастера и СТО</button></div>
+  <div id="grid" class="grid"></div>
+</div>
+<div id="s-det" class="scr"><div class="ptit"><button class="ibtn" onclick="go('home')">← Назад</button></div><div id="dbody" style="padding:0 16px 24px"></div></div>
+<div id="s-add" class="scr">
+  <h2 class="ptit">Разместить на маркете</h2>
+  <div class="fbox">
+    <select id="ncat" class="inp"><option value="Мастера">🔧 Анкета мастера / СТО</option><option value="Запчасти">⚙️ Запчасть в магазин</option><option value="Вакансии">💼 Вакансия / Работа</option><option value="Авто">🚙 Продажа авто</option></select>
+    <input id="ntit" class="inp" placeholder="Название (напр. Колодки на Камри)">
+    <input id="npr" class="inp" placeholder="Цена (напр. 3 200 ₽)">
+    <input id="ncity" class="inp" placeholder="Город и адрес">
+    <input id="nauthor" class="inp" placeholder="Имя мастера / Магазин">
+    <input id="nphone" class="inp" type="tel" placeholder="Телефон (+7 928 ...)">
+    <input id="ndesc" class="inp" placeholder="Прайс-лист или описание">
+    <button class="btn" onclick="add()">Опубликовать</button>
+  </div>
+</div>
+<div id="s-cat" class="scr">
+  <div class="ptit"><button class="ibtn" onclick="go('home')">←</button><span>Каталог</span></div>
+  <div class="cat-grid">
+    <div class="cat-box" onclick="goCat(null)"><span>Все разделы</span><div>→</div></div>
+    <div class="cat-box" onclick="goCat('Мастера')"><span>Мастера и СТО</span><div class="cat-ico">🔧</div></div>
+    <div class="cat-box" onclick="qfind('колодки на Камри')"><span>Автомагазины</span><div class="cat-ico">⚙️</div></div>
+    <div class="cat-box" onclick="goCat('Авто')"><span>Авторынок</span><div class="cat-ico">🚙</div></div>
+    <div class="cat-box" onclick="goCat('Вакансии')"><span>Работа</span><div class="cat-ico">💼</div></div>
+  </div>
+</div>
+<div id="s-chat" class="scr"><h2 class="ptit">Общение</h2><div class="banner" style="text-align:left"><b>💬 Поддержка Кавказ Маркет</b><p style="font-size:14px;margin-top:6px">По вопросам добавления магазинов и СТО пишите администратору.</p></div></div>
+<div id="s-prof" class="scr">
+  <div class="p-head"><div class="p-ava" id="profAva">👤</div><div><div style="font-size:20px;font-weight:700" id="profName">Гость</div><div style="font-size:13px;color:#188BF6" id="profPhone">Зарегистрируйтесь ниже</div></div></div>
+  <div id="regFormBox" class="fbox" style="margin-bottom:16px"><div class="banner" style="margin:0;text-align:left;border:1.5px solid #188BF6"><div style="font-weight:700;margin-bottom:8px">📲 Регистрация клиента</div><input id="uName" class="inp" style="background:#fff;margin-bottom:8px" placeholder="Ваше имя"><input id="uCity" class="inp" style="background:#fff;margin-bottom:8px" placeholder="Город"><input id="uPhone" class="inp" type="tel" style="background:#fff;margin-bottom:10px" placeholder="Телефон (+7 928 ...)"><button class="btn" style="height:42px" onclick="regUser()">Зарегистрироваться</button></div></div>
+  <div class="p-row" onclick="go('menu')"><span>⚙️ Настройки и Меню</span><span>›</span></div>
+  <div class="p-row" onclick="toggleDark()"><span>🌙 Темная тема</span><div id="darkSw" class="sw"></div></div>
+</div>
+<div id="s-menu" class="scr">
+  <div class="ptit"><button class="ibtn" onclick="go('prof')">←</button><span>Меню</span></div>
+  <div class="m-grid"><div class="m-tile" style="background:#ECF7EE" onclick="go('prof')">👤<span>Личный кабинет</span></div><div class="m-tile" style="background:#F2F4F7" onclick="alert('Баланс: 110 ₽')">💳<span>110 ₽</span></div></div>
+  <div onclick="tapVer()" style="font-size:13px;color:#9CA3AF;padding:16px;cursor:pointer">Версия приложения 1.3.0</div>
+  <div id="adminWrap" class="fbox" style="display:none"><div class="banner" style="margin:0;text-align:left;border:1.5px solid #188BF6"><div style="font-weight:700;color:#188BF6;margin-bottom:8px">👑 Панель владельца</div><div id="adminLock"><input id="adminPin" type="password" class="inp" style="background:#fff;margin-bottom:10px" placeholder="PIN (7777)"><button class="btn" style="height:40px" onclick="unlockAdmin()">Войти</button></div><div id="adminPanel" style="display:none"><div style="font-weight:700;margin-bottom:6px">👥 Клиенты (<span id="uCnt">0</span>):</div><div id="usersList" style="background:#fff;color:#111;border-radius:12px;padding:8px 12px;margin-bottom:12px"></div><div style="font-weight:700;margin-bottom:6px">📋 Объявления (<span id="aCnt">0</span>):</div><div id="adsLogList" style="background:#fff;color:#111;border-radius:12px;padding:8px 12px;margin-bottom:12px"></div><button class="btn" style="height:38px;background:#EF4444" onclick="logoutAdmin()">Выйти</button></div></div></div>
+</div>
+<nav class="nav">
+  <button class="nitem act" data-t="home" onclick="go('home')"><span style="font-size:20px">🏠</span><span>Главная</span></button>
+  <button class="nitem" data-t="cat" onclick="go('cat')"><span style="font-size:20px">🎛️</span><span>Каталог</span></button>
+  <button class="nitem" data-t="add" onclick="go('add')"><span style="font-size:20px">➕</span><span>Добавить</span></button>
+  <button class="nitem" data-t="chat" onclick="go('chat')"><span style="font-size:20px">💬</span><span>Общение</span></button>
+  <button class="nitem" data-t="prof" onclick="go('prof')"><span style="font-size:20px">👤</span><span>Профиль</span></button>
+</nav>
+
+<script id="jsbin-javascript">
+let curCat=null,curTab='fresh',isAdmin=false,vTaps=0;
+const parts=[
+  {t:'Колодки передние Toyota Camry (Brembo)',s:'АвтоМаг «Кавказ-Запчасть»',c:'Грозный, ул. Маяковского, 14',p:'3 800 ₽',ph:'+79281002030',xy:'43.3178,45.6981'},
+  {t:'Колодки на Камри (оригинал Toyota)',s:'Японец АвтоЗапчасти',c:'Грозный, пр. Кадырова, 92',p:'5 200 ₽',ph:'+79284445566',xy:'43.3120,45.6910'},
+  {t:'Колодки Toyota Camry (TRW)',s:'Магазин «Лидер»',c:'Махачкала, пр. Акушинского, 88',p:'3 100 ₽',ph:'+79637771122',xy:'42.9831,47.5047'}
+];
+const data=[
+  {id:1,c:'Мастера',vip:1,rec:1,e:'🧑‍🔧',t:'Мастер-ходовик Руслан (СТО Авто-Про)',p:'Замена колодок 800 ₽',city:'Грозный · Старопромысловское ш., 21',author:'Руслан',phone:'+79280012233',xy:'43.3321,45.6612',d:'Опыт 12 лет. Ремонт ходовой любой сложности.',pr:[['Замена колодок','800 ₽'],['Замена шаровой','1 200 ₽'],['Диагностика ходовой','500 ₽']]},
+  {id:2,c:'Мастера',vip:1,rec:1,e:'⚡',t:'Автоэлектрик-диагност Ислам',p:'Диагностика 1 000 ₽',city:'Серноводское · ул. Центральная, 45',author:'Ислам',phone:'+79635554411',xy:'43.3145,45.1585',d:'Компьютерная диагностика, ремонт генераторов.',pr:[['Диагностика сканером','1 000 ₽'],['Ремонт генератора','от 2 500 ₽']]},
+  {id:3,c:'Авто',vip:0,rec:0,e:'🚘',t:'Toyota Camry 2.5 AT (2020)',p:'2 450 000 ₽',city:'Грозный · Сегодня',author:'AnzorGroz',phone:'+79287778899',xy:'43.3178,45.6981',d:'Отличное состояние, родной пробег.'}
+];
+const users=[{name:'Руслан',city:'Грозный',phone:'+79280012233',last:'В сети'}];
+
+function go(n){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('act'));document.getElementById('s-'+n).classList.add('act');document.querySelectorAll('.nitem').forEach(b=>b.classList.toggle('act',b.dataset.t===n||(n==='menu'&&b.dataset.t==='prof')));}
+function goCat(c){go('home');curCat=c;render();}
+function fcat(el){curCat=(curCat===el.dataset.c)?null:el.dataset.c;document.querySelectorAll('.citem').forEach(i=>i.classList.toggle('act',i.dataset.c===curCat));render();}
+function ftab(b,t){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('act'));b.classList.add('act');curTab=t;render();}
+function qfind(w){go('home');document.getElementById('q').value=w;search();}
+function toggleDark(){document.body.classList.toggle('dark');document.getElementById('darkSw').classList.toggle('on');}
+function tapVer(){vTaps++;if(vTaps>=3)document.getElementById('adminWrap').style.display='block';}
+
+function search(){
+  const raw=document.getElementById('q').value.trim().toLowerCase(),pb=document.getElementById('pbox'),bn=document.getElementById('ban');
+  if(raw.length>=2){
+    const words=raw.split(/\s+/).filter(w=>w.length>1&&w!=='на');
+    const m=parts.filter(x=>words.every(w=>(x.t+' '+x.c+' '+x.s).toLowerCase().includes(w)));
+    if(m.length){bn.style.display='none';pb.classList.add('act');pb.innerHTML='<div style="font-weight:700;margin-bottom:8px">Найдено в магазинах ('+m.length+'):</div>'+m.map(x=>'<div class="scard"><div style="display:flex;justify-content:space-between;font-weight:700"><span>🏪 '+x.s+'</span><span style="color:#188BF6">'+x.p+'</span></div><div style="font-size:14px;margin:4px 0"><b>'+x.t+'</b></div><div style="font-size:13px;color:#6B7280;margin-bottom:8px">📍 '+x.c+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><a class="btn" style="height:38px;font-size:13px" href="tel:'+x.ph+'">📞 Позвонить</a><a class="btn" style="height:38px;font-size:13px;background:#10B981" target="_blank" href="https://yandex.ru">🧭 По карте</a></div></div>').join('');}else pb.classList.remove('act');
+  }else{pb.classList.remove('act');bn.style.display='block';}
+  render();
+}
+
+function render(){
+  const v=document.getElementById('q').value.trim().toLowerCase();
+  const f=data.filter(x=>(!curCat||x.c===curCat)&&(!v||x.t.toLowerCase().includes(v)||x.city.toLowerCase().includes(v))&&(curTab==='fresh'||x.c==='Мастера'));
+  document.getElementById('grid').innerHTML=f.map(x=>'<div class="card '+(x.vip?'vip':'')+'" onclick="det('+x.id+')"><div class="cimg">'+x.e+'</div><div class="cinf"><div class="cpr">'+x.p+'</div><div class="ct">'+x.t+'</div><div class="cm">'+x.city+'</div></div></div>').join('');
+}
+
+function det(id){
+  const x=data.find(i=>i.id===id);if(!x)return;
+  const pr=x.pr?'<div style="font-weight:700;margin:14px 0 6px">📋 Прайс-лист:</div>'+x.pr.map(r=>'<div class="prow"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join(''):'';
+  document.getElementById('dbody').innerHTML='<div style="font-size:60px;text-align:center;background:#F3F4F6;border-radius:18px;padding:22px;margin-bottom:12px">'+x.e+'</div><div style="font-size:22px;font-weight:700">'+x.p+'</div><div style="font-size:17px;font-weight:600;margin:4px 0">'+x.t+'</div><div style="font-size:13px;color:#6B7280;margin-bottom:6px">📍 '+x.city+'</div><div style="font-size:14px;color:#188BF6;margin-bottom:10px">👤 <b>'+x.author+'</b> · '+x.phone+'</div><p style="font-size:14px">'+x.d+'</p>'+pr+'<a class="btn" style="margin-top:14px" href="tel:'+x.phone+'">📞 Позвонить</a><a class="btn" style="margin-top:8px;background:#10B981" target="_blank" href="https://yandex.ru'+(x.xy||'43.3178,45.6981')+'&rtt=auto">🧭 Поехать по карте</a>';
+  go('det');
+}
+
+function regUser(){
+  const name=document.getElementById('uName').value.trim(),city=document.getElementById('uCity').value.trim()||'Грозный',phone=document.getElementById('uPhone').value.trim();
+  if(!name||!phone)return alert('Введите имя и телефон');
+  document.getElementById('profName').innerText=name+' ('+city+')';
+  document.getElementById('profPhone').innerText=phone;
+  document.getElementById('profAva').innerText=name[0].toUpperCase();
+  document.getElementById('regFormBox').style.display='none';
+  users.unshift({name,city,phone,last:'Только что'});
+  alert('Вы зарегистрированы!');
+}
+
+function add(){
+  const c=document.getElementById('ncat').value,t=document.getElementById('ntit').value.trim(),p=document.getElementById('npr').value.trim(),city=document.getElementById('ncity').value.trim()||'Грозный',author=document.getElementById('nauthor').value.trim(),phone=document.getElementById('nphone').value.trim(),d=document.getElementById('ndesc').value.trim();
+  if(!t||!p||!author||!phone)return alert('Заполните все поля');
+  if(c==='Запчасти'){parts.unshift({t,s:author,c:city,p,ph:phone,xy:'43.3178,45.6981'});qfind(t.split(' ')[0]);return;}
+  data.unshift({id:Date.now(),c,vip:1,rec:1,e:c==='Мастера'?'🧑‍🔧':'🚘',t,p,city,author,phone,d:d||'Подробности по телефону.'});
+  users.unshift({name:author,city,phone,last:'Выложил: '+t});
+  render();go('home');
+}
+
+function unlockAdmin(){
+  if(document.getElementById('adminPin').value==='7777'){
+    document.getElementById('adminLock').style.display='none';
+    document.getElementById('adminPanel').style.display='block';
+    document.getElementById('uCnt').innerText=users.length;
+    document.getElementById('usersList').innerHTML=users.map(u=>'<div class="prow"><span><b>'+u.name+'</b> ('+u.phone+')</span><span style="font-size:12px">'+u.last+'</span></div>').join('');
+    document.getElementById('aCnt').innerText=data.length;
+    document.getElementById('adsLogList').innerHTML=data.map(a=>'<div class="prow"><span><b>'+a.t+'</b> ('+a.author+')</span></div>').join('');
+  }else alert('Неверный PIN');
+}
+function logoutAdmin(){document.getElementById('adminLock').style.display='block';document.getElementById('adminPanel').style.display='none';}
+render();
+
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"480c9d8468c44ad3bed3c74fbcc6d6f3","r":1,"spa":2}' crossorigin="anonymous"></script>
