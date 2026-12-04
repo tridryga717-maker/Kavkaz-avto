@@ -120,7 +120,7 @@ let tp='all',db=[
 {t:'srv',n:'Замена передних колодок',p:'800 ₽',s:'СТО Мастер • Серноводское',ph:'79280000004'}
 ];
 function openM(id){closeAll();document.getElementById(id).classList.add('open')}
-function closeAll(){document.querySelectorAll('.mdl').forEach(m=>m.classList.remove('open'))}
+function closeAll(){document.querySelectorAll('.mdl').forEach(m=>m.classList.remove('open'));auth.style.display='none'}
 function setT(x,el){tp=x;document.querySelectorAll('.tab').forEach(b=>b.classList.remove('act'));el.classList.add('act');go()}
 function go(){
 let w=q.value.toLowerCase().trim().split(' ');
@@ -168,7 +168,7 @@ go();
  <script>
  function openProfile(){
   let u=JSON.parse(localStorage.getItem('user')||'null');
-  closeAll();
+  closeAll(); auth.style.display='none';
   if(u){uName.innerText=u.n;uCont.innerText=u.c;uAva.innerText=u.n[0].toUpperCase();cab.classList.add('open')}
   else{step1.style.display='block';step2.style.display='none';auth.style.display='flex'}
  }
