@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>АвтоПоиск Кавказ</title>
+<style>
+:root{--bg:#fff;--sec:#f2f3f5;--txt:#111;--sub:#8e8e93;--brd:#ececec;--crd:#fff}
+body.dark{--bg:#121212;--sec:#1e1e1e;--txt:#f5f5f5;--sub:#9ca3af;--brd:#2c2c2c;--crd:#1a1a1a}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);padding-bottom:74px;max-width:480px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;padding:10px 16px;position:sticky;top:0;background:var(--bg);z-index:9}
+.ibtn{width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px}
+.srch{flex:1;display:flex;align-items:center;background:var(--sec);border-radius:12px;padding:7px 12px;gap:8px;height:36px}
+.srch input{border:none;background:none;width:100%;font-size:14px;color:var(--txt);outline:none}
+.cats,.strs{display:flex;gap:12px;padding:6px 16px 14px;overflow-x:auto;scrollbar-width:none}
+.cats::-webkit-scrollbar,.strs::-webkit-scrollbar{display:none}
+.cat{flex:0 0 72px;text-align:center;cursor:pointer}
+.cbox{width:72px;height:66px;background:var(--sec);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:5px}
+.cname,.slbl{font-size:11px;color:var(--txt)}
+.str{flex:0 0 66px;text-align:center;cursor:pointer;text-decoration:none}
+.sring{width:64px;height:64px;border-radius:50%;padding:2px;border:2px solid #3b82f6;margin-bottom:4px}
+.sring.add{border-color:var(--brd)}
+.sin{width:100%;height:100%;border-radius:50%;background:var(--sec);display:flex;align-items:center;justify-content:center;font-size:22px}
+.tabs{display:flex;gap:16px;padding:4px 16px 12px}
+.tab{font-size:20px;font-weight:700;color:var(--sub);cursor:pointer}
+.tab.act{color:var(--txt)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.card{background:var(--crd);border-radius:14px;overflow:hidden;border:1px solid var(--brd);display:flex;flex-direction:column;justify-content:space-between}
+.ctop{position:relative;height:120px;background:var(--sec);display:flex;align-items:center;justify-content:center;font-size:36px}
+.fav{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.25);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.fav.on{background:#fff;color:#ef4444}
+.cinf{padding:9px}
+.prc{font-size:16px;font-weight:700;margin-bottom:3px}
+.ttl{font-size:12.5px;line-height:1.25;margin-bottom:4px}
+.mta{font-size:11px;color:var(--sub);margin-bottom:2px}
+.sts{font-size:11px;color:#16a34a;font-weight:600;margin-bottom:8px}
+.btns{display:flex;gap:5px}
+.btn{flex:1;text-align:center;padding:6px 0;border-radius:8px;font-size:11.5px;font-weight:600;text-decoration:none}
+.call{background:#eff6ff;color:#2563eb}.wa{background:#f0fdf4;color:#16a34a}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:var(--bg);display:flex;justify-content:space-around;padding:8px 0 10px;border-top:1px solid var(--brd)}
+.nbtn{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--sub);font-size:10px;cursor:pointer}
+.nbtn.act{color:#2563eb}
+.menu{display:none;position:fixed;inset:0;max-width:480px;margin:0 auto;background:var(--bg);z-index:20;padding:16px}
+.menu.open{display:block}
+.mhdr{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-size:20px;font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.tile{border-radius:16px;padding:14px;height:90px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:#111;font-size:14px;font-weight:500}
+.mrow{display:flex;justify-content:space-between;padding:14px 0;font-size:15px;border-bottom:1px solid var(--brd);cursor:pointer;text-decoration:none;color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="ibtn" onclick="menu.classList.add('open')">⊞</div>
+  <div class="srch"><span>🔍</span><input id="q" placeholder="Поиск: колодки Солярис..." oninput="go()"></div>
+  <a href="https://wa.me" class="ibtn" style="text-decoration:none">💬</a>
+  <div class="ibtn" onclick="let c=prompt('Город:');if(c!==null){q.value=c;go()}">🎚️</div>
+</div>
+<div class="cats">
+  <div class="cat" onclick="tp='part';go()"><div class="cbox">⚙️</div><div class="cname">Запчасти</div></div>
+  <div class="cat" onclick="tp='srv';go()"><div class="cbox">🔧</div><div class="cname">Мастера</div></div>
+  <div class="cat" onclick="q.value='разбор';go()"><div class="cbox">🚗</div><div class="cname">Разбор</div></div>
+  <div class="cat" onclick="q.value='масло';go()"><div class="cbox">🛢️</div><div class="cname">Масла</div></div>
+</div>
+<div class="strs">
+  <a href="https://wa.me" class="str"><div class="sring add"><div class="sin">📷</div></div><div class="slbl">Добавить</div></a>
+  <div class="str" onclick="q.value='Грозный';go()"><div class="sring"><div class="sin">🏙️</div></div><div class="slbl">Грозный</div></div>
+  <div class="str" onclick="q.value='Махачкала';go()"><div class="sring"><div class="sin">🌊</div></div><div class="slbl">Махачкала</div></div>
+  <div class="str" onclick="q.value='Хасавюрт';go()"><div class="sring"><div class="sin">🏪</div></div><div class="slbl">Хасавюрт</div></div>
+</div>
+<div class="tabs">
+  <div class="tab act" id="t1" onclick="setT('all',this)">Свежие</div>
+  <div class="tab" id="t2" onclick="setT('part',this)">Магазины</div>
+  <div class="tab" id="t3" onclick="setT('srv',this)">Мастера</div>
+</div>
+<div class="grid" id="box"></div>
+<div class="nav">
+  <div class="nbtn act" onclick="q.value='';setT('all',t1)"><span>🏠</span>Главная</div>
+  <div class="nbtn" onclick="menu.classList.add('open')"><span>⊞</span>Меню</div>
+  <a href="https://wa.me" class="nbtn"><span>➕</span>Добавить</a>
+  <a href="https://wa.me" class="nbtn"><span>💬</span>Чат</a>
+  <div class="nbtn" onclick="menu.classList.add('open')"><span>👤</span>Профиль</div>
+</div>
+<div class="menu" id="menu">
+  <div class="mhdr"><span onclick="menu.classList.remove('open')" style="cursor:pointer">←</span><span>Меню</span></div>
+  <div class="tiles">
+    <a href="https://wa.me" class="tile" style="background:#efe9f4"><span>👤</span>Кабинет</a>
+    <div class="tile" style="background:#e6f7ef" onclick="alert('Бесплатно для первых 10 магазинов!')"><span>💳</span>0 ₽ (Акция)</div>
+  </div>
+  <a href="https://wa.me" class="tile" style="background:#e8f0ec;margin-bottom:16px"><span>📎</span>Подключить магазин или СТО</a>
+  <div class="mrow" onclick="alert('Только автозапчасти и СТО Кавказа')"><span>Правила подачи</span><span>›</span></div>
+  <div class="mrow" onclick="document.body.classList.toggle('dark')"><span>Тёмная тема</span><span>🌓</span></div>
+</div>
+<script>
+let tp='all',db=[
+{t:'part',n:'Колодки передние Hyundai Solaris (Hi-Q)',p:'1 850 ₽',s:'Автомир • Грозный',ph:'79280000001'},
+{t:'part',n:'Колодки передние Solaris оригинал',p:'3 200 ₽',s:'КореяАвто • Хасавюрт',ph:'79280000002'},
+{t:'part',n:'Колодки тормозные Toyota Camry V50',p:'2 400 ₽',s:'Японец • Махачкала',ph:'79280000003'},
+{t:'srv',n:'Замена передних колодок',p:'800 ₽',s:'СТО Мастер • Серноводское',ph:'79280000004'}
+];
+function setT(x,el){tp=x;document.querySelectorAll('.tab').forEach(b=>b.classList.remove('act'));el.classList.add('act');go()}
+function go(){
+let w=q.value.toLowerCase().trim().split(' ');
+let f=db.filter(i=>(tp=='all'||i.t==tp)&&w.every(k=>(i.n+' '+i.s).toLowerCase().includes(k)));
+box.innerHTML=f.map(i=>`<div class="card"><div class="ctop">${i.t=='srv'?'🔧':'⚙️'}<div class="fav" onclick="this.classList.toggle('on')">♥</div></div><div class="cinf"><div class="prc">${i.p}</div><div class="ttl">${i.n}</div><div class="mta">${i.s}</div><div class="sts">● В наличии</div><div class="btns"><a href="tel:+${i.ph}" class="btn call">Позвонить</a><a href="https://wa.me{i.ph}" class="btn wa">WhatsApp</a></div></div></div>`).join('')||'<p style="grid-column:1/-1;text-align:center;padding:30px;color:#888">Ничего не найдено</p>';
+}
+go();
+</script>
+</body>
+</html>
