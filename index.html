@@ -114,3 +114,292 @@ body.dark .cat.act .cbox{background:#1e3a8a}
     <div class="tile" style="background:#efe9f4" onclick="openProfile()"><span>👤</span>Личный кабинет</div>
     <div class="tile" style="background:#e6f7ef" onclick="alert('Бесплатно для первых магазинов!')"><span>💳</span>0 ₽ (Акция)</div>
   </div>
+  <div class="tile" style="background:#e8f0ec;margin-bottom:14px" onclick="openM('add')"><span>📎</span>Подключить магазин или СТО</div>
+  <div class="mrow" onclick="alert('Только авто, автозапчасти и СТО Кавказа')"><span>Правила подачи</span><span>›</span></div>
+  <div class="mrow" onclick="openM('ban')"><span>Запрещенные к публикации товары/услуги</span><span>›</span></div>
+  <div class="mrow" onclick="document.body.classList.toggle('dark')"><span>Тёмная тема</span><span>🌓</span></div>
+</div>
+
+<div class="mdl" id="add">
+  <div style="font-size:20px;font-weight:700;margin-bottom:16px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px">←</span>Добавить в общую базу</div>
+  <select id="fT" class="inp">
+    <option value="car">Автомобиль (продажа)</option>
+    <option value="part">Автозапчасть / Масло / Разбор</option>
+    <option value="srv">Мастер / Автосервис (СТО)</option>
+  </select>
+  <input id="fN" class="inp" placeholder="Название (напр. Toyota Camry 2018 или Свечи NGK)">
+  <input id="fSpec" class="inp" placeholder="Характеристики / для каких авто">
+  <input id="fP" class="inp" type="number" placeholder="Цена в рублях (только цифры, напр. 1900)">
+  <input id="fS" class="inp" placeholder="Магазин и город (Автомир • Серноводское)">
+  <input id="fPh" class="inp" placeholder="Телефон (79280000000)">
+  <button class="sbtn" id="pubBtn" onclick="publishToCloud()">Опубликовать для всех</button>
+</div>
+
+<div class="mdl" id="detailMdl">
+  <div style="font-size:20px;font-weight:700;margin-bottom:16px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px">←</span>Подробности</div>
+  <div id="detailBody"></div>
+</div>
+
+<div class="mdl" id="chat">
+  <div style="font-size:20px;font-weight:700;margin-bottom:16px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px">←</span>Общение</div>
+  <p style="color:var(--sub);font-size:14px;margin-bottom:16px">Связь с магазинами и мастерами идет напрямую через звонок или WhatsApp.</p>
+  <a href="https://wa.me" class="sbtn">Написать в WhatsApp</a>
+</div>
+
+<div id="auth" class="mdl" style="background:rgba(0,0,0,.45);padding:0;align-items:flex-end;justify-content:center" onclick="if(event.target==this)closeAll()">
+  <div style="background:var(--bg);width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:12px 16px 28px;text-align:center">
+   <div style="width:36px;height:4px;background:#d1d5db;border-radius:4px;margin:0 auto 16px"></div>
+   <div style="font-size:22px;font-weight:700;margin-bottom:8px">Вход / Регистрация</div>
+   <div style="font-size:13.5px;color:var(--sub);margin-bottom:16px">Создайте аккаунт по почте, чтобы публиковать объявления</div>
+   <input id="authEmail" class="inp" type="email" placeholder="Ваша электронная почта">
+   <input id="authPass" class="inp" type="password" placeholder="Придумайте пароль (минимум 6 символов)">
+   <button class="sbtn" id="btnIn" style="margin-bottom:8px" onclick="signInEmail()">Войти</button>
+   <button class="sbtn" id="btnUp" style="background:#16a34a" onclick="signUpEmail()">Зарегистрироваться</button>
+  </div>
+</div>
+
+<div id="cab" class="mdl">
+  <div style="font-size:20px;font-weight:700;margin-bottom:16px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px">←</span>Мой профиль</div>
+  <div style="background:var(--sec);padding:16px;border-radius:16px;display:flex;align-items:center;gap:12px;margin-bottom:16px">
+   <div style="width:48px;height:48px;border-radius:50%;background:#3b82f6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700" id="uAva">К</div>
+   <div><div style="font-size:16px;font-weight:700">Пользователь</div><div style="font-size:13px;color:var(--sub)" id="uCont">...</div></div>
+  </div>
+  <button class="sbtn" style="margin-bottom:12px" onclick="openM('add')">+ Разместить авто, запчасть или СТО</button>
+  <div class="mrow" onclick="openM('menu')"><span>Настройки и тёмная тема</span><span>›</span></div>
+  <div class="mrow" style="color:#ef4444" onclick="logoutCloud()"><span>Выйти из профиля</span><span>›</span></div>
+</div>
+
+<div id="ban" class="mdl" style="padding-bottom:90px">
+  <div style="font-size:19px;font-weight:700;margin-bottom:16px;display:flex;align-items:center"><span onclick="openM('menu')" style="cursor:pointer;margin-right:12px;font-size:22px">←</span>Запрещенные товары/услуги</div>
+  <div style="font-size:13.5px;line-height:1.45;color:var(--txt);display:flex;flex-direction:column;gap:10px">
+   <p>• вооружение, боеприпасы к нему, военная техника, запасные части, комплектующие изделия и приборы к ним; огнестрельное и холодное оружие;</p>
+   <p>• взрывчатые вещества, средства взрывания, отравляющие и радиоактивные вещества;</p>
+   <p>• наркотические средства и психотропные вещества, яды;</p>
+   <p>• контрафактные товары и краденое имущество;</p>
+   <p>• документы на транспортные средства, государственные номера на транспортные средства;</p>
+   <p>• лекарственные препараты, БАДы, этиловый спирт, алкоголь, табак, электронные сигареты;</p>
+   <p>• иные товары/услуги, противоречащие законодательству Российской Федерации.</p>
+  </div>
+</div>
+
+<script>
+const SB_URL = 'https://sytocvfiiwcjqjekkaqs.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN5dG9jdmZpaXdjanFqZWtrYXFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MzU3NTAsImV4cCI6MjExMjAxMTc1MH0.r0J0H-OvLBpS8-kdKjXkPm43KIqeBpxqMay_7efrku0';
+
+let tp = 'all';
+let city = '';
+let db = [];
+
+function openM(id){ closeAll(); document.getElementById(id).classList.add('open'); }
+function closeAll(){
+  document.querySelectorAll('.mdl').forEach(m => m.classList.remove('open'));
+  document.getElementById('auth').style.display = 'none';
+}
+
+function pickCat(type, word, el){
+  tp = type; q.value = word;
+  document.querySelectorAll('.cat').forEach(c => c.classList.remove('act'));
+  if(el) el.classList.add('act');
+  go();
+}
+
+function pickCity(c, el){
+  city = c;
+  document.querySelectorAll('.sring').forEach(r => r.classList.remove('act'));
+  el.querySelector('.sring').classList.add('act');
+  go();
+}
+
+function setT(x, el){
+  tp = x;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('act'));
+  el.classList.add('act');
+  go();
+}
+
+async function loadFromCloud(){
+  try {
+    const res = await fetch(SB_URL + '/rest/v1/listings?select=*&order=created_at.desc', {
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+    });
+    if(!res.ok) throw new Error('Ошибка сервера: ' + res.status);
+    db = await res.json();
+    go();
+  } catch(e) {
+    box.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:30px;color:#ef4444">' + e.message + '</p>';
+  }
+}
+
+async function publishToCloud(){
+  const title = fN.value.trim();
+  const price = parseInt(fP.value);
+  if(!title || !price) return alert('Укажите название и цену');
+
+  pubBtn.innerText = 'Публикуем...';
+  pubBtn.disabled = true;
+
+  try {
+    const res = await fetch(SB_URL + '/rest/v1/listings', {
+      method: 'POST',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({
+        type: fT.value,
+        title: title,
+        spec: fSpec.value.trim() || 'В наличии',
+        price: price,
+        shop_city: fS.value.trim() || 'Кавказ',
+        phone: fPh.value.replace(/\D/g,'') || '79280000000'
+      })
+    });
+    if(!res.ok) throw new Error('Не удалось сохранить (' + res.status + ')');
+    fN.value = ''; fSpec.value = ''; fP.value = '';
+    closeAll();
+    loadFromCloud();
+  } catch(e) {
+    alert(e.message);
+  }
+  pubBtn.innerText = 'Опубликовать для всех';
+  pubBtn.disabled = false;
+}
+
+async function signUpEmail(){
+  const email = authEmail.value.trim();
+  const password = authPass.value.trim();
+  if(!email || password.length < 6) return alert('Введите почту и пароль от 6 символов');
+  btnUp.innerText = 'Регистрация...';
+  try {
+    const res = await fetch(SB_URL + '/auth/v1/signup', {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.msg || data.error_description || 'Ошибка регистрации');
+    localStorage.setItem('sb_user_email', email);
+    alert('Регистрация успешна!');
+    openProfile();
+  } catch(e) {
+    alert(e.message);
+  }
+  btnUp.innerText = 'Зарегистрироваться';
+}
+
+async function signInEmail(){
+  const email = authEmail.value.trim();
+  const password = authPass.value.trim();
+  if(!email || !password) return alert('Введите почту и пароль');
+  btnIn.innerText = 'Вход...';
+  try {
+    const res = await fetch(SB_URL + '/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error_description || data.msg || 'Неверная почта или пароль');
+    localStorage.setItem('sb_user_email', email);
+    openProfile();
+  } catch(e) {
+    alert(e.message);
+  }
+  btnIn.innerText = 'Войти';
+}
+
+function openProfile(){
+  closeAll();
+  const email = localStorage.getItem('sb_user_email');
+  if(email){
+    uCont.innerText = email;
+    uAva.innerText = email[0].toUpperCase();
+    cab.classList.add('open');
+  } else {
+    auth.style.display = 'flex';
+  }
+}
+
+function logoutCloud(){
+  localStorage.removeItem('sb_user_email');
+  closeAll();
+  alert('Вы вышли из аккаунта');
+}
+
+function openDetail(id){
+  const i = db.find(x => x.id === id);
+  if(!i) return;
+  const icons = {car:'🚘', part:'⚙️', srv:'🔧'};
+  const pStr = (i.type === 'srv' ? 'от ' : '') + Number(i.price).toLocaleString('ru-RU') + ' ₽';
+  detailBody.innerHTML = `
+    <div style="height:180px;background:var(--sec);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:60px;margin-bottom:14px">${icons[i.type] || '⚙️'}</div>
+    <div style="font-size:22px;font-weight:800;margin-bottom:4px">${pStr}</div>
+    <div style="font-size:17px;font-weight:700;margin-bottom:6px">${i.title}</div>
+    <div style="font-size:13px;color:#2563eb;font-weight:600;margin-bottom:10px">${i.spec || ''}</div>
+    <div style="background:var(--sec);padding:12px;border-radius:12px;margin-bottom:16px">
+      <div style="font-size:12px;color:var(--sub)">Продавец / Адрес:</div>
+      <div style="font-size:14px;font-weight:600">📍 ${i.shop_city}</div>
+    </div>
+    <div class="btns" style="gap:8px">
+      <a href="tel:+${i.phone}" class="btn call" style="padding:12px;font-size:14px">Позвонить</a>
+      <a href="https://wa.me{i.phone}" class="btn wa" style="padding:12px;font-size:14px">WhatsApp</a>
+    </div>
+  `;
+  openM('detailMdl');
+}
+
+function go(){
+  const query = q.value.toLowerCase().trim();
+  clr.style.display = query ? 'inline' : 'none';
+  const w = query.split(' ').filter(Boolean);
+
+  if(query.length >= 2){
+    const parts = db.filter(i => i.type === 'part' && (!city || i.shop_city.toLowerCase().includes(city.toLowerCase())) && w.every(k => (i.title + ' ' + (i.spec||'')).toLowerCase().includes(k))).sort((a,b) => a.price - b.price);
+    if(parts.length > 0){
+      shopMatch.style.display = 'block';
+      shopMatch.innerHTML = `
+        <div class="h2" style="font-size:16px;padding-bottom:4px">🏪 В наличии в магазинах (${parts.length})</div>
+        <div class="shop-res">
+          ${parts.map(p => `
+            <div class="shop-item" onclick="openDetail(${p.id})">
+              <div>
+                <div style="font-size:13px;font-weight:700">${p.shop_city}</div>
+                <div style="font-size:11.5px;color:var(--sub)">${p.title}</div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:14px;font-weight:800;color:#16a34a">${Number(p.price).toLocaleString('ru-RU')} ₽</div>
+                <a href="https://wa.me{p.phone}" onclick="event.stopPropagation()" style="font-size:11px;color:#2563eb;text-decoration:none;font-weight:600">WhatsApp ›</a>
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+    } else shopMatch.style.display = 'none';
+  } else shopMatch.style.display = 'none';
+
+  const f = db.filter(i => (tp === 'all' || i.type === tp) && (!city || i.shop_city.toLowerCase().includes(city.toLowerCase())) && w.every(k => (i.title + ' ' + (i.spec||'') + ' ' + i.shop_city).toLowerCase().includes(k)));
+  const icons = {car:'🚘', part:'⚙️', srv:'🔧'};
+
+  box.innerHTML = f.map(i => `
+    <div class="card" onclick="openDetail(${i.id})">
+      <div class="ctop">${icons[i.type] || '⚙️'}</div>
+      <div class="cinf">
+        <div class="prc">${(i.type === 'srv' ? 'от ' : '') + Number(i.price).toLocaleString('ru-RU')} ₽</div>
+        <div class="ttl">${i.title}</div>
+        <div class="spc">${i.spec || ''}</div>
+        <div class="mta">${i.shop_city}</div>
+        <div class="sts">● ${i.type === 'srv' ? 'Открыто' : 'В наличии'}</div>
+        <div class="btns" onclick="event.stopPropagation()">
+          <a href="tel:+${i.phone}" class="btn call">Позвонить</a>
+          <a href="https://wa.me{i.phone}" class="btn wa">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  `).join('') || '<p style="grid-column:1/-1;text-align:center;padding:30px;color:#888">База пока пуста. Нажмите «Добавить», чтобы выложить первое объявление!</p>';
+}
+
+loadFromCloud();
+</script>
+</body>
+</html>
