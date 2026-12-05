@@ -8,31 +8,36 @@
 :root{--bg:#fff;--sec:#f3f4f6;--txt:#111;--sub:#9ca3af;--brd:#ececec;--crd:#fff}
 body.dark{--bg:#121212;--sec:#1e1e1e;--txt:#f5f5f5;--sub:#888;--brd:#2a2a2a;--crd:#181818}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--txt);padding-bottom:72px;max-width:480px;margin:0 auto}
+body{background:var(--bg);color:var(--txt);padding-bottom:76px;max-width:480px;margin:0 auto}
 .top{display:flex;align-items:center;gap:10px;padding:10px 14px;position:sticky;top:0;background:var(--bg);z-index:10}
 .srch{flex:1;display:flex;align-items:center;background:var(--sec);border-radius:12px;padding:0 10px;gap:6px;height:36px}
 .srch input{border:none;background:none;width:100%;font-size:14px;color:var(--txt);outline:none}
 .row{display:flex;gap:12px;padding:6px 14px 14px;overflow-x:auto;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
 .cat{flex:0 0 72px;text-align:center;font-size:11px;cursor:pointer}
-.cbox{width:72px;height:68px;background:var(--sec);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:5px}
+.cbox{width:72px;height:68px;background:var(--sec);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:5px;border:2px solid transparent}
+.cat.act .cbox{border-color:#3b82f6;background:#eff6ff}
+body.dark .cat.act .cbox{background:#1e3a8a}
 .str{flex:0 0 68px;text-align:center;font-size:11px;cursor:pointer}
 .sring{width:66px;height:66px;border-radius:50%;padding:2px;border:2px solid #3b82f6;margin-bottom:4px}
 .sring.y{border-color:#f59e0b}
+.sring.act{border-color:#16a34a}
 .sin{width:100%;height:100%;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:22px}
 .h2{font-size:20px;font-weight:700;padding:4px 14px 10px}
 .prm{flex:0 0 130px;background:var(--sec);border-radius:14px;overflow:hidden;font-size:11.5px;cursor:pointer}
 .pimg{height:100px;background:#1e3a8a;color:#fff;padding:10px;font-weight:800;display:flex;flex-direction:column;justify-content:center}
+.shop-res{margin:2px 14px 14px;background:var(--sec);border-radius:14px;padding:12px;border:1px solid var(--brd)}
+.shop-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--brd);cursor:pointer}
+.shop-item:last-child{border-bottom:none;padding-bottom:0}
 .tabs{display:flex;gap:16px;padding:4px 14px 10px;font-size:20px;font-weight:700;color:var(--sub)}
-.tab.act{color:var(--txt)}
+.tab{cursor:pointer}.tab.act{color:var(--txt)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
-.card{background:var(--crd);border-radius:14px;overflow:hidden;border:1px solid var(--brd);display:flex;flex-direction:column;justify-content:space-between}
+.card{background:var(--crd);border-radius:14px;overflow:hidden;border:1px solid var(--brd);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
 .ctop{position:relative;height:115px;background:#e5e7eb;display:flex;align-items:center;justify-content:center;font-size:34px}
-.fav{position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.25);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
-.fav.on{background:#fff;color:#ef4444}
 .cinf{padding:8px}
 .prc{font-size:15px;font-weight:700;margin-bottom:2px}
-.ttl{font-size:12px;margin-bottom:4px}
+.ttl{font-size:12px;margin-bottom:3px;line-height:1.25}
+.spc{font-size:10.5px;color:var(--sub);margin-bottom:3px}
 .mta{font-size:10.5px;color:var(--sub)}
 .sts{font-size:10.5px;color:#16a34a;font-weight:600;margin:2px 0 7px}
 .btns{display:flex;gap:4px}
@@ -46,175 +51,66 @@ body{background:var(--bg);color:var(--txt);padding-bottom:72px;max-width:480px;m
 .tile{border-radius:14px;padding:14px;height:86px;display:flex;flex-direction:column;justify-content:space-between;color:#111;font-size:14px;font-weight:500;cursor:pointer}
 .mrow{display:flex;justify-content:space-between;padding:14px 0;font-size:15px;border-bottom:1px solid var(--brd);cursor:pointer}
 .inp{width:100%;padding:11px;border-radius:10px;border:1px solid var(--brd);background:var(--sec);color:var(--txt);font-size:14px;margin-bottom:9px}
-.sbtn{width:100%;padding:13px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-size:15px;font-weight:600}
+.sbtn{width:100%;padding:13px;border:none;border-radius:10px;background:#2563eb;color:#fff;font-size:15px;font-weight:600;cursor:pointer;display:block;text-align:center;text-decoration:none}
 </style>
 </head>
 <body>
+
 <div class="top">
   <span style="font-size:21px;cursor:pointer" onclick="openM('menu')">⊞</span>
-  <div class="srch"><span>🔍</span><input id="q" placeholder="Поиск" oninput="go()"></div>
+  <div class="srch">
+    <span>🔍</span>
+    <input id="q" placeholder="Поиск: авто, свечи, СТО..." oninput="go()">
+    <span id="clr" style="display:none;cursor:pointer;color:var(--sub);font-size:12px" onclick="q.value='';go()">✕</span>
+  </div>
   <span style="font-size:20px;cursor:pointer" onclick="openM('chat')">💬</span>
   <span style="font-size:20px;cursor:pointer" onclick="alert('Новых уведомлений нет')">🔔</span>
-  <span style="font-size:20px;cursor:pointer" onclick="let c=prompt('Город:');if(c!==null){q.value=c;go()}">🎚️</span>
 </div>
+
 <div class="row">
-  <div class="cat" onclick="tp='part';go()"><div class="cbox">⚙️</div>Запчасти</div>
-  <div class="cat" onclick="q.value='разбор';go()"><div class="cbox">🚗</div>Авторазбор</div>
-  <div class="cat" onclick="tp='srv';go()"><div class="cbox">🔧</div>Мастера</div>
-  <div class="cat" onclick="q.value='масло';go()"><div class="cbox">🛢️</div>Масла</div>
+  <div class="cat" id="c-car" onclick="pickCat('car','',this)"><div class="cbox">🚘</div>Авто</div>
+  <div class="cat" id="c-part" onclick="pickCat('part','',this)"><div class="cbox">⚙️</div>Запчасти</div>
+  <div class="cat" id="c-raz" onclick="pickCat('all','разбор',this)"><div class="cbox">🚗</div>Авторазбор</div>
+  <div class="cat" id="c-srv" onclick="pickCat('srv','',this)"><div class="cbox">🔧</div>Сервисы</div>
+  <div class="cat" id="c-oil" onclick="pickCat('part','масло',this)"><div class="cbox">🛢️</div>Масла</div>
 </div>
+
 <div class="row">
   <div class="str" onclick="openM('add')"><div class="sring y"><div class="sin">📷</div></div>Добавить</div>
-  <div class="str" onclick="q.value='Грозный';go()"><div class="sring"><div class="sin">🏙️</div></div>Грозный</div>
-  <div class="str" onclick="q.value='Махачкала';go()"><div class="sring"><div class="sin">🌊</div></div>Махачкала</div>
-  <div class="str" onclick="q.value='Хасавюрт';go()"><div class="sring"><div class="sin">🏪</div></div>Хасавюрт</div>
+  <div class="str" onclick="pickCity('',this)"><div class="sring act"><div class="sin">🏔️</div></div>Весь Кавказ</div>
+  <div class="str" onclick="pickCity('Серноводское',this)"><div class="sring"><div class="sin">🏡</div></div>Серноводск</div>
+  <div class="str" onclick="pickCity('Грозный',this)"><div class="sring"><div class="sin">🏙️</div></div>Грозный</div>
+  <div class="str" onclick="pickCity('Махачкала',this)"><div class="sring"><div class="sin">🌊</div></div>Махачкала</div>
+  <div class="str" onclick="pickCity('Хасавюрт',this)"><div class="sring"><div class="sin">🏪</div></div>Хасавюрт</div>
 </div>
+
 <div class="h2">Акции и СТО</div>
 <div class="row">
-  <div class="prm" onclick="q.value='Солярис';go()"><div class="pimg">ПОИСК ЗАПЧАСТЕЙ<span style="color:#facc15;font-size:10px;margin-top:4px">МАГАЗИНЫ КАВКАЗА</span></div><div style="padding:8px">Колодки и фильтры...</div></div>
+  <div class="prm" onclick="q.value='свечи';go()"><div class="pimg">ПОИСК ЗАПЧАСТЕЙ<span style="color:#facc15;font-size:10px;margin-top:4px">МАГАЗИНЫ КАВКАЗА</span></div><div style="padding:8px">Свечи, колодки и фильтры...</div></div>
   <div class="prm" onclick="openM('add')"><div class="pimg" style="background:#065f46">ДЛЯ МАГАЗИНОВ<span style="color:#facc15;font-size:10px;margin-top:4px">0 ₽ РАЗМЕЩЕНИЕ</span></div><div style="padding:8px">Подключить магазин...</div></div>
+  <div class="prm" onclick="pickCat('car','',document.getElementById('c-car'))"><div class="pimg" style="background:#7c2d12">ПРОДАТЬ АВТО<span style="color:#facc15;font-size:10px;margin-top:4px">КАК НА АВИТО</span></div><div style="padding:8px">Выложить машину...</div></div>
 </div>
-<div class="tabs"><div class="tab act" id="t1" onclick="setT('all',this)">Свежие</div><div class="tab" id="t2" onclick="setT('part',this)">Рекомендации</div></div>
-<div class="grid" id="box"></div>
+
+<div id="shopMatch" style="display:none"></div>
+
+<div class="tabs">
+  <div class="tab act" id="t1" onclick="setT('all',this)">Свежие</div>
+  <div class="tab" id="t2" onclick="setT('car',this)">Автомобили</div>
+  <div class="tab" id="t3" onclick="setT('srv',this)">Сервисы</div>
+</div>
+<div class="grid" id="box"><p style="grid-column:1/-1;text-align:center;padding:30px;color:#888">Загрузка объявлений из базы...</p></div>
 
 <div class="nav">
-  <div class="nbtn act" onclick="closeAll();q.value='';setT('all',t1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>Главная</div>
+  <div class="nbtn act" onclick="closeAll();q.value='';city='';pickCat('all','',null);setT('all',t1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>Главная</div>
   <div class="nbtn" onclick="openM('menu')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Каталог</div>
   <div class="nbtn" onclick="openM('add')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Добавить</div>
   <div class="nbtn" onclick="openM('chat')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Общение</div>
-  <div class="nbtn"onclick="openProfile() "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>Профиль</div>
+  <div class="nbtn" onclick="openProfile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>Профиль</div>
 </div>
 
 <div class="mdl" id="menu">
   <div style="font-size:20px;font-weight:700;margin-bottom:16px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px">←</span>Меню</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
-    <div class="tile" style="background:#efe9f4" onclick="openM('add')"><span>👤</span>Личный кабинет</div>
-    <div class="tile" style="background:#e6f7ef" onclick="alert('Бесплатно для первых 10 магазинов!')"><span>💳</span>0 ₽ (Акция)</div>
+    <div class="tile" style="background:#efe9f4" onclick="openProfile()"><span>👤</span>Личный кабинет</div>
+    <div class="tile" style="background:#e6f7ef" onclick="alert('Бесплатно для первых магазинов!')"><span>💳</span>0 ₽ (Акция)</div>
   </div>
-  <div class="tile" style="background:#e8f0ec;margin-bottom:14px" onclick="openM('add')"><span>📎</span>Подключить магазин или СТО</div>
-  <div class="mrow" onclick="alert('Только автозапчасти и СТО Кавказа')"><span>Правила подачи</span><span>›</span></div>
-   <div class="mrow" onclick="openM('ban')"><span>Запрещенные к публикации товары/услуги</span><span>›</span></div>
-  <div class="mrow" onclick="document.body.classList.toggle('dark')"><span>Тёмная тема</span><span>🌓</span></div>
-</div>
-
-<div class="mdl" id="add">
-  <div style="font-size:20px;font-weight:700;margin-bottom:16px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px">←</span>Добавить</div>
-  <select id="fT" class="inp"><option value="part">Автозапчасть</option><option value="srv">Мастер / СТО</option></select>
-  <input id="fN" class="inp" placeholder="Название (напр. Колодки Солярис)">
-  <input id="fP" class="inp" placeholder="Цена (напр. 1 900 ₽)">
-  <input id="fS" class="inp" placeholder="Магазин и город (Автомир • Грозный)">
-  <input id="fPh" class="inp" placeholder="Телефон (79280000000)">
-  <button class="sbtn" onclick="if(fN.value&&fP.value){db.unshift({t:fT.value,n:fN.value,p:fP.value,s:fS.value||'Кавказ',ph:fPh.value||'79280000000'});fN.value='';fP.value='';closeAll();go()}">Опубликовать</button>
-</div>
-
-<div class="mdl" id="chat">
-  <div style="font-size:20px;font-weight:700;margin-bottom:16px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px">←</span>Общение</div>
-  <p style="color:var(--sub);font-size:14px;margin-bottom:16px">Здесь будут ваши чаты с магазинами и мастерами.</p>
-  <a href="https://wa.me" class="sbtn" style="display:block;text-align:center;text-decoration:none">Написать в WhatsApp</a>
-</div>
-
-<script>
-let tp='all',db=[
-{t:'part',n:'Колодки передние Hyundai Solaris (Hi-Q)',p:'1 850 ₽',s:'Автомир • Грозный',ph:'79280000001'},
-{t:'part',n:'Колодки передние Solaris оригинал',p:'3 200 ₽',s:'КореяАвто • Хасавюрт',ph:'79280000002'},
-{t:'part',n:'Колодки тормозные Toyota Camry V50',p:'2 400 ₽',s:'Японец • Махачкала',ph:'79280000003'},
-{t:'srv',n:'Замена передних колодок',p:'800 ₽',s:'СТО Мастер • Серноводское',ph:'79280000004'}
-];
-function openM(id){closeAll();document.getElementById(id).classList.add('open')}
-function closeAll(){document.querySelectorAll('.mdl').forEach(m=>m.classList.remove('open'));auth.style.display='none'}
-function setT(x,el){tp=x;document.querySelectorAll('.tab').forEach(b=>b.classList.remove('act'));el.classList.add('act');go()}
-function go(){
-let w=q.value.toLowerCase().trim().split(' ');
-let f=db.filter(i=>(tp=='all'||i.t==tp)&&w.every(k=>(i.n+' '+i.s).toLowerCase().includes(k)));
-box.innerHTML=f.map(i=>`<div class="card"><div class="ctop">${i.t=='srv'?'🔧':'⚙️'}<div class="fav" onclick="this.classList.toggle('on')">♡</div></div><div class="cinf"><div class="prc">${i.p}</div><div class="ttl">${i.n}</div><div class="mta">${i.s}</div><div class="sts">● В наличии</div><div class="btns"><a href="tel:+${i.ph}" class="btn call">Позвонить</a><a href="https://wa.me{i.ph}" class="btn wa">WhatsApp</a></div></div></div>`).join('')||'<p style="grid-column:1/-1;text-align:center;padding:30px;color:#888">Ничего не найдено</p>';
-}
-go();
-</script>
-
- <div id="auth" class="mdl" style="background:rgba(0,0,0,.45);padding:0;align-items:flex-end;justify-content:center" onclick="if(event.target==this)closeAll()">
-  <div style="background:var(--bg);width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:12px 16px 28px;text-align:center">
-   <div style="width:36px;height:4px;background:#d1d5db;border-radius:4px;margin:0 auto 16px"></div>
-   <div style="font-size:22px;font-weight:700;margin-bottom:8px">Войти</div>
-   <div style="font-size:13.5px;color:var(--sub);margin-bottom:18px">Выберите, как удобнее войти. Пароль не понадобится.</div>
-   <div id="step1">
-    <div onclick="startLogin('phone')" style="display:flex;align-items:center;gap:12px;background:var(--sec);padding:14px;border-radius:14px;text-align:left;margin-bottom:10px;cursor:pointer">
-     <div style="width:36px;height:36px;border-radius:10px;background:#e0f2fe;color:#0284c7;display:flex;align-items:center;justify-content:center;font-size:18px">📞</div>
-     <div style="flex:1"><div style="font-size:15px;font-weight:600">Войти по звонку</div><div style="font-size:12px;color:var(--sub)">Бесплатный гудок вместо SMS</div></div><span style="color:var(--sub)">›</span>
-    </div>
-    <div onclick="startLogin('mail')" style="display:flex;align-items:center;gap:12px;background:var(--sec);padding:14px;border-radius:14px;text-align:left;margin-bottom:16px;cursor:pointer">
-     <div style="width:36px;height:36px;border-radius:10px;background:#e0f2fe;color:#0284c7;display:flex;align-items:center;justify-content:center;font-size:18px">✉️</div>
-     <div style="flex:1"><div style="font-size:15px;font-weight:600">Войти по почте</div><div style="font-size:12px;color:var(--sub)">Пришлём код на электронную почту</div></div><span style="color:var(--sub)">›</span>
-    </div>
-   </div>
-   <div id="step2" style="display:none;text-align:left">
-    <input id="lContact" class="inp" placeholder="Телефон или почта">
-    <input id="lName" class="inp" placeholder="Ваше имя или название магазина">
-    <button class="sbtn" onclick="finishLogin()">Войти в кабинет</button>
-   </div>
-   <div style="font-size:11px;color:var(--sub);margin-top:12px">Авторизуясь на сайте, Вы принимаете условия <span style="color:#3b82f6">пользовательского соглашения</span></div>
-  </div>
- </div>
-
- <div id="cab" class="mdl">
-  <div style="font-size:20px;font-weight:700;margin-bottom:16px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px">←</span>Мой профиль</div>
-  <div style="background:var(--sec);padding:16px;border-radius:16px;display:flex;align-items:center;gap:12px;margin-bottom:16px">
-   <div style="width:48px;height:48px;border-radius:50%;background:#3b82f6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700" id="uAva">К</div>
-   <div><div style="font-size:16px;font-weight:700" id="uName">Клиент</div><div style="font-size:13px;color:var(--sub)" id="uCont">+7...</div></div>
-  </div>
-  <button class="sbtn" style="margin-bottom:12px" onclick="openM('add')">+ Разместить запчасть или СТО</button>
-  <div class="mrow" onclick="closeAll();menu.classList.add('open')"><span>Настройки и тёмная тема</span><span>›</span></div>
-  <div class="mrow" style="color:#ef4444" onclick="localStorage.removeItem('user');closeAll();alert('Вы вышли из аккаунта')"><span>Выйти из профиля</span><span>›</span></div>
- </div>
-
- <script>
- function openProfile(){
-  let u=JSON.parse(localStorage.getItem('user')||'null');
-  closeAll(); auth.style.display='none';
-  if(u){uName.innerText=u.n;uCont.innerText=u.c;uAva.innerText=u.n[0].toUpperCase();cab.classList.add('open')}
-  else{step1.style.display='block';step2.style.display='none';auth.style.display='flex'}
- }
- function startLogin(t){step1.style.display='none';step2.style.display='block';lContact.placeholder=t=='phone'?'Введите номер телефона (+7...)':'Введите вашу почту'}
- function finishLogin(){if(!lContact.value)return alert('Укажите контакт');localStorage.setItem('user',JSON.stringify({n:lName.value||'Автолюбитель',c:lContact.value}));openProfile()}
- </script>
-   <div id="ban" class="mdl" style="padding-bottom:90px">
-  <div style="font-size:19px;font-weight:700;margin-bottom:16px;display:flex;align-items:center"><span onclick="openM('menu')" style="cursor:pointer;margin-right:12px;font-size:22px">←</span>Запрещенные товары/услуги</div>
-  <div style="font-size:13.5px;line-height:1.45;color:var(--txt);display:flex;flex-direction:column;gap:10px">
-   <p>• вооружение, боеприпасы к нему, военная техника, запасные части, комплектующие изделия и приборы к ним; огнестрельное и холодное оружие, в том числе охотничье (включая охотничьи ножи), пневматическое, страйкбольное, пейнтбольное и иное, а также комплектующие изделия к нему, копии коллекционного оружия, ножи (за исключением кухонных, перочинных, канцелярских);</p>
-   <p>• взрывчатые вещества, отходы взрывчатых веществ, средства взрывания;</p>
-   <p>• отравляющие вещества, средства защиты от них и нормативно-техническая документация на их производство и использование;</p>
-   <p>• все виды ракетного топлива, специальные материалы и оборудование для их производства, специальное снаряжение личного состава военизированных организаций и нормативно - техническая продукция на их производство и эксплуатацию;</p>
-   <p>• рентгеновское оборудование, радиоактивные вещества, отходы радиоактивных материалов, приборы и оборудование с использованием радиоактивных веществ и изотопов, урана и другие делящиеся материалы и изделия из них;</p>
-   <p>• результаты научно - исследовательских и проектных работ, а также фундаментальных поисковых исследований по созданию вооружения и военной техники, шифровальной техники, и нормативно - технической документации на ее производство и использование;</p>
-   <p>• наркотические средства и психотропные вещества, их прекурсоры, вещества меняющие сознание и психику, яды;</p>
-   <p>• порнографические материалы; услуги и/или работа интимного/эротического/сексуального характера;</p>
-   <p>• контрафактные товары и краденое имущество;</p>
-   <p>• материалы, нарушающие тайну частной жизни, посягающие на честь, достоинство и деловую репутацию граждан и юридических лиц; материалы, содержащие государственную, банковскую, коммерческую тайну;</p>
-   <p>• товары, подлежащие обязательной сертификации, при отсутствии сертификатов;</p>
-   <p>• услуги/товары, в случае, если такая деятельность подлежит лицензированию (для занятия определенной деятельностью требуется наличие специальных разрешений), при отсутствии лицензии (специального разрешения);</p>
-   <p>• поддельные денежные знаки;</p>
-   <p>• иностранная валюта и иные валютные ценности, монеты и банкноты Российской Федерации, находящиеся в обращении (за исключением их купли-продажи для нумизматических целей);</p>
-   <p>• государственные награды СССР и России, персональные документы, а также бланки этих документов;</p>
-   <p>• акции и иные ценные бумаги;</p>
-   <p>• действующие или имеющие силу государственные удостоверения личности, знаки, пропуска, разрешения, сертификаты и лицензии; проездные документы, иные документы, предоставляющие права или освобождающие от прав/обязанностей;</p>
-   <p>• готовые дипломные работы и курсовые работы, дипломы, сертификаты и другие документы, подтверждающие наличие образования, подготовки, навыков;</p>
-   <p>• лекарственные препараты, лекарственные травы, биоактивные добавки, в том числе спортивное питание, изотонические напитки, средства для похудания, витамины, ботокс-препараты, изделия медицинского назначения, для использования которых требуется специальная подготовка; медицинская техника; лекарственное сырье, получаемое от северного оленеводства (панты и эндокринное сырье);</p>
-   <p>• этиловый спирт, спиртные напитки и табак, курительные смеси, кальяны, электронные сигареты и расходные материалы к ним;</p>
-   <p>• человеческие органы и ткани, донорские услуги (сдам/куплю кровь/сперму и пр.);</p>
-   <p>• услуги суррогатных матерей (поиск и предложение);</p>
-   <p>• драгоценные металлы, отходы содержащие драгоценные и редкоземельные металлы; клыки моржа, бивни слона и мамонта, драгоценные камни не в изделии;</p>
-   <p>• животные и птицы, занесенные в Красную книгу РФ и Красные книги субъектов РФ, а также животные и растения, охраняемые международными договорами РФ;</p>
-   <p>• рыболовные сети, электроудочки, капканы, материалы для их изготовления, а также услуги по их изготовлению;</p>
-   <p>• экстремистские материалы, материалы, призывающие к массовым беспорядкам, осуществлению террористической деятельности и экстремистской деятельности, к участию в массовых публичных мероприятиях, разжиганию межнациональной и межконфессиональной розни, предметы с нацистской символикой;</p>
-   <p>• спамерские базы; базы данных, содержащих в себе конфиденциальную информацию (например: по недвижимости, базы E-mail – адресов, телефонов, адресов регистрации и т.п.);</p>
-   <p>• документы на транспортные средства, государственные номера на транспортные средства;</p>
-   <p>• услуги по замене лицензионного программного обеспечения или нарушению работы установленных правообладателем средств технической защиты телефонов, смартфонов, ноутбуков, навигаторов, персональных компьютеров и пр. (в том числе прошивка, unlock, jailbreak и др.);</p>
-   <p>• учетные записи электронной почты, социальных сетей, блогов и форумов, систем мгновенного обмена сообщениями, игр, а также иных ресурсов и сервисов;</p>
-   <p>• коллекторские и антиколлекторские услуги;</p>
-   <p>• трансцендентные услуги, целью которых является причинение какого-либо ущерба (колдовство, порча, приворот);</p>
-   <p>• иные товары/услуги, противоречащие действующему законодательству Российской Федерации и расцениваемые действующим законодательством РФ как изъятые из оборота или ограниченные в обороте;</p>
-   <p>• запрещаются к размещению объявления, содержащие в себе призывы к насилию и противоправным действиям; занятия проституцией; дискриминацию по национальному, расовому, религиозному, половому и другим признакам; ненормативную лексику; оскорбительные высказывания, в том числе расистского и религиозного характера; мошенничество и вымогательство.</p>
-  </div>
- </div>
-
- </body>
- </html>
