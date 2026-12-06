@@ -229,7 +229,60 @@ body.dark .tab.act{color:#ffffff}
 </div>
 
 <div class="mdl" id="filterMdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Фильтры</div><select id="sortSel" class="inp"><option value="new">Сначала свежие</option><option value="cheap">Сначала дешевле</option><option value="exp">Сначала дороже</option></select><div style="display:flex;gap:10px;margin-bottom:16px"><input id="minP" class="inp" type="number" placeholder="Цена от"><input id="maxP" class="inp" type="number" placeholder="Цена до"></div><button class="sbtn" onclick="closeAll();go()">Показать</button></div>
-<script>
+<div class="mdl" id="menu"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Меню</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px"><div class="tile" style="background:#efe9f4" onclick="openProfile()"><span>👤</span>Личный кабинет</div><div class="tile" style="background:#e6f7ef" onclick="alert('Бесплатно для первых магазинов!')"><span>💳</span>0 ₽ (Акция)</div></div><div class="tile" style="background:#e8f0ec;margin-bottom:16px" onclick="openAdd()"><span>📎</span>Подключить магазин или СТО</div><div class="mrow" onclick="alert('Только авто, автозапчасти и СТО Кавказа')"><span>Правила подачи</span><span style="color:var(--sub)">›</span></div><div class="mrow" onclick="openM('ban')"><span>Запрещенные товары</span><span style="color:var(--sub)">›</span></div><div class="mrow" onclick="document.body.classList.toggle('dark')"><span>Тёмная тема iOS</span><span>🌓</span></div></div>
+<div class="mdl" id="add"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Новое объявление</div><select id="fT" class="inp" onchange="toggleFormFields()"><option value="car">Автомобиль (продажа)</option><option value="part">Автозапчасть / Масло / Разбор</option><option value="srv">Мастер / Автосервис (СТО)</option></select><label class="file-box" for="fMedia"><div id="mediaLabel">📸 Выбрать фото или видео (до 25 МБ)</div><input type="file" id="fMedia" accept="image/*,video/*" style="display:none" onchange="previewFile(this)"></label><div id="mediaPreview" style="text-align:center;margin-bottom:10px"></div><div id="carFields"><input id="fCarModel" class="inp" placeholder="Марка, модель и год"><input id="fCarBody" class="inp" placeholder="Пробег и кузов"><input id="fCarEng" class="inp" placeholder="Двигатель и КПП"></div><div id="otherFields" style="display:none"><input id="fN" class="inp" placeholder="Название"><input id="fSpec" class="inp" placeholder="Характеристики"></div><input id="fP" class="inp" type="number" placeholder="Цена в рублях"><input id="fS" class="inp" placeholder="Город или адрес"><input id="fPh" class="inp" type="tel" placeholder="Телефон (89280000000)"><button class="sbtn" id="pubBtn" onclick="publishToCloud()">Опубликовать</button></div>
+<div class="mdl" id="detailMdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Подробности</div><div id="detailBody"></div></div>
+<div class="mdl" id="chat"><div style="font-size:22px;font-weight:700;margin-bottom:14px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Сообщения</div><div id="chatListBody"></div></div>
+<div class="mdl" id="chatRoom"><div style="position:sticky;top:0;background:var(--bg);padding-bottom:10px;z-index:5;border-bottom:0.5px solid var(--brd);margin-bottom:12px"><div style="font-size:18px;font-weight:700"><span onclick="openChatList()" style="cursor:pointer;margin-right:10px;color:var(--accent)">‹ Чаты</span><span id="roomTitle">Диалог</span></div><div style="font-size:12px;color:var(--sub);margin-top:2px" id="roomSub"></div></div><div class="chat-box" id="roomMsgs"></div><div class="chat-bar"><input id="msgInp" class="inp" style="margin:0;flex:1" placeholder="Написать сообщение..." onkeydown="if(event.key==='Enter')sendChatMsg()"><button class="sbtn" style="width:auto;padding:0 18px" onclick="sendChatMsg()">↑</button></div></div>
+<div id="auth" class="mdl" style="background:rgba(0,0,0,.45);padding:0;align-items:flex-end;justify-content:center;z-index:35" onclick="if(event.target==this)closeAll()"><div style="background:var(--bg);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:14px 18px calc(28px + env(safe-area-inset-bottom));text-align:center"><div style="width:40px;height:5px;background:var(--sub);opacity:0.4;border-radius:4px;margin:0 auto 18px"></div><div style="font-size:22px;font-weight:700;margin-bottom:8px">Вход по коду на почту</div><div style="font-size:14px;color:var(--sub);margin-bottom:18px" id="authHint">Отправим 6-значный код на ваш Email</div><input id="authEmail" class="inp" type="email" placeholder="Введите ваш Email"><input id="authCode" class="inp" type="number" inputmode="numeric" placeholder="6-значный код из письма" style="display:none;text-align:center;font-size:20px;font-weight:700;letter-spacing:4px"><button class="sbtn" id="btnSendCode" onclick="sendEmailOtp()">Получить код на почту</button><button class="sbtn" id="btnVerifyCode" style="display:none;background:var(--green)" onclick="verifyEmailOtp()">Подтвердить код и войти</button></div></div>
+<div id="cab" class="mdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Профиль</div><div style="background:var(--fill);padding:16px;border-radius:18px;display:flex;align-items:center;gap:14px;margin-bottom:16px"><div style="width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;overflow:hidden;flex-shrink:0" id="uAva">К</div><div><div style="font-size:17px;font-weight:700" id="uTitle">Авторизован</div><div style="font-size:14px;color:var(--sub)" id="uCont">...</div></div></div><button class="sbtn" style="margin-bottom:14px" onclick="openAdd()">+ Добавить объявление</button><div style="font-size:16px;font-weight:700;margin:14px 0 8px">Мои объявления</div><div id="myAdsBox" style="margin-bottom:16px"></div><div class="mrow" onclick="openSettings()"><span>Настройки и тёмная тема</span><span style="color:var(--sub)">›</span></div><div class="mrow" style="color:#ff3b30" onclick="logoutCloud()"><span>Выйти из профиля</span><span>›</span></div><div class="mrow" style="color:#8e8e93;font-size:14px" onclick="deleteAccount()"><span>Удалить аккаунт</span><span>›</span></div></div>
+<div id="ban" class="mdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="openM('menu')" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Запрещенные товары</div><div style="font-size:14px;line-height:1.5;background:var(--fill);padding:16px;border-radius:16px"><p>• Оружие, боеприпасы, наркотики, документы, номера, лекарства, алкоголь, табак и иные запрещенные товары РФ.</p></div></div>
+<div id="settingsMdl" class="mdl">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+    <div style="font-size:22px;font-weight:700"><span onclick="openProfile()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹</span>Настройки</div>
+    <button onclick="document.body.classList.toggle('dark')" style="border:none;background:var(--fill);color:var(--txt);padding:7px 12px;border-radius:18px;font-size:13px;font-weight:600;cursor:pointer">🌓 Тема</button>
+  </div>
+  <div onclick="document.getElementById('avaFile').click()" style="position:relative;width:92px;height:92px;margin:4px 0 22px;cursor:pointer">
+    <div id="setAvaBox" style="width:92px;height:92px;border-radius:50%;background:#dbeafe;display:flex;align-items:center;justify-content:center;overflow:hidden">
+      <svg viewBox="0 0 24 24" style="width:56px;height:56px;fill:#64748b"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+    </div>
+    <div style="position:absolute;right:0;bottom:0;width:28px;height:28px;border-radius:50%;background:var(--green);border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px">📷</div>
+    <input type="file" id="avaFile" accept="image/*" style="display:none" onchange="uploadAvatar(this)">
+  </div>
+  <div style="font-size:20px;font-weight:700;margin-bottom:14px">Личные данные</div>
+  <div style="display:inline-flex;background:var(--fill);border-radius:22px;padding:3px;margin-bottom:18px">
+    <button type="button" id="segPriv" onclick="setAccType('private')" style="border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:600;padding:9px 18px;border-radius:19px;cursor:pointer">Частное лицо</button>
+    <button type="button" id="segComp" onclick="setAccType('company')" style="border:none;background:transparent;color:var(--accent);font-size:14px;font-weight:600;padding:9px 18px;border-radius:19px;cursor:pointer">Компания</button>
+  </div>
+  <div id="compNameWrap" style="display:none">
+    <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Название компании (СТО / Авторазбор)</div>
+    <input id="setCompName" class="inp" placeholder="Например: Авторазбор Грозный">
+  </div>
+  <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Имя</div>
+  <input id="setFirst" class="inp" placeholder="Введите имя">
+  <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Фамилия</div>
+  <input id="setLast" class="inp" placeholder="Введите фамилию">
+  <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Отчество</div>
+  <input id="setMid" class="inp" placeholder="Необязательно">
+  <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Короткое имя</div>
+  <input id="setShort" class="inp" placeholder="Отображается в объявлениях">
+  <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Телефон / WhatsApp</div>
+  <input id="setPhone" class="inp" type="tel" placeholder="89280000000">
+  <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Город</div>
+  <select id="setCity" class="inp">
+    <option value="Грозный">Грозный</option>
+    <option value="Серноводск">Серноводск</option>
+    <option value="Махачкала">Махачкала</option>
+    <option value="Хасавюрт">Хасавюрт</option>
+    <option value="Гудермес">Гудермес</option>
+    <option value="Аргун">Аргун</option>
+    <option value="Шали">Шали</option>
+    <option value="Назрань">Назрань</option>
+  </select>
+  <button class="sbtn" id="saveProfBtn" style="background:var(--green);margin-top:8px" onclick="saveSettings()">Сохранить</button>
+</div>
+
+  <script>
 const SB_URL = 'https://' + 'sytocvfiiwcjqjekkaqs' + '.supabase.co';
 const SB_KEY = 'sb_publishable_ygs5ulM9jENksLredPlgyg_suIgHBH0';
 let tp = 'all', city = '', db = [], curChat = null, chatPoll = null;
