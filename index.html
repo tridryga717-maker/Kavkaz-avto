@@ -19,7 +19,7 @@ body.dark{
   --glass:rgba(18,18,20,0.9);
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none}
-input,textarea{user-select:text;-webkit-user-select:text}
+input,textarea,select{user-select:text;-webkit-user-select:text}
 html,body{overscroll-behavior-y:none;background:var(--bg);color:var(--txt)}
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;transition:background .2s}
 
@@ -54,7 +54,6 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom));max-width:480px;mar
 .prm:active{transform:scale(0.96)}
 .pimg{height:108px;background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:12px;font-weight:800;font-size:13px;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
 
-/* Вкладки 1-в-1 как в Кавказ Маркете */
 .tabs-wrap{padding:16px 16px 12px;display:flex;align-items:center;gap:18px;overflow-x:auto;scrollbar-width:none}
 .tabs-wrap::-webkit-scrollbar{display:none}
 .tab{font-size:22px;font-weight:700;letter-spacing:-0.5px;color:#c5c7cd;cursor:pointer;transition:color .18s,transform .12s;white-space:nowrap}
@@ -88,11 +87,11 @@ body.dark .tab.act{color:#ffffff}
 .skel-ln{height:12px;border-radius:6px;margin:10px;background:linear-gradient(90deg,var(--fill) 25%,rgba(150,150,150,0.14) 50%,var(--fill) 75%);background-size:200% 100%;animation:shimmer 1.3s infinite}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
-.nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 0 calc(8px + env(safe-area-inset-bottom));border-top:0.5px solid var(--brd);z-index:10;text-align:center;font-size:10.5px;font-weight:500;color:#8e929b}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 0 calc(8px + env(safe-area-inset-bottom));border-top:0.5px solid var(--brd);z-index:25;text-align:center;font-size:10.5px;font-weight:500;color:#8e929b}
 .nbtn{cursor:pointer}.nbtn.act{color:#3b82f6;font-weight:600}
 .nbtn svg{width:23px;height:23px;display:block;margin:0 auto 3px;stroke-width:1.75}
 
-.mdl{display:none;position:fixed;inset:0;max-width:480px;margin:0 auto;background:var(--bg);z-index:20;padding:calc(16px + env(safe-area-inset-top)) 16px 32px;overflow-y:auto}
+.mdl{display:none;position:fixed;inset:0;max-width:480px;margin:0 auto;background:var(--bg);z-index:20;padding:calc(16px + env(safe-area-inset-top)) 16px calc(84px + env(safe-area-inset-bottom));overflow-y:auto}
 .mdl.open{display:block;animation:slideUp .22s ease-out}
 @keyframes slideUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
 .tile{border-radius:18px;padding:16px;height:94px;display:flex;flex-direction:column;justify-content:space-between;color:#111;font-size:15px;font-weight:600;cursor:pointer}
@@ -110,12 +109,11 @@ body.dark .tab.act{color:#ffffff}
 .bub.me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
 .bub.them{align-self:flex-start;background:var(--fill);color:var(--txt);border-bottom-left-radius:4px}
 .bub-t{font-size:10px;opacity:0.65;margin-top:4px;text-align:right}
-.chat-bar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;border-top:0.5px solid var(--brd)}
+.chat-bar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;border-top:0.5px solid var(--brd);z-index:30}
 .my-ad{display:flex;justify-content:space-between;align-items:center;background:var(--fill);padding:12px 14px;border-radius:14px;margin-bottom:8px;gap:10px}
 </style>
 </head>
 <body>
-
 <div class="top">
   <div class="icon-btn" onclick="openM('menu')" title="Каталог">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
@@ -189,14 +187,9 @@ body.dark .tab.act{color:#ffffff}
   </div>
 </div>
 
-
 <div class="row" style="padding-top:4px">
   <div class="str" onclick="openAdd()">
-    <div class="sring add-ring">
-      <div class="sin">
-        <svg style="width:26px;height:26px;color:#f59e0b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-      </div>
-    </div>Добавить
+    <div class="sring add-ring"><div class="sin"><svg style="width:26px;height:26px;color:#f59e0b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div></div>Добавить
   </div>
   <div class="str" onclick="pickCity('',this)"><div class="sring act"><div class="sin">🏔️</div></div>Весь Кавказ</div>
   <div class="str" onclick="pickCity('Серноводское',this)"><div class="sring"><div class="sin">🏡</div></div>Серноводск</div>
@@ -234,24 +227,14 @@ body.dark .tab.act{color:#ffffff}
   <div class="nbtn" onclick="openChatList()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Общение</div>
   <div class="nbtn" onclick="openProfile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>Профиль</div>
 </div>
-<div class="mdl" id="filterMdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Фильтры</div><select id="sortSel" class="inp"><option value="new">Сначала свежие</option><option value="cheap">Сначала дешевле</option><option value="exp">Сначала дороже</option></select><div style="display:flex;gap:10px;margin-bottom:16px"><input id="minP" class="inp" type="number" placeholder="Цена от"><input id="maxP" class="inp" type="number" placeholder="Цена до"></div><button class="sbtn" onclick="closeAll();go()">Показать</button></div>
-<div class="mdl" id="menu"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Меню</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px"><div class="tile" style="background:#efe9f4" onclick="openProfile()"><span>👤</span>Личный кабинет</div><div class="tile" style="background:#e6f7ef" onclick="alert('Бесплатно для первых магазинов!')"><span>💳</span>0 ₽ (Акция)</div></div><div class="tile" style="background:#e8f0ec;margin-bottom:16px" onclick="openAdd()"><span>📎</span>Подключить магазин или СТО</div><div class="mrow" onclick="alert('Только авто, автозапчасти и СТО Кавказа')"><span>Правила подачи</span><span style="color:var(--sub)">›</span></div><div class="mrow" onclick="openM('ban')"><span>Запрещенные товары</span><span style="color:var(--sub)">›</span></div><div class="mrow" onclick="document.body.classList.toggle('dark')"><span>Тёмная тема iOS</span><span>🌓</span></div></div>
-<div class="mdl" id="add"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Новое объявление</div><select id="fT" class="inp" onchange="toggleFormFields()"><option value="car">Автомобиль (продажа)</option><option value="part">Автозапчасть / Масло / Разбор</option><option value="srv">Мастер / Автосервис (СТО)</option></select><label class="file-box" for="fMedia"><div id="mediaLabel">📸 Выбрать фото или видео (до 25 МБ)</div><input type="file" id="fMedia" accept="image/*,video/*" style="display:none" onchange="previewFile(this)"></label><div id="mediaPreview" style="text-align:center;margin-bottom:10px"></div><div id="carFields"><input id="fCarModel" class="inp" placeholder="Марка, модель и год"><input id="fCarBody" class="inp" placeholder="Пробег и кузов"><input id="fCarEng" class="inp" placeholder="Двигатель и КПП"></div><div id="otherFields" style="display:none"><input id="fN" class="inp" placeholder="Название"><input id="fSpec" class="inp" placeholder="Характеристики"></div><input id="fP" class="inp" type="number" placeholder="Цена в рублях"><input id="fS" class="inp" placeholder="Город или адрес"><input id="fPh" class="inp" type="tel" placeholder="Телефон (89280000000)"><button class="sbtn" id="pubBtn" onclick="publishToCloud()">Опубликовать</button></div>
-<div class="mdl" id="detailMdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Подробности</div><div id="detailBody"></div></div>
-<div class="mdl" id="chat"><div style="font-size:22px;font-weight:700;margin-bottom:14px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Сообщения</div><div id="chatListBody"></div></div>
-<div class="mdl" id="chatRoom"><div style="position:sticky;top:0;background:var(--bg);padding-bottom:10px;z-index:5;border-bottom:0.5px solid var(--brd);margin-bottom:12px"><div style="font-size:18px;font-weight:700"><span onclick="openChatList()" style="cursor:pointer;margin-right:10px;color:var(--accent)">‹ Чаты</span><span id="roomTitle">Диалог</span></div><div style="font-size:12px;color:var(--sub);margin-top:2px" id="roomSub"></div></div><div class="chat-box" id="roomMsgs"></div><div class="chat-bar"><input id="msgInp" class="inp" style="margin:0;flex:1" placeholder="Написать сообщение..." onkeydown="if(event.key==='Enter')sendChatMsg()"><button class="sbtn" style="width:auto;padding:0 18px" onclick="sendChatMsg()">↑</button></div></div>
-<div id="auth" class="mdl" style="background:rgba(0,0,0,.45);padding:0;align-items:flex-end;justify-content:center" onclick="if(event.target==this)closeAll()"><div style="background:var(--bg);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:14px 18px calc(28px + env(safe-area-inset-bottom));text-align:center"><div style="width:40px;height:5px;background:var(--sub);opacity:0.4;border-radius:4px;margin:0 auto 18px"></div><div style="font-size:22px;font-weight:700;margin-bottom:8px">Вход по коду на почту</div><div style="font-size:14px;color:var(--sub);margin-bottom:18px" id="authHint">Отправим 6-значный код на ваш Email</div><input id="authEmail" class="inp" type="email" placeholder="Введите ваш Email"><input id="authCode" class="inp" type="number" inputmode="numeric" placeholder="6-значный код из письма" style="display:none;text-align:center;font-size:20px;font-weight:700;letter-spacing:4px"><button class="sbtn" id="btnSendCode" onclick="sendEmailOtp()">Получить код на почту</button><button class="sbtn" id="btnVerifyCode" style="display:none;background:var(--green)" onclick="verifyEmailOtp()">Подтвердить код и войти</button></div></div>
-<div id="cab" class="mdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Профиль</div><div style="background:var(--fill);padding:16px;border-radius:18px;display:flex;align-items:center;gap:14px;margin-bottom:16px"><div style="width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700" id="uAva">К</div><div><div style="font-size:17px;font-weight:700">Авторизован</div><div style="font-size:14px;color:var(--sub)" id="uCont">...</div></div></div><button class="sbtn" style="margin-bottom:14px" onclick="openAdd()">+ Добавить объявление</button><div style="font-size:16px;font-weight:700;margin:14px 0 8px">Мои объявления</div><div id="myAdsBox" style="margin-bottom:16px"></div><div class="mrow" onclick="openM('menu')"><span>Настройки и тёмная тема</span><span style="color:var(--sub)">›</span></div><div class="mrow" style="color:#ff3b30" onclick="logoutCloud()"><span>Выйти из профиля</span><span>›</span></div><div class="mrow" style="color:#8e8e93;font-size:14px" onclick="deleteAccount()"><span>Удалить аккаунт</span><span>›</span></div></div>
-<div id="ban" class="mdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="openM('menu')" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Запрещенные товары</div><div style="font-size:14px;line-height:1.5;background:var(--fill);padding:16px;border-radius:16px"><p>• Оружие, боеприпасы, наркотики, документы, номера, лекарства, алкоголь, табак и иные запрещенные товары РФ.</p></div></div>
 
+<div class="mdl" id="filterMdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Фильтры</div><select id="sortSel" class="inp"><option value="new">Сначала свежие</option><option value="cheap">Сначала дешевле</option><option value="exp">Сначала дороже</option></select><div style="display:flex;gap:10px;margin-bottom:16px"><input id="minP" class="inp" type="number" placeholder="Цена от"><input id="maxP" class="inp" type="number" placeholder="Цена до"></div><button class="sbtn" onclick="closeAll();go()">Показать</button></div>
 <script>
 const SB_URL = 'https://' + 'sytocvfiiwcjqjekkaqs' + '.supabase.co';
-
-
-
 const SB_KEY = 'sb_publishable_ygs5ulM9jENksLredPlgyg_suIgHBH0';
 let tp = 'all', city = '', db = [], curChat = null, chatPoll = null;
 let favs = JSON.parse(localStorage.getItem('ap_favs') || '[]');
+let curProfile = null, accType = 'private', tempAvaUrl = '';
 
 function esc(str){ return str ? String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])) : ''; }
 function isVideo(url){ return url && /\.(mp4|mov|webm|ogg|m4v)(\?|$)/i.test(url); }
@@ -260,6 +243,14 @@ function closeAll(){
   if(chatPoll){ clearInterval(chatPoll); chatPoll = null; }
   document.querySelectorAll('.mdl').forEach(m => m.classList.remove('open'));
   document.getElementById('auth').style.display = 'none';
+}
+
+function getUserIdFromToken(){
+  try {
+    const t = localStorage.getItem('sb_access_token');
+    if(!t) return null;
+    return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub;
+  } catch(e){ return null; }
 }
 
 function toggleFav(id, btn){
@@ -300,7 +291,21 @@ async function sbFetch(path, opts = {}){
   return res;
 }
 
-function openAdd(){ if(needAuth()) return; openM('add'); }
+async function openAdd(){
+  if(needAuth()) return;
+  openM('add');
+  if(!curProfile){
+    const uid = getUserIdFromToken();
+    if(uid){
+      const r = await sbFetch(`/rest/v1/profiles?id=eq.${uid}&select=*`);
+      if(r.ok){ const a = await r.json(); curProfile = a[0] || null; }
+    }
+  }
+  if(curProfile){
+    if(!fPh.value && curProfile.phone) fPh.value = curProfile.phone;
+    if(!fS.value && curProfile.city) fS.value = curProfile.city;
+  }
+}
 
 function previewFile(input){
   const file = input.files[0];
@@ -424,12 +429,15 @@ async function verifyEmailOtp(){
   } catch(e) { alert(e.message); }
   btnVerifyCode.disabled = false; btnVerifyCode.innerText = 'Подтвердить код и войти';
 }
-
-function openProfile(){
+async function openProfile(){
   if(needAuth()) return;
   closeAll();
   const email = localStorage.getItem('sb_user_email');
-  uCont.innerText = email; uAva.innerText = email[0].toUpperCase();
+  const uid = getUserIdFromToken();
+  uCont.innerText = email;
+  uTitle.innerText = 'Авторизован';
+  uAva.innerHTML = email[0].toUpperCase();
+
   const mine = db.filter(x => x.user_email === email);
   myAdsBox.innerHTML = mine.length ? mine.map(m => `
     <div class="my-ad">
@@ -441,6 +449,94 @@ function openProfile(){
     </div>
   `).join('') : '<div style="font-size:13px;color:var(--sub);padding:10px 0">У вас пока нет активных объявлений</div>';
   cab.classList.add('open');
+
+  if(uid){
+    const res = await sbFetch(`/rest/v1/profiles?id=eq.${uid}&select=*`);
+    if(res.ok){
+      const arr = await res.json();
+      curProfile = arr[0] || null;
+      if(curProfile){
+        const name = (curProfile.account_type === 'company' && curProfile.company_name)
+          ? curProfile.company_name
+          : (curProfile.short_name || curProfile.first_name || 'Авторизован');
+        uTitle.innerText = name;
+        if(curProfile.avatar_url) uAva.innerHTML = `<img src="${esc(curProfile.avatar_url)}" style="width:100%;height:100%;object-fit:cover">`;
+        else uAva.innerText = name[0].toUpperCase();
+      }
+    }
+  }
+}
+
+function setAccType(t){
+  accType = t;
+  segPriv.style.background = t === 'private' ? 'var(--accent)' : 'transparent';
+  segPriv.style.color = t === 'private' ? '#fff' : 'var(--accent)';
+  segComp.style.background = t === 'company' ? 'var(--accent)' : 'transparent';
+  segComp.style.color = t === 'company' ? '#fff' : 'var(--accent)';
+  compNameWrap.style.display = t === 'company' ? 'block' : 'none';
+}
+
+function openSettings(){
+  openM('settingsMdl');
+  const p = curProfile || {};
+  setAccType(p.account_type || 'private');
+  setCompName.value = p.company_name || '';
+  setFirst.value = p.first_name || '';
+  setLast.value = p.last_name || '';
+  setMid.value = p.middle_name || '';
+  setShort.value = p.short_name || '';
+  setPhone.value = p.phone || '';
+  if(p.city) setCity.value = p.city;
+  tempAvaUrl = p.avatar_url || '';
+  if(tempAvaUrl) setAvaBox.innerHTML = `<img src="${esc(tempAvaUrl)}" style="width:100%;height:100%;object-fit:cover">`;
+}
+
+async function uploadAvatar(input){
+  const file = input.files[0];
+  const uid = getUserIdFromToken();
+  if(!file || !uid) return;
+  saveProfBtn.disabled = true; saveProfBtn.innerText = 'Загрузка фото...';
+  try {
+    const ext = file.name.split('.').pop();
+    const path = `avatars/${uid}_${Date.now()}.${ext}`;
+    const upRes = await sbFetch(`/storage/v1/object/media/${path}`, {
+      method: 'POST', headers: { 'Content-Type': file.type }, body: file
+    });
+    if(!upRes.ok) throw new Error('Не удалось загрузить фото');
+    tempAvaUrl = `${SB_URL}/storage/v1/object/public/media/${path}`;
+    setAvaBox.innerHTML = `<img src="${esc(tempAvaUrl)}" style="width:100%;height:100%;object-fit:cover">`;
+  } catch(e){ alert(e.message); }
+  saveProfBtn.disabled = false; saveProfBtn.innerText = 'Сохранить';
+}
+
+async function saveSettings(){
+  const uid = getUserIdFromToken();
+  if(!uid) return alert('Войдите в аккаунт заново');
+  saveProfBtn.disabled = true; saveProfBtn.innerText = 'Сохранение...';
+  const body = {
+    id: uid,
+    account_type: accType,
+    company_name: accType === 'company' ? setCompName.value.trim() : null,
+    first_name: setFirst.value.trim(),
+    last_name: setLast.value.trim(),
+    middle_name: setMid.value.trim(),
+    short_name: setShort.value.trim(),
+    phone: setPhone.value.trim(),
+    city: setCity.value,
+    avatar_url: tempAvaUrl
+  };
+  const res = await sbFetch('/rest/v1/profiles?on_conflict=id', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+    body: JSON.stringify(body)
+  });
+  saveProfBtn.disabled = false; saveProfBtn.innerText = 'Сохранить';
+  if(res.ok){
+    curProfile = body;
+    openProfile();
+  } else {
+    alert('Ошибка сохранения (' + res.status + ')');
+  }
 }
 
 async function deleteMyAd(id){
@@ -453,7 +549,9 @@ async function deleteMyAd(id){
 async function deleteAccount(){
   if(!confirm('Удалить ваш аккаунт и все активные объявления? Это действие необратимо.')) return;
   const email = localStorage.getItem('sb_user_email');
+  const uid = getUserIdFromToken();
   if(email) await sbFetch(`/rest/v1/listings?user_email=eq.${encodeURIComponent(email)}`, { method: 'DELETE' });
+  if(uid) await sbFetch(`/rest/v1/profiles?id=eq.${uid}`, { method: 'DELETE' });
   logoutCloud();
   await loadFromCloud();
   alert('Ваш аккаунт и объявления удалены.');
@@ -463,6 +561,7 @@ function logoutCloud(){
   localStorage.removeItem('sb_user_email');
   localStorage.removeItem('sb_access_token');
   localStorage.removeItem('sb_refresh_token');
+  curProfile = null;
   closeAll();
 }
 
@@ -598,4 +697,3 @@ loadFromCloud();
 </script>
 </body>
 </html>
-
