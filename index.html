@@ -136,30 +136,59 @@ body.dark .tab.act{color:#ffffff}
 <div class="row">
   <div class="cat" id="c-car" onclick="pickCat('car','',this)">
     <div class="cbox">
-      <img src="gelik.png" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 120 80%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%23374151%22/><stop offset=%22100%25%22 stop-color=%22%23111827%22/></linearGradient></defs><rect x=%2214%22 y=%2214%22 width=%2274%22 height=%2242%22 rx=%227%22 fill=%22url(%23g)%22/><path d=%22M84 22 L106 33 L108 56 L84 56 Z%22 fill=%22url(%23g)%22/><rect x=%2210%22 y=%2220%22 width=%226%22 height=%2224%22 rx=%223%22 fill=%22%231f2937%22/><rect x=%2222%22 y=%2219%22 width=%2222%22 height=%2216%22 rx=%223%22 fill=%22%2393c5fd%22/><rect x=%2248%22 y=%2219%22 width=%2222%22 height=%2216%22 rx=%223%22 fill=%22%2393c5fd%22/><path d=%22M74 19 L84 19 L98 33 L74 33 Z%22 fill=%22%2393c5fd%22/><circle cx=%22105%22 cy=%2243%22 r=%225%22 fill=%22%23fef08a%22 stroke=%22%23fff%22 stroke-width=%221.5%22/><circle cx=%2232%22 cy=%2258%22 r=%2213%22 fill=%22%23111827%22/><circle cx=%2232%22 cy=%2258%22 r=%226.5%22 fill=%22%23d1d5db%22/><circle cx=%2288%22 cy=%2258%22 r=%2213%22 fill=%22%23111827%22/><circle cx=%2288%22 cy=%2258%22 r=%226.5%22 fill=%22%23d1d5db%22/></svg>'" alt="Авто">
+      <svg viewBox="0 0 120 75" style="width:66px;height:44px;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.18))">
+        <defs><linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#374151"/><stop offset="100%" stop-color="#111827"/></linearGradient></defs>
+        <rect x="8" y="22" width="6" height="22" rx="3" fill="#1f2937"/>
+        <rect x="13" y="14" width="72" height="40" rx="6" fill="url(#gBody)"/>
+        <path d="M81 21 L106 32 L108 54 L81 54 Z" fill="url(#gBody)"/>
+        <rect x="20" y="19" width="21" height="15" rx="2.5" fill="#93c5fd"/>
+        <rect x="45" y="19" width="21" height="15" rx="2.5" fill="#93c5fd"/>
+        <path d="M70 19 L80 19 L95 32 L70 32 Z" fill="#93c5fd"/>
+        <circle cx="105" cy="42" r="4.5" fill="#fef08a" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="31" cy="56" r="12" fill="#111827"/><circle cx="31" cy="56" r="6" fill="#d1d5db"/>
+        <circle cx="88" cy="56" r="12" fill="#111827"/><circle cx="88" cy="56" r="6" fill="#d1d5db"/>
+      </svg>
     </div>Авто
   </div>
   <div class="cat" id="c-part" onclick="pickCat('part','',this)">
     <div class="cbox">
-      <img src="part3d.png" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><defs><linearGradient id=%22p%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%23e5e7eb%22/><stop offset=%22100%25%22 stop-color=%22%236b7280%22/></linearGradient></defs><circle cx=%2250%22 cy=%2250%22 r=%2234%22 fill=%22url(%23p)%22 stroke=%22%234b5563%22 stroke-width=%223%22/><circle cx=%2250%22 cy=%2250%22 r=%2214%22 fill=%22%23374151%22/><path d=%22M56 16 A34 34 0 0 1 84 44 L66 46 A16 16 0 0 0 54 34 Z%22 fill=%22%23ef4444%22/></svg>'" alt="Запчасти">
+      <svg viewBox="0 0 100 100" style="width:52px;height:52px;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.15))">
+        <defs><linearGradient id="pGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e5e7eb"/><stop offset="100%" stop-color="#6b7280"/></linearGradient></defs>
+        <circle cx="50" cy="50" r="34" fill="url(#pGrad)" stroke="#4b5563" stroke-width="3"/>
+        <circle cx="50" cy="50" r="13" fill="#374151"/>
+        <path d="M56 16 A34 34 0 0 1 84 44 L66 46 A16 16 0 0 0 54 34 Z" fill="#ef4444"/>
+      </svg>
     </div>Запчасти
   </div>
   <div class="cat" id="c-raz" onclick="pickCat('all','разбор',this)">
     <div class="cbox">
-      <img src="razbor3d.png" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><circle cx=%2242%22 cy=%2256%22 r=%2226%22 fill=%22%231f2937%22/><circle cx=%2242%22 cy=%2256%22 r=%2213%22 fill=%22%239ca3af%22/><rect x=%2264%22 y=%2220%22 width=%2210%22 height=%2254%22 rx=%225%22 transform=%22rotate(18 69 47)%22 fill=%22%233b82f6%22/><path d=%22M60 28 Q78 32 62 38 Q78 44 60 50 Q78 56 60 62%22 fill=%22none%22 stroke=%22%23ef4444%22 stroke-width=%225%22 stroke-linecap=%22round%22/></svg>'" alt="Авторазбор">
+      <svg viewBox="0 0 100 100" style="width:52px;height:52px;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.15))">
+        <circle cx="42" cy="56" r="25" fill="#1f2937"/><circle cx="42" cy="56" r="12" fill="#9ca3af"/>
+        <rect x="64" y="20" width="9" height="52" rx="4.5" transform="rotate(18 69 47)" fill="#3b82f6"/>
+        <path d="M60 28 Q78 32 62 38 Q78 44 60 50 Q78 56 60 62" fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
     </div>Авторазбор
   </div>
   <div class="cat" id="c-srv" onclick="pickCat('srv','',this)">
     <div class="cbox">
-      <img src="srv3d.png" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><defs><linearGradient id=%22s%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%233b82f6%22/><stop offset=%22100%25%22 stop-color=%22%231d4ed8%22/></linearGradient></defs><path d=%22M72 22 A18 18 0 0 0 52 40 L24 68 A7 7 0 0 0 34 78 L62 50 A18 18 0 0 0 80 30 L69 36 L64 31 Z%22 fill=%22url(%23s)%22/></svg>'" alt="Сервисы">
+      <svg viewBox="0 0 100 100" style="width:52px;height:52px;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.15))">
+        <defs><linearGradient id="sGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs>
+        <path d="M72 22 A18 18 0 0 0 52 40 L24 68 A7 7 0 0 0 34 78 L62 50 A18 18 0 0 0 80 30 L69 36 L64 31 Z" fill="url(#sGrad)"/>
+      </svg>
     </div>Сервисы
   </div>
   <div class="cat" id="c-oil" onclick="pickCat('part','масло',this)">
     <div class="cbox">
-      <img src="oil3d.png" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><defs><linearGradient id=%22o%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%23f59e0b%22/><stop offset=%22100%25%22 stop-color=%22%23d97706%22/></linearGradient></defs><rect x=%2228%22 y=%2224%22 width=%2244%22 height=%2258%22 rx=%2210%22 fill=%22url(%23o)%22/><rect x=%2238%22 y=%2215%22 width=%2214%22 height=%2210%22 rx=%223%22 fill=%22%23dc2626%22/><rect x=%2236%22 y=%2240%22 width=%2228%22 height=%2224%22 rx=%225%22 fill=%22%23ffffff%22 opacity=%220.9%22/></svg>'" alt="Масла">
+      <svg viewBox="0 0 100 100" style="width:52px;height:52px;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.15))">
+        <defs><linearGradient id="oGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706"/></linearGradient></defs>
+        <rect x="28" y="24" width="44" height="58" rx="10" fill="url(#oGrad)"/>
+        <rect x="38" y="15" width="14" height="10" rx="3" fill="#dc2626"/>
+        <rect x="36" y="40" width="28" height="24" rx="5" fill="#ffffff" opacity="0.92"/>
+      </svg>
     </div>Масла
   </div>
 </div>
+
 
 <div class="row" style="padding-top:4px">
   <div class="str" onclick="openAdd()">
