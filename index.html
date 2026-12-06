@@ -9,123 +9,194 @@
 <title>АвтоПоиск Кавказ</title>
 <style>
 :root{
-  --bg:#f2f2f7;--sec:#ffffff;--fill:#e5e5ea;--txt:#000000;--sub:#8e8e93;
-  --brd:rgba(60,60,67,0.12);--crd:#ffffff;--accent:#007aff;--green:#34c759;
-  --glass:rgba(249,249,249,0.85);
+  --bg:#ffffff;--sec:#ffffff;--fill:#f3f4f6;--txt:#141517;--sub:#9ca0a8;
+  --brd:rgba(0,0,0,0.05);--crd:#f3f4f6;--accent:#3b82f6;--green:#22c55e;
+  --glass:rgba(255,255,255,0.92);
 }
 body.dark{
-  --bg:#000000;--sec:#1c1c1e;--fill:#2c2c2e;--txt:#ffffff;--sub:#8e8e93;
-  --brd:rgba(255,255,255,0.15);--crd:#1c1c1e;--accent:#0a84ff;--green:#30d158;
-  --glass:rgba(28,28,30,0.85);
+  --bg:#000000;--sec:#1c1c1e;--fill:#1c1c1e;--txt:#ffffff;--sub:#8e8e93;
+  --brd:rgba(255,255,255,0.12);--crd:#1c1c1e;--accent:#3b82f6;--green:#30d158;
+  --glass:rgba(18,18,20,0.9);
 }
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--txt);padding-bottom:calc(88px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;transition:background .2s}
-.top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;position:sticky;top:0;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:10;border-bottom:0.5px solid var(--brd)}
-.srch{flex:1;display:flex;align-items:center;background:var(--fill);border-radius:12px;padding:0 12px;gap:8px;height:40px}
-.srch input{border:none;background:none;width:100%;font-size:16px;color:var(--txt);outline:none}
-.icon-btn{width:38px;height:38px;border-radius:50%;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:19px;cursor:pointer;transition:transform .1s;position:relative}
-.icon-btn:active{transform:scale(0.92)}
-.row{display:flex;gap:12px;padding:12px 16px;overflow-x:auto;scrollbar-width:none}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",sans-serif;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none}
+input,textarea{user-select:text;-webkit-user-select:text}
+html,body{overscroll-behavior-y:none;background:var(--bg);color:var(--txt)}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;transition:background .2s}
+
+.top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;position:sticky;top:0;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:10}
+.srch{flex:1;display:flex;align-items:center;background:var(--fill);border-radius:14px;padding:0 12px;gap:8px;height:40px}
+.srch input{border:none;background:none;width:100%;font-size:15px;color:var(--txt);outline:none}
+.srch input::placeholder{color:var(--sub)}
+.icon-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--txt);cursor:pointer;transition:transform .12s;flex-shrink:0}
+.icon-btn:active{transform:scale(0.9)}
+.icon-btn svg{width:22px;height:22px;stroke-width:1.8}
+
+.row{display:flex;gap:12px;padding:10px 16px;overflow-x:auto;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
-.cat{flex:0 0 84px;text-align:center;font-size:12.5px;font-weight:600;cursor:pointer;transition:transform .15s}
+
+.cat{flex:0 0 82px;text-align:center;font-size:12px;font-weight:500;color:var(--txt);cursor:pointer;transition:transform .15s;line-height:1.25}
 .cat:active{transform:scale(0.94)}
-.cbox{width:84px;height:78px;background:var(--crd);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:6px;box-shadow:0 2px 8px rgba(0,0,0,0.04);border:2px solid transparent}
-.cat.act .cbox{border-color:var(--accent);background:rgba(0,122,255,0.08)}
-.cat.act{color:var(--accent)}
-.str{flex:0 0 74px;text-align:center;font-size:12px;font-weight:500;cursor:pointer}
-.sring{width:70px;height:70px;border-radius:50%;padding:2.5px;border:2.5px solid var(--sub);margin:0 auto 5px;transition:border-color .2s}
-.sring.y{border-color:#ff9500}
-.sring.act{border-color:var(--accent)}
-.sin{width:100%;height:100%;border-radius:50%;background:var(--crd);display:flex;align-items:center;justify-content:center;font-size:25px}
-.h2{font-size:22px;font-weight:700;letter-spacing:-0.4px;padding:6px 16px 10px}
-.prm{flex:0 0 148px;background:var(--crd);border-radius:18px;overflow:hidden;font-size:12.5px;font-weight:500;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,0.05)}
-.pimg{height:104px;background:#1c3b70;color:#fff;padding:12px;font-weight:800;font-size:13px;display:flex;flex-direction:column;justify-content:center}
-.tabs-wrap{padding:6px 16px 14px}
-.tabs{display:flex;background:var(--fill);padding:3px;border-radius:12px}
-.tab{flex:1;text-align:center;padding:8px 4px;font-size:14px;font-weight:600;color:var(--txt);border-radius:9px;cursor:pointer;transition:all .2s}
-.tab.act{background:var(--crd);box-shadow:0 2px 6px rgba(0,0,0,0.12)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
-.card{background:var(--crd);border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.04);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .15s}
+.cbox{width:82px;height:78px;background:var(--fill);border-radius:20px;display:flex;align-items:center;justify-content:center;margin-bottom:6px;border:1.5px solid transparent;transition:all .15s;padding:6px;overflow:hidden}
+.cbox img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.16))}
+.cat.act .cbox{border-color:var(--accent);background:rgba(59,130,246,0.08)}
+.cat.act{color:var(--accent);font-weight:600}
+
+.str{flex:0 0 74px;text-align:center;font-size:12px;font-weight:500;color:var(--txt);cursor:pointer}
+.sring{width:68px;height:68px;border-radius:50%;padding:2.5px;background:linear-gradient(135deg,#3b82f6,#f59e0b);margin:0 auto 5px;transition:transform .15s}
+.str:active .sring{transform:scale(0.94)}
+.sring.add-ring{background:none;border:1.5px solid #f59e0b}
+.sring.act{background:linear-gradient(135deg,#3b82f6,#00c6ff);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+.sin{width:100%;height:100%;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:25px;border:2px solid var(--bg)}
+
+.h2{font-size:22px;font-weight:800;letter-spacing:-0.4px;padding:10px 16px 8px}
+
+.prm{flex:0 0 146px;background:var(--fill);border-radius:16px;overflow:hidden;font-size:12.5px;font-weight:500;cursor:pointer;transition:transform .15s}
+.prm:active{transform:scale(0.96)}
+.pimg{height:108px;background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:12px;font-weight:800;font-size:13px;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+
+/* Вкладки 1-в-1 как в Кавказ Маркете */
+.tabs-wrap{padding:16px 16px 12px;display:flex;align-items:center;gap:18px;overflow-x:auto;scrollbar-width:none}
+.tabs-wrap::-webkit-scrollbar{display:none}
+.tab{font-size:22px;font-weight:700;letter-spacing:-0.5px;color:#c5c7cd;cursor:pointer;transition:color .18s,transform .12s;white-space:nowrap}
+.tab:active{transform:scale(0.96)}
+.tab.act{color:#141517;font-weight:800}
+body.dark .tab{color:#48484a}
+body.dark .tab.act{color:#ffffff}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:2px 16px}
+.card{background:var(--bg);border-radius:16px;overflow:hidden;border:1px solid var(--brd);display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .15s}
 .card:active{transform:scale(0.97)}
-.ctop{position:relative;height:135px;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:38px;overflow:hidden}
+.ctop{position:relative;height:142px;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:38px;overflow:hidden}
 .ctop img,.ctop video{width:100%;height:100%;object-fit:cover}
-.vid-badge{position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.6);color:#fff;font-size:10px;padding:3px 7px;border-radius:8px;font-weight:600;backdrop-filter:blur(4px)}
+.fav-btn{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,0.32);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;color:#fff;z-index:2}
+.fav-btn.liked{color:#ff3b30;background:rgba(255,255,255,0.9)}
+.vid-badge{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,0.6);color:#fff;font-size:10px;padding:3px 7px;border-radius:8px;font-weight:600;backdrop-filter:blur(4px)}
 .cinf{padding:10px}
-.prc{font-size:16px;font-weight:700;margin-bottom:2px}
+.prc{font-size:16px;font-weight:700;margin-bottom:2px;letter-spacing:-0.2px}
 .ttl{font-size:13px;font-weight:500;margin-bottom:3px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.spc{font-size:11.5px;color:var(--sub);margin-bottom:3px}
+.spc{font-size:11.5px;color:var(--sub);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mta{font-size:11.5px;color:var(--sub)}
-.sts{font-size:11.5px;color:var(--green);font-weight:600;margin:3px 0 8px}
+.sts{font-size:11px;color:var(--green);font-weight:600;margin:4px 0 8px}
 .btns{display:flex;gap:5px}
 .btn{flex:1;text-align:center;padding:8px 2px;border-radius:10px;font-size:11.5px;font-weight:600;text-decoration:none;border:none;cursor:pointer}
-.call{background:rgba(0,122,255,0.12);color:var(--accent)}
-.wa{background:rgba(52,199,89,0.14);color:var(--green)}
+.call{background:rgba(59,130,246,0.1);color:var(--accent)}
+.wa{background:rgba(34,197,94,0.12);color:var(--green)}
 .msg-b{background:var(--fill);color:var(--txt)}
-.nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 0 calc(8px + env(safe-area-inset-bottom));border-top:0.5px solid var(--brd);z-index:10;text-align:center;font-size:10.5px;font-weight:500;color:var(--sub)}
-.nbtn{cursor:pointer}.nbtn.act{color:var(--accent)}
-.nbtn svg{width:24px;height:24px;display:block;margin:0 auto 3px;stroke-width:1.8}
+
+.skel{border-radius:16px;overflow:hidden;border:1px solid var(--brd);background:var(--bg)}
+.skel-img{height:142px;background:linear-gradient(90deg,var(--fill) 25%,rgba(150,150,150,0.14) 50%,var(--fill) 75%);background-size:200% 100%;animation:shimmer 1.3s infinite}
+.skel-ln{height:12px;border-radius:6px;margin:10px;background:linear-gradient(90deg,var(--fill) 25%,rgba(150,150,150,0.14) 50%,var(--fill) 75%);background-size:200% 100%;animation:shimmer 1.3s infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 0 calc(8px + env(safe-area-inset-bottom));border-top:0.5px solid var(--brd);z-index:10;text-align:center;font-size:10.5px;font-weight:500;color:#8e929b}
+.nbtn{cursor:pointer}.nbtn.act{color:#3b82f6;font-weight:600}
+.nbtn svg{width:23px;height:23px;display:block;margin:0 auto 3px;stroke-width:1.75}
+
 .mdl{display:none;position:fixed;inset:0;max-width:480px;margin:0 auto;background:var(--bg);z-index:20;padding:calc(16px + env(safe-area-inset-top)) 16px 32px;overflow-y:auto}
-.mdl.open{display:block;animation:slideUp .25s ease-out}
-@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.mdl.open{display:block;animation:slideUp .22s ease-out}
+@keyframes slideUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
 .tile{border-radius:18px;padding:16px;height:94px;display:flex;flex-direction:column;justify-content:space-between;color:#111;font-size:15px;font-weight:600;cursor:pointer}
-.mrow{display:flex;justify-content:space-between;align-items:center;padding:16px;background:var(--crd);border-radius:14px;margin-bottom:8px;font-size:16px;cursor:pointer}
-.inp{width:100%;padding:13px 14px;border-radius:12px;border:none;background:var(--crd);color:var(--txt);font-size:16px;margin-bottom:10px;outline:none}
-.file-box{display:block;background:var(--crd);border:1.5px dashed var(--accent);border-radius:14px;padding:16px;text-align:center;margin-bottom:12px;cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:16px;background:var(--fill);border-radius:14px;margin-bottom:8px;font-size:16px;cursor:pointer}
+.inp{width:100%;padding:13px 14px;border-radius:12px;border:none;background:var(--fill);color:var(--txt);font-size:16px;margin-bottom:10px;outline:none}
+.file-box{display:block;background:var(--fill);border:1.5px dashed var(--accent);border-radius:14px;padding:16px;text-align:center;margin-bottom:12px;cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
 .sbtn{width:100%;padding:15px;border:none;border-radius:14px;background:var(--accent);color:#fff;font-size:16px;font-weight:600;cursor:pointer;display:block;text-align:center;text-decoration:none}
 .sbtn:disabled{opacity:0.6}
-.shop-res{margin:2px 16px 14px;background:var(--crd);border-radius:16px;padding:12px}
+.shop-res{margin:2px 16px 14px;background:var(--fill);border-radius:16px;padding:12px}
 .shop-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:0.5px solid var(--brd);cursor:pointer}
 .shop-item:last-child{border-bottom:none;padding-bottom:0}
-.chat-item{background:var(--crd);padding:14px;border-radius:16px;margin-bottom:10px;cursor:pointer}
+.chat-item{background:var(--fill);padding:14px;border-radius:16px;margin-bottom:10px;cursor:pointer}
 .chat-box{display:flex;flex-direction:column;gap:8px;padding-bottom:76px}
 .bub{max-width:80%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.35;word-wrap:break-word}
 .bub.me{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-right-radius:4px}
-.bub.them{align-self:flex-start;background:var(--crd);color:var(--txt);border-bottom-left-radius:4px}
+.bub.them{align-self:flex-start;background:var(--fill);color:var(--txt);border-bottom-left-radius:4px}
 .bub-t{font-size:10px;opacity:0.65;margin-top:4px;text-align:right}
 .chat-bar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;border-top:0.5px solid var(--brd)}
-.my-ad{display:flex;justify-content:space-between;align-items:center;background:var(--crd);padding:12px 14px;border-radius:14px;margin-bottom:8px;gap:10px}
+.my-ad{display:flex;justify-content:space-between;align-items:center;background:var(--fill);padding:12px 14px;border-radius:14px;margin-bottom:8px;gap:10px}
 </style>
 </head>
 <body>
+
 <div class="top">
-  <div class="icon-btn" onclick="openM('menu')">☰</div>
+  <div class="icon-btn" onclick="openM('menu')" title="Каталог">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+  </div>
   <div class="srch">
-    <span>🔍</span>
-    <input id="q" placeholder="Авто, запчасти, СТО..." oninput="go()">
+    <svg style="width:18px;height:18px;color:var(--sub);flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+    <input id="q" placeholder="Поиск" oninput="go()">
     <span id="clr" style="display:none;cursor:pointer;color:var(--sub);font-size:14px" onclick="q.value='';go()">✕</span>
   </div>
-  <div class="icon-btn" onclick="openChatList()">💬</div>
+  <div class="icon-btn" onclick="openChatList()" title="Сообщения">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  </div>
+  <div class="icon-btn" onclick="openM('filterMdl')" title="Фильтры">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="4" y1="7" x2="14" y2="7"/><circle cx="17" cy="7" r="2.5"/><line x1="20" y1="17" x2="10" y2="17"/><circle cx="7" cy="17" r="2.5"/></svg>
+  </div>
 </div>
+
 <div class="row">
-  <div class="cat" id="c-car" onclick="pickCat('car','',this)"><div class="cbox">🚘</div>Авто</div>
-  <div class="cat" id="c-part" onclick="pickCat('part','',this)"><div class="cbox">⚙️</div>Запчасти</div>
-  <div class="cat" id="c-raz" onclick="pickCat('all','разбор',this)"><div class="cbox">🚗</div>Авторазбор</div>
-  <div class="cat" id="c-srv" onclick="pickCat('srv','',this)"><div class="cbox">🔧</div>Сервисы</div>
-  <div class="cat" id="c-oil" onclick="pickCat('part','масло',this)"><div class="cbox">🛢️</div>Масла</div>
+  <div class="cat" id="c-car" onclick="pickCat('car','',this)">
+    <div class="cbox">
+      <img src="gelik.png" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 120 80%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%23374151%22/><stop offset=%22100%25%22 stop-color=%22%23111827%22/></linearGradient></defs><rect x=%2214%22 y=%2214%22 width=%2274%22 height=%2242%22 rx=%227%22 fill=%22url(%23g)%22/><path d=%22M84 22 L106 33 L108 56 L84 56 Z%22 fill=%22url(%23g)%22/><rect x=%2210%22 y=%2220%22 width=%226%22 height=%2224%22 rx=%223%22 fill=%22%231f2937%22/><rect x=%2222%22 y=%2219%22 width=%2222%22 height=%2216%22 rx=%223%22 fill=%22%2393c5fd%22/><rect x=%2248%22 y=%2219%22 width=%2222%22 height=%2216%22 rx=%223%22 fill=%22%2393c5fd%22/><path d=%22M74 19 L84 19 L98 33 L74 33 Z%22 fill=%22%2393c5fd%22/><circle cx=%22105%22 cy=%2243%22 r=%225%22 fill=%22%23fef08a%22 stroke=%22%23fff%22 stroke-width=%221.5%22/><circle cx=%2232%22 cy=%2258%22 r=%2213%22 fill=%22%23111827%22/><circle cx=%2232%22 cy=%2258%22 r=%226.5%22 fill=%22%23d1d5db%22/><circle cx=%2288%22 cy=%2258%22 r=%2213%22 fill=%22%23111827%22/><circle cx=%2288%22 cy=%2258%22 r=%226.5%22 fill=%22%23d1d5db%22/></svg>'" alt="Авто">
+    </div>Авто
+  </div>
+  <div class="cat" id="c-part" onclick="pickCat('part','',this)">
+    <div class="cbox">
+      <img src="part3d.png" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><defs><linearGradient id=%22p%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%23e5e7eb%22/><stop offset=%22100%25%22 stop-color=%22%236b7280%22/></linearGradient></defs><circle cx=%2250%22 cy=%2250%22 r=%2234%22 fill=%22url(%23p)%22 stroke=%22%234b5563%22 stroke-width=%223%22/><circle cx=%2250%22 cy=%2250%22 r=%2214%22 fill=%22%23374151%22/><path d=%22M56 16 A34 34 0 0 1 84 44 L66 46 A16 16 0 0 0 54 34 Z%22 fill=%22%23ef4444%22/></svg>'" alt="Запчасти">
+    </div>Запчасти
+  </div>
+  <div class="cat" id="c-raz" onclick="pickCat('all','разбор',this)">
+    <div class="cbox">
+      <img src="razbor3d.png" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><circle cx=%2242%22 cy=%2256%22 r=%2226%22 fill=%22%231f2937%22/><circle cx=%2242%22 cy=%2256%22 r=%2213%22 fill=%22%239ca3af%22/><rect x=%2264%22 y=%2220%22 width=%2210%22 height=%2254%22 rx=%225%22 transform=%22rotate(18 69 47)%22 fill=%22%233b82f6%22/><path d=%22M60 28 Q78 32 62 38 Q78 44 60 50 Q78 56 60 62%22 fill=%22none%22 stroke=%22%23ef4444%22 stroke-width=%225%22 stroke-linecap=%22round%22/></svg>'" alt="Авторазбор">
+    </div>Авторазбор
+  </div>
+  <div class="cat" id="c-srv" onclick="pickCat('srv','',this)">
+    <div class="cbox">
+      <img src="srv3d.png" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><defs><linearGradient id=%22s%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%233b82f6%22/><stop offset=%22100%25%22 stop-color=%22%231d4ed8%22/></linearGradient></defs><path d=%22M72 22 A18 18 0 0 0 52 40 L24 68 A7 7 0 0 0 34 78 L62 50 A18 18 0 0 0 80 30 L69 36 L64 31 Z%22 fill=%22url(%23s)%22/></svg>'" alt="Сервисы">
+    </div>Сервисы
+  </div>
+  <div class="cat" id="c-oil" onclick="pickCat('part','масло',this)">
+    <div class="cbox">
+      <img src="oil3d.png" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><defs><linearGradient id=%22o%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%23f59e0b%22/><stop offset=%22100%25%22 stop-color=%22%23d97706%22/></linearGradient></defs><rect x=%2228%22 y=%2224%22 width=%2244%22 height=%2258%22 rx=%2210%22 fill=%22url(%23o)%22/><rect x=%2238%22 y=%2215%22 width=%2214%22 height=%2210%22 rx=%223%22 fill=%22%23dc2626%22/><rect x=%2236%22 y=%2240%22 width=%2228%22 height=%2224%22 rx=%225%22 fill=%22%23ffffff%22 opacity=%220.9%22/></svg>'" alt="Масла">
+    </div>Масла
+  </div>
 </div>
-<div class="row" style="padding-top:2px">
-  <div class="str" onclick="openAdd()"><div class="sring y"><div class="sin">📷</div></div>Добавить</div>
+
+<div class="row" style="padding-top:4px">
+  <div class="str" onclick="openAdd()">
+    <div class="sring add-ring">
+      <div class="sin">
+        <svg style="width:26px;height:26px;color:#f59e0b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </div>
+    </div>Добавить
+  </div>
   <div class="str" onclick="pickCity('',this)"><div class="sring act"><div class="sin">🏔️</div></div>Весь Кавказ</div>
   <div class="str" onclick="pickCity('Серноводское',this)"><div class="sring"><div class="sin">🏡</div></div>Серноводск</div>
   <div class="str" onclick="pickCity('Грозный',this)"><div class="sring"><div class="sin">🏙️</div></div>Грозный</div>
   <div class="str" onclick="pickCity('Махачкала',this)"><div class="sring"><div class="sin">🌊</div></div>Махачкала</div>
   <div class="str" onclick="pickCity('Хасавюрт',this)"><div class="sring"><div class="sin">🏪</div></div>Хасавюрт</div>
 </div>
+
 <div class="h2">Акции и СТО</div>
 <div class="row">
-  <div class="prm" onclick="q.value='свечи';go()"><div class="pimg">ПОИСК ЗАПЧАСТЕЙ<span style="color:#ffd60a;font-size:11px;margin-top:4px">МАГАЗИНЫ КАВКАЗА</span></div><div style="padding:10px">Свечи, колодки, фильтры</div></div>
-  <div class="prm" onclick="openAdd()"><div class="pimg" style="background:#065f46">ДЛЯ МАГАЗИНОВ<span style="color:#ffd60a;font-size:11px;margin-top:4px">0 ₽ РАЗМЕЩЕНИЕ</span></div><div style="padding:10px">Подключить магазин</div></div>
-  <div class="prm" onclick="pickCat('car','',document.getElementById('c-car'))"><div class="pimg" style="background:#7c2d12">ПРОДАТЬ АВТО<span style="color:#ffd60a;font-size:11px;margin-top:4px">БЫСТРЫЙ ВЫКУП</span></div><div style="padding:10px">Выложить машину</div></div>
+  <div class="prm" onclick="q.value='свечи';go()"><div class="pimg">ПОИСК ЗАПЧАСТЕЙ<span style="color:#fde047;font-size:11px;margin-top:4px">МАГАЗИНЫ КАВКАЗА</span></div><div style="padding:10px;line-height:1.3">Свечи, колодки и фильтры</div></div>
+  <div class="prm" onclick="openAdd()"><div class="pimg" style="background:linear-gradient(135deg,#065f46,#059669)">ДЛЯ МАГАЗИНОВ<span style="color:#fde047;font-size:11px;margin-top:4px">0 ₽ РАЗМЕЩЕНИЕ</span></div><div style="padding:10px;line-height:1.3">Подключить свой магазин</div></div>
+  <div class="prm" onclick="pickCat('car','',document.getElementById('c-car'))"><div class="pimg" style="background:linear-gradient(135deg,#7c2d12,#c2410c)">ПРОДАТЬ АВТО<span style="color:#fde047;font-size:11px;margin-top:4px">БЫСТРЫЙ ПОИСК</span></div><div style="padding:10px;line-height:1.3">Выложить авто бесплатно</div></div>
 </div>
+
 <div id="shopMatch" style="display:none"></div>
+
 <div class="tabs-wrap">
-  <div class="tabs">
-    <div class="tab act" id="t1" onclick="setT('all',this)">Свежие</div>
-    <div class="tab" id="t2" onclick="setT('car',this)">Автомобили</div>
-    <div class="tab" id="t3" onclick="setT('srv',this)">Сервисы</div>
-  </div>
+  <div class="tab act" id="t1" onclick="setT('all',this)">Свежие</div>
+  <div class="tab" id="t2" onclick="setT('car',this)">Автомобили</div>
+  <div class="tab" id="t3" onclick="setT('srv',this)">Сервисы</div>
 </div>
-<div class="grid" id="box"><p style="grid-column:1/-1;text-align:center;padding:30px;color:var(--sub)">Загрузка объявлений...</p></div>
+
+<div class="grid" id="box">
+  <div class="skel"><div class="skel-img"></div><div class="skel-ln" style="width:60%"></div><div class="skel-ln" style="width:85%"></div></div>
+  <div class="skel"><div class="skel-img"></div><div class="skel-ln" style="width:55%"></div><div class="skel-ln" style="width:80%"></div></div>
+  <div class="skel"><div class="skel-img"></div><div class="skel-ln" style="width:65%"></div><div class="skel-ln" style="width:75%"></div></div>
+  <div class="skel"><div class="skel-img"></div><div class="skel-ln" style="width:50%"></div><div class="skel-ln" style="width:90%"></div></div>
+</div>
 
 <div class="nav">
   <div class="nbtn act" onclick="closeAll();q.value='';city='';pickCat('all','',null);setT('all',t1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>Главная</div>
@@ -135,112 +206,11 @@ body{background:var(--bg);color:var(--txt);padding-bottom:calc(88px + env(safe-a
   <div class="nbtn" onclick="openProfile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>Профиль</div>
 </div>
 
-<div class="mdl" id="menu">
-  <div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Меню</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
-    <div class="tile" style="background:#efe9f4" onclick="openProfile()"><span>👤</span>Личный кабинет</div>
-    <div class="tile" style="background:#e6f7ef" onclick="alert('Бесплатно для первых магазинов!')"><span>💳</span>0 ₽ (Акция)</div>
-  </div>
-  <div class="tile" style="background:#e8f0ec;margin-bottom:16px" onclick="openAdd()"><span>📎</span>Подключить магазин или СТО</div>
-  <div class="mrow" onclick="alert('Только авто, автозапчасти и СТО Кавказа')"><span>Правила подачи</span><span style="color:var(--sub)">›</span></div>
-  <div class="mrow" onclick="openM('ban')"><span>Запрещенные товары/услуги</span><span style="color:var(--sub)">›</span></div>
-  <div class="mrow" onclick="document.body.classList.toggle('dark')"><span>Тёмная тема iOS</span><span>🌓</span></div>
-</div>
-
-<div class="mdl" id="add">
-  <div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Новое объявление</div>
-  <select id="fT" class="inp" onchange="toggleFormFields()">
-    <option value="car">Автомобиль (продажа)</option>
-    <option value="part">Автозапчасть / Масло / Разбор</option>
-    <option value="srv">Мастер / Автосервис (СТО)</option>
-  </select>
-  <label class="file-box" for="fMedia">
-    <div id="mediaLabel">📸 Выбрать фото или видео (до 25 МБ)</div>
-    <input type="file" id="fMedia" accept="image/*,video/*" style="display:none" onchange="previewFile(this)">
-  </label>
-  <div id="mediaPreview" style="text-align:center;margin-bottom:10px"></div>
-
-  <div id="carFields">
-    <input id="fCarModel" class="inp" placeholder="Марка, модель и год (напр. Toyota Camry 2014)">
-    <input id="fCarBody" class="inp" placeholder="Пробег и кузов (напр. 145 тыс. км • Не битая, крашено 2 детали)">
-    <input id="fCarEng" class="inp" placeholder="Двигатель и КПП (напр. 2.5 АТ, бензин, полный привод)">
-  </div>
-
-  <div id="otherFields" style="display:none">
-    <input id="fN" class="inp" placeholder="Название (напр. Колодки передние / Ремонт ходовой)">
-    <input id="fSpec" class="inp" placeholder="Характеристики / для каких авто">
-  </div>
-
-  <input id="fP" class="inp" type="number" placeholder="Цена в рублях (напр. 1500000)">
-  <input id="fS" class="inp" placeholder="Город или адрес (напр. Грозный)">
-  <input id="fPh" class="inp" type="tel" placeholder="Телефон для связи (89280000000)">
-  <button class="sbtn" id="pubBtn" onclick="publishToCloud()">Опубликовать</button>
-</div>
-
-<div class="mdl" id="detailMdl">
-  <div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Подробности</div>
-  <div id="detailBody"></div>
-</div>
-
-<div class="mdl" id="chat">
-  <div style="font-size:22px;font-weight:700;margin-bottom:14px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Сообщения</div>
-  <div id="chatListBody"><p style="text-align:center;padding:30px;color:var(--sub)">Загрузка диалогов...</p></div>
-</div>
-
-<div class="mdl" id="chatRoom">
-  <div style="position:sticky;top:0;background:var(--bg);padding-bottom:10px;z-index:5;border-bottom:0.5px solid var(--brd);margin-bottom:12px">
-    <div style="font-size:18px;font-weight:700"><span onclick="openChatList()" style="cursor:pointer;margin-right:10px;color:var(--accent)">‹ Чаты</span><span id="roomTitle">Диалог</span></div>
-    <div style="font-size:12px;color:var(--sub);margin-top:2px" id="roomSub"></div>
-  </div>
-  <div class="chat-box" id="roomMsgs"></div>
-  <div class="chat-bar">
-    <input id="msgInp" class="inp" style="margin:0;flex:1" placeholder="Написать сообщение..." onkeydown="if(event.key==='Enter')sendChatMsg()">
-    <button class="sbtn" style="width:auto;padding:0 18px" onclick="sendChatMsg()">↑</button>
-  </div>
-</div>
-
-<div id="auth" class="mdl" style="background:rgba(0,0,0,.45);padding:0;align-items:flex-end;justify-content:center" onclick="if(event.target==this)closeAll()">
-  <div style="background:var(--bg);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:14px 18px calc(28px + env(safe-area-inset-bottom));text-align:center">
-   <div style="width:40px;height:5px;background:var(--sub);opacity:0.4;border-radius:4px;margin:0 auto 18px"></div>
-   <div style="font-size:22px;font-weight:700;margin-bottom:8px">Вход по коду на почту</div>
-   <div style="font-size:14px;color:var(--sub);margin-bottom:18px" id="authHint">Отправим 6-значный код подтверждения на ваш Email</div>
-   <input id="authEmail" class="inp" type="email" placeholder="Введите ваш Email (напр. mail@bk.ru)">
-   <input id="authCode" class="inp" type="number" inputmode="numeric" placeholder="Введите 6-значный код из письма" style="display:none;text-align:center;font-size:20px;font-weight:700;letter-spacing:4px">
-   <button class="sbtn" id="btnSendCode" onclick="sendEmailOtp()">Получить код на почту</button>
-   <button class="sbtn" id="btnVerifyCode" style="display:none;background:var(--green)" onclick="verifyEmailOtp()">Подтвердить код и войти</button>
-  </div>
-</div>
-
-<div id="cab" class="mdl">
-  <div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Профиль</div>
-  <div style="background:var(--crd);padding:16px;border-radius:18px;display:flex;align-items:center;gap:14px;margin-bottom:16px">
-   <div style="width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700" id="uAva">К</div>
-   <div><div style="font-size:17px;font-weight:700">Авторизован</div><div style="font-size:14px;color:var(--sub)" id="uCont">...</div></div>
-  </div>
-  <button class="sbtn" style="margin-bottom:14px" onclick="openAdd()">+ Добавить объявление</button>
-  <div style="font-size:16px;font-weight:700;margin:14px 0 8px">Мои объявления</div>
-  <div id="myAdsBox" style="margin-bottom:16px"></div>
-  <div class="mrow" onclick="openM('menu')"><span>Настройки и тёмная тема</span><span style="color:var(--sub)">›</span></div>
-  <div class="mrow" style="color:#ff3b30" onclick="logoutCloud()"><span>Выйти из профиля</span><span>›</span></div>
-</div>
-
-<div id="ban" class="mdl">
-  <div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="openM('menu')" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Запрещенные товары</div>
-  <div style="font-size:14px;line-height:1.5;background:var(--crd);padding:16px;border-radius:16px;display:flex;flex-direction:column;gap:10px">
-   <p>• Оружие, боеприпасы, военная техника и комплектующие;</p>
-   <p>• Взрывчатые, отравляющие и радиоактивные вещества;</p>
-   <p>• Наркотические средства и психотропные вещества;</p>
-   <p>• Контрафактные товары и краденое имущество;</p>
-   <p>• Документы на ТС и государственные номера;</p>
-   <p>• Лекарства, БАДы, алкоголь, табак, вейпы;</p>
-   <p>• Иные товары, запрещенные законодательством РФ.</p>
-  </div>
-</div>
-
 <script>
-const SB_URL = 'https://sytocvfiiwcjqjekkaqs.supabase.co';
+const SB_URL = 'https://supabase.co';
 const SB_KEY = 'sb_publishable_ygs5ulM9jENksLredPlgyg_suIgHBH0';
 let tp = 'all', city = '', db = [], curChat = null, chatPoll = null;
+let favs = JSON.parse(localStorage.getItem('ap_favs') || '[]');
 
 function esc(str){ return str ? String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])) : ''; }
 function isVideo(url){ return url && /\.(mp4|mov|webm|ogg|m4v)(\?|$)/i.test(url); }
@@ -249,6 +219,13 @@ function closeAll(){
   if(chatPoll){ clearInterval(chatPoll); chatPoll = null; }
   document.querySelectorAll('.mdl').forEach(m => m.classList.remove('open'));
   document.getElementById('auth').style.display = 'none';
+}
+
+function toggleFav(id, btn){
+  if(favs.includes(id)) favs = favs.filter(x => x !== id);
+  else favs.push(id);
+  localStorage.setItem('ap_favs', JSON.stringify(favs));
+  btn.classList.toggle('liked', favs.includes(id));
 }
 
 function needAuth(){
@@ -296,7 +273,12 @@ function previewFile(input){
 }
 
 function pickCat(type, word, el){ tp = type; q.value = word; document.querySelectorAll('.cat').forEach(c => c.classList.remove('act')); if(el) el.classList.add('act'); go(); }
-function pickCity(c, el){ city = c; document.querySelectorAll('.sring').forEach(r => r.classList.remove('act')); el.querySelector('.sring').classList.add('act'); go(); }
+function pickCity(c, el){
+  city = c;
+  document.querySelectorAll('.sring').forEach(r => r.classList.remove('act'));
+  el.querySelector('.sring').classList.add('act');
+  go();
+}
 function setT(x, el){ tp = x; document.querySelectorAll('.cat').forEach(c => c.classList.remove('act')); document.querySelectorAll('.tab').forEach(b => b.classList.remove('act')); el.classList.add('act'); go(); }
 
 async function loadFromCloud(){
@@ -305,7 +287,9 @@ async function loadFromCloud(){
     if(!res.ok) throw new Error('Ошибка загрузки: ' + res.status);
     db = await res.json();
     go();
-  } catch(e) { box.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:30px;color:#ff3b30">' + esc(e.message) + '</p>'; }
+  } catch(e) {
+    box.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:30px"><div style="font-size:32px;margin-bottom:8px">📡</div><div style="font-weight:600;margin-bottom:6px">Нет подключения к сети</div><div style="font-size:13px;color:var(--sub);margin-bottom:14px">${esc(e.message)}</div><button class="sbtn" style="max-width:180px;margin:0 auto;padding:10px" onclick="loadFromCloud()">Повторить</button></div>`;
+  }
 }
 
 function toggleFormFields(){
@@ -425,6 +409,15 @@ async function deleteMyAd(id){
   else alert('Не удалось удалить объявление');
 }
 
+async function deleteAccount(){
+  if(!confirm('Удалить ваш аккаунт и все активные объявления? Это действие необратимо.')) return;
+  const email = localStorage.getItem('sb_user_email');
+  if(email) await sbFetch(`/rest/v1/listings?user_email=eq.${encodeURIComponent(email)}`, { method: 'DELETE' });
+  logoutCloud();
+  await loadFromCloud();
+  alert('Ваш аккаунт и объявления удалены.');
+}
+
 function logoutCloud(){
   localStorage.removeItem('sb_user_email');
   localStorage.removeItem('sb_access_token');
@@ -438,7 +431,7 @@ function openDetail(id){
   let mediaHtml = `<div style="height:200px;background:var(--fill);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:64px;margin-bottom:16px">${icons[i.type] || '⚙️'}</div>`;
   if(i.media_url) mediaHtml = isVideo(i.media_url) ? `<video src="${esc(i.media_url)}" controls playsinline style="width:100%;max-height:280px;border-radius:18px;background:#000;margin-bottom:16px"></video>` : `<img src="${esc(i.media_url)}" style="width:100%;max-height:280px;object-fit:cover;border-radius:18px;margin-bottom:16px">`;
   const chatBtn = i.user_email ? `<button onclick="startChat(${i.id})" class="btn msg-b" style="padding:14px;font-size:15px">Написать</button>` : '';
-  detailBody.innerHTML = `${mediaHtml}<div style="font-size:24px;font-weight:800;margin-bottom:4px">${pStr}</div><div style="font-size:18px;font-weight:700;margin-bottom:6px">${esc(i.title)}</div><div style="font-size:14px;color:var(--accent);font-weight:600;margin-bottom:12px">${esc(i.spec)}</div><div style="background:var(--crd);padding:14px;border-radius:14px;margin-bottom:18px"><div style="font-size:12px;color:var(--sub)">Продавец / Адрес:</div><div style="font-size:15px;font-weight:600;margin-top:2px">📍 ${esc(i.shop_city)}</div></div><div class="btns" style="gap:8px"><a href="tel:+${esc(i.phone)}" class="btn call" style="padding:14px;font-size:15px">Позвонить</a><a href="https://wa.me/${esc(i.phone)}" class="btn wa" style="padding:14px;font-size:15px">WhatsApp</a>${chatBtn}</div>`;
+  detailBody.innerHTML = `${mediaHtml}<div style="font-size:24px;font-weight:800;margin-bottom:4px">${pStr}</div><div style="font-size:18px;font-weight:700;margin-bottom:6px">${esc(i.title)}</div><div style="font-size:14px;color:var(--accent);font-weight:600;margin-bottom:12px">${esc(i.spec)}</div><div style="background:var(--fill);padding:14px;border-radius:14px;margin-bottom:18px"><div style="font-size:12px;color:var(--sub)">Продавец / Адрес:</div><div style="font-size:15px;font-weight:600;margin-top:2px">📍 ${esc(i.shop_city)}</div></div><div class="btns" style="gap:8px"><a href="tel:+${esc(i.phone)}" class="btn call" style="padding:14px;font-size:15px">Позвонить</a><a href="https://wa.me{esc(i.phone)}" class="btn wa" style="padding:14px;font-size:15px">WhatsApp</a>${chatBtn}</div>`;
   openM('detailMdl');
 }
 
@@ -471,7 +464,7 @@ async function openChatList(){
       if(!threads.has(key)) threads.set(key, { listing_id: m.listing_id, title: m.listing_title || 'Объявление', peer, last: m.text, time: m.created_at });
     });
     chatListBody.innerHTML = Array.from(threads.values()).map(t => `
-      <div class="chat-item" onclick="openRoom(${t.listing_id}, '${esc(t.title).replace(/'/g,"\'")}', '${esc(t.peer)}')">
+      <div class="chat-item" onclick="openRoom(${t.listing_id}, '${esc(t.title).replace(/'/g,"\\'")}', '${esc(t.peer)}')">
         <div style="display:flex;justify-content:space-between;margin-bottom:4px">
           <span style="font-size:15px;font-weight:700">${esc(t.title)}</span>
           <span style="font-size:11px;color:var(--sub)">${new Date(t.time).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}</span>
@@ -513,8 +506,7 @@ async function sendChatMsg(){
   const text = msgInp.value.trim();
   if(!text || !curChat) return;
   const me = localStorage.getItem('sb_user_email');
-  msgInp.value = '';
-  await sbFetch('/rest/v1/messages', {
+  const res = await sbFetch('/rest/v1/messages', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
     body: JSON.stringify({
@@ -525,30 +517,44 @@ async function sendChatMsg(){
       text
     })
   });
-  await loadRoomMsgs();
-  roomMsgs.lastElementChild?.scrollIntoView({ behavior: 'smooth' });
+  if(res.ok){
+    msgInp.value = '';
+    await loadRoomMsgs();
+    roomMsgs.lastElementChild?.scrollIntoView({ behavior: 'smooth' });
+  } else {
+    alert('Не удалось отправить сообщение');
+  }
 }
 
 function go(){
   const query = q.value.toLowerCase().trim(); clr.style.display = query ? 'inline' : 'none';
   const w = query.split(' ').filter(Boolean);
+  const pMin = parseInt(minP?.value) || 0;
+  const pMax = parseInt(maxP?.value) || Infinity;
+  const sort = sortSel?.value || 'new';
+
   if(query.length >= 2){
     const parts = db.filter(i => i.type === 'part' && (!city || i.shop_city.toLowerCase().includes(city.toLowerCase())) && w.every(k => (i.title + ' ' + (i.spec||'')).toLowerCase().includes(k))).sort((a,b) => a.price - b.price);
     if(parts.length > 0){
       shopMatch.style.display = 'block';
-      shopMatch.innerHTML = `<div class="h2" style="font-size:17px;padding-bottom:6px">🏪 В наличии в магазинах (${parts.length})</div><div class="shop-res">${parts.map(p => `<div class="shop-item" onclick="openDetail(${p.id})"><div><div style="font-size:14px;font-weight:700">${esc(p.shop_city)}</div><div style="font-size:12px;color:var(--sub)">${esc(p.title)}</div></div><div style="text-align:right"><div style="font-size:15px;font-weight:800;color:var(--green)">${Number(p.price).toLocaleString('ru-RU')} ₽</div><a href="https://wa.me/${esc(p.phone)}" onclick="event.stopPropagation()" style="font-size:12px;color:var(--accent);text-decoration:none;font-weight:600">WhatsApp ›</a></div></div>`).join('')}</div>`;
+      shopMatch.innerHTML = `<div class="h2" style="font-size:17px;padding-bottom:6px">🏪 В наличии в магазинах (${parts.length})</div><div class="shop-res">${parts.map(p => `<div class="shop-item" onclick="openDetail(${p.id})"><div><div style="font-size:14px;font-weight:700">${esc(p.shop_city)}</div><div style="font-size:12px;color:var(--sub)">${esc(p.title)}</div></div><div style="text-align:right"><div style="font-size:15px;font-weight:800;color:var(--green)">${Number(p.price).toLocaleString('ru-RU')} ₽</div><a href="https://wa.me{esc(p.phone)}" onclick="event.stopPropagation()" style="font-size:12px;color:var(--accent);text-decoration:none;font-weight:600">WhatsApp ›</a></div></div>`).join('')}</div>`;
     } else shopMatch.style.display = 'none';
   } else shopMatch.style.display = 'none';
 
-  const f = db.filter(i => (tp === 'all' || i.type === tp) && (!city || i.shop_city.toLowerCase().includes(city.toLowerCase())) && w.every(k => (i.title + ' ' + (i.spec||'') + ' ' + i.shop_city).toLowerCase().includes(k)));
+  let f = db.filter(i => (tp === 'all' || i.type === tp) && (!city || i.shop_city.toLowerCase().includes(city.toLowerCase())) && i.price >= pMin && i.price <= pMax && w.every(k => (i.title + ' ' + (i.spec||'') + ' ' + i.shop_city).toLowerCase().includes(k)));
+  if(sort === 'cheap') f = [...f].sort((a,b) => a.price - b.price);
+  if(sort === 'exp') f = [...f].sort((a,b) => b.price - a.price);
+
   const icons = {car:'🚘', part:'⚙️', srv:'🔧'};
   box.innerHTML = f.map(i => {
     let thumb = icons[i.type] || '⚙️';
     if(i.media_url) thumb = isVideo(i.media_url) ? `<video src="${esc(i.media_url)}#t=0.1" muted preload="metadata"></video><span class="vid-badge">▶ Видео</span>` : `<img src="${esc(i.media_url)}" loading="lazy">`;
-    return `<div class="card" onclick="openDetail(${i.id})"><div class="ctop">${thumb}</div><div class="cinf"><div class="prc">${(i.type === 'srv' ? 'от ' : '') + Number(i.price).toLocaleString('ru-RU')} ₽</div><div class="ttl">${esc(i.title)}</div><div class="spc">${esc(i.spec)}</div><div class="mta">${esc(i.shop_city)}</div><div class="sts">● ${i.type === 'srv' ? 'Открыто' : 'В наличии'}</div><div class="btns" onclick="event.stopPropagation()"><a href="tel:+${esc(i.phone)}" class="btn call">Звонок</a><a href="https://wa.me/${esc(i.phone)}" class="btn wa">WhatsApp</a>${i.user_email ? `<button onclick="startChat(${i.id})" class="btn msg-b">Чат</button>` : ''}</div></div></div>`;
+    const isLiked = favs.includes(i.id) ? 'liked' : '';
+    return `<div class="card" onclick="openDetail(${i.id})"><div class="ctop">${thumb}<div class="fav-btn ${isLiked}" onclick="event.stopPropagation();toggleFav(${i.id},this)"><svg style="width:15px;height:15px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div></div><div class="cinf"><div class="prc">${(i.type === 'srv' ? 'от ' : '') + Number(i.price).toLocaleString('ru-RU')} ₽</div><div class="ttl">${esc(i.title)}</div><div class="spc">${esc(i.spec)}</div><div class="mta">${esc(i.shop_city)}</div><div class="sts">● ${i.type === 'srv' ? 'Открыто' : 'В наличии'}</div><div class="btns" onclick="event.stopPropagation()"><a href="tel:+${esc(i.phone)}" class="btn call">Звонок</a><a href="https://wa.me{esc(i.phone)}" class="btn wa">WhatsApp</a>${i.user_email ? `<button onclick="startChat(${i.id})" class="btn msg-b">Чат</button>` : ''}</div></div></div>`;
   }).join('') || '<p style="grid-column:1/-1;text-align:center;padding:30px;color:var(--sub)">Объявлений пока нет. Нажмите «Добавить»!</p>';
 }
 loadFromCloud();
 </script>
 </body>
 </html>
+
