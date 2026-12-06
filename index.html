@@ -140,7 +140,7 @@ body{background:var(--bg);color:var(--txt);padding-bottom:calc(88px + env(safe-a
 
 <div class="mdl" id="add">
   <div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Новое объявление</div>
-  <select id="fT" class="inp">
+  <select id="fT" class="inp" onchange="toggleFormFields()">
     <option value="car">Автомобиль (продажа)</option>
     <option value="part">Автозапчасть / Масло / Разбор</option>
     <option value="srv">Мастер / Автосервис (СТО)</option>
@@ -150,13 +150,25 @@ body{background:var(--bg);color:var(--txt);padding-bottom:calc(88px + env(safe-a
     <input type="file" id="fMedia" accept="image/*,video/*" style="display:none" onchange="previewFile(this)">
   </label>
   <div id="mediaPreview" style="text-align:center;margin-bottom:10px"></div>
-  <input id="fN" class="inp" placeholder="Название (напр. Toyota Camry 2018)">
-  <input id="fSpec" class="inp" placeholder="Характеристики / для каких авто">
-  <input id="fP" class="inp" type="number" placeholder="Цена в рублях (напр. 1900)">
-  <input id="fS" class="inp" placeholder="Магазин и город (Автомир • Грозный)">
-  <input id="fPh" class="inp" type="tel" placeholder="Телефон (89280000000)">
+
+  <div id="carFields">
+    <input id="fCarModel" class="inp" placeholder="Марка, модель и год (напр. Toyota Camry 2014)">
+    <input id="fCarBody" class="inp" placeholder="Пробег и кузов (напр. 145 тыс. км • Не битая, крашено 2 детали)">
+    <input id="fCarEng" class="inp" placeholder="Двигатель и КПП (напр. 2.5 АТ, бензин, полный привод)">
+  </div>
+
+  <div id="otherFields" style="display:none">
+    <input id="fN" class="inp" placeholder="Название (напр. Колодки передние / Ремонт ходовой)">
+    <input id="fSpec" class="inp" placeholder="Характеристики / для каких авто">
+  </div>
+
+  <input id="fP" class="inp" type="number" placeholder="Цена в рублях (напр. 1500000)">
+  <input id="fS" class="inp" placeholder="Город или адрес (напр. Грозный)">
+  <input id="fPh" class="inp" type="tel" placeholder="Телефон для связи (89280000000)">
   <button class="sbtn" id="pubBtn" onclick="publishToCloud()">Опубликовать</button>
 </div>
+
+
 
 <div class="mdl" id="detailMdl">
   <div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Подробности</div>
@@ -246,11 +258,27 @@ async function loadFromCloud(){
   } catch(e) { box.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:30px;color:#ff3b30">' + esc(e.message) + '</p>'; }
 }
 
+function toggleFormFields(){
+  const isCar = fT.value === 'car';
+  carFields.style.display = isCar ? 'block' : 'none';
+  otherFields.style.display = isCar ? 'none' : 'block';
+}
+
 async function publishToCloud(){
   const token = localStorage.getItem('sb_access_token');
   if(!token) return openAdd();
-  const title = fN.value.trim(), price = parseInt(fP.value);
-  if(!title || !price) return alert('Укажите название и цену');
+
+  const isCar = fT.value === 'car';
+  const title = isCar ? fCarModel.value.trim() : fN.value.trim();
+  const spec = isCar
+    ? [fCarBody.value.trim(), fCarEng.value.trim()].filter(Boolean).join(' • ') || 'Отличное состояние'
+    : (fSpec.value.trim() || 'В наличии');
+  const price = parseInt(fP.value);
+  const rawPhone = fPh.value.replace(/\D/g, '');
+
+  if(!title || !price) return alert(isCar ? 'Укажите марку, модель, год и цену' : 'Укажите название и цену');
+  if(rawPhone.length < 10) return alert('Укажите корректный номер телефона (11 цифр), чтобы работали звонки и WhatsApp');
+
   pubBtn.disabled = true; let mediaUrl = null;
   try {
     const file = fMedia.files[0];
@@ -264,15 +292,18 @@ async function publishToCloud(){
       mediaUrl = `${SB_URL}/storage/v1/object/public/media/${fileName}`;
     }
     pubBtn.innerText = 'Публикуем...';
-    const cleanPhone = fPh.value.replace(/\D/g,'').replace(/^8/, '7') || '79280000000';
+    const cleanPhone = rawPhone.replace(/^8/, '7');
     const res = await fetch(SB_URL + '/rest/v1/listings', {
       method: 'POST',
       headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ type: fT.value, title, spec: fSpec.value.trim() || 'В наличии', price, shop_city: fS.value.trim() || 'Кавказ', phone: cleanPhone, media_url: mediaUrl })
+      body: JSON.stringify({ type: fT.value, title, spec, price, shop_city: fS.value.trim() || 'Кавказ', phone: cleanPhone, media_url: mediaUrl })
     });
     if(res.status === 401){ logoutCloud(); throw new Error('Сессия истекла. Войдите заново.'); }
     if(!res.ok) throw new Error('Ошибка сохранения (' + res.status + ')');
-    fN.value = ''; fSpec.value = ''; fP.value = ''; fMedia.value = ''; mediaPreview.innerHTML = ''; mediaLabel.innerText = '📸 Выбрать фото или видео (до 25 МБ)';
+
+    fCarModel.value = ''; fCarBody.value = ''; fCarEng.value = '';
+    fN.value = ''; fSpec.value = ''; fP.value = ''; fMedia.value = '';
+    mediaPreview.innerHTML = ''; mediaLabel.innerText = '📸 Выбрать фото или видео (до 25 МБ)';
     closeAll(); loadFromCloud();
   } catch(e) { alert(e.message); }
   pubBtn.innerText = 'Опубликовать'; pubBtn.disabled = false;
