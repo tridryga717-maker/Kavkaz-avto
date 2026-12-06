@@ -172,12 +172,12 @@ body{background:var(--bg);color:var(--txt);padding-bottom:calc(88px + env(safe-a
 <div id="auth" class="mdl" style="background:rgba(0,0,0,.45);padding:0;align-items:flex-end;justify-content:center" onclick="if(event.target==this)closeAll()">
   <div style="background:var(--bg);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:14px 18px calc(28px + env(safe-area-inset-bottom));text-align:center">
    <div style="width:40px;height:5px;background:var(--sub);opacity:0.4;border-radius:4px;margin:0 auto 18px"></div>
-   <div style="font-size:22px;font-weight:700;margin-bottom:8px">Вход / Регистрация</div>
-   <div style="font-size:14px;color:var(--sub);margin-bottom:18px">Чтобы публиковать объявления с фото и видео, войдите в аккаунт</div>
-   <input id="authEmail" class="inp" type="email" placeholder="Электронная почта">
-   <input id="authPass" class="inp" type="password" placeholder="Пароль (минимум 6 символов)">
-   <button class="sbtn" id="btnIn" style="margin-bottom:10px" onclick="signInEmail()">Войти</button>
-   <button class="sbtn" id="btnUp" style="background:var(--green)" onclick="signUpEmail()">Создать аккаунт</button>
+   <div style="font-size:22px;font-weight:700;margin-bottom:8px">Вход по коду на почту</div>
+   <div style="font-size:14px;color:var(--sub);margin-bottom:18px" id="authHint">Отправим 6-значный код подтверждения на ваш Email</div>
+   <input id="authEmail" class="inp" type="email" placeholder="Введите ваш Email (напр. mail@bk.ru)">
+   <input id="authCode" class="inp" type="number" inputmode="numeric" placeholder="Введите 6-значный код из письма" style="display:none;text-align:center;font-size:20px;font-weight:700;letter-spacing:4px">
+   <button class="sbtn" id="btnSendCode" onclick="sendEmailOtp()">Получить код на почту</button>
+   <button class="sbtn" id="btnVerifyCode" style="display:none;background:var(--green)" onclick="verifyEmailOtp()">Подтвердить код и войти</button>
   </div>
 </div>
 
@@ -207,7 +207,7 @@ body{background:var(--bg);color:var(--txt);padding-bottom:calc(88px + env(safe-a
 
 <script>
 const SB_URL = 'https://supabase.co';
-const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN5dG9jdmZpaXdjanFqZWtrYXFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0MzU3NTAsImV4cCI6MjExMjAxMTc1MH0.r0J0H-OvLBpS8-kdKjXkPm43KIqeBpxqMay_7efrku0';
+const SB_KEY = 'sb_publishable_ygs5ulM9jENksLredPlgyg_suIgHBH0';
 let tp = 'all', city = '', db = [];
 
 function esc(str){ return str ? String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])) : ''; }
@@ -237,7 +237,7 @@ function setT(x, el){ tp = x; document.querySelectorAll('.cat').forEach(c => c.c
 
 async function loadFromCloud(){
   try {
-    const res = await fetch(SB_URL + '/rest/v1/listings?select=*&order=created_at.desc', { headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } });
+    const res = await fetch(SB_URL + '/rest/v1/listings?select=*&order=created_at.desc', { headers: { 'apikey': SB_KEY } });
     if(!res.ok) throw new Error('Ошибка загрузки: ' + res.status);
     db = await res.json();
     go();
@@ -276,31 +276,45 @@ async function publishToCloud(){
   pubBtn.innerText = 'Опубликовать'; pubBtn.disabled = false;
 }
 
-async function signUpEmail(){
-  const email = authEmail.value.trim(), password = authPass.value.trim();
-  if(!email || password.length < 6) return alert('Введите почту и пароль от 6 символов');
-  btnUp.innerText = 'Регистрация...';
+async function sendEmailOtp(){
+  const email = authEmail.value.trim();
+  if(!email || !email.includes('@')) return alert('Введите корректный Email');
+  btnSendCode.disabled = true; btnSendCode.innerText = 'Отправляем код...';
   try {
-    const res = await fetch(SB_URL + '/auth/v1/signup', { method: 'POST', headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
+    const res = await fetch(SB_URL + '/auth/v1/otp', {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, create_user: true })
+    });
     const data = await res.json();
-    if(!res.ok) throw new Error(data.msg || data.error_description || 'Ошибка регистрации');
-    if(data.access_token){ localStorage.setItem('sb_access_token', data.access_token); localStorage.setItem('sb_user_email', email); openProfile(); }
-    else alert('Проверьте почту или нажмите «Войти».');
+    if(!res.ok) throw new Error(data.msg || data.error_description || 'Ошибка отправки кода');
+    authHint.innerText = 'Код отправлен на ' + email + '. Проверьте «Входящие» или «Спам».';
+    authEmail.style.display = 'none'; btnSendCode.style.display = 'none';
+    authCode.style.display = 'block'; btnVerifyCode.style.display = 'block';
+    authCode.focus();
   } catch(e) { alert(e.message); }
-  btnUp.innerText = 'Создать аккаунт';
+  btnSendCode.disabled = false; btnSendCode.innerText = 'Получить код на почту';
 }
 
-async function signInEmail(){
-  const email = authEmail.value.trim(), password = authPass.value.trim();
-  if(!email || !password) return alert('Введите почту и пароль');
-  btnIn.innerText = 'Вход...';
+async function verifyEmailOtp(){
+  const email = authEmail.value.trim(), token = authCode.value.trim();
+  if(token.length < 6) return alert('Введите 6-значный код из письма');
+  btnVerifyCode.disabled = true; btnVerifyCode.innerText = 'Проверяем код...';
   try {
-    const res = await fetch(SB_URL + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }) });
+    const res = await fetch(SB_URL + '/auth/v1/verify', {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, token, type: 'email' })
+    });
     const data = await res.json();
-    if(!res.ok) throw new Error(data.error_description || data.msg || 'Неверная почта или пароль');
-    localStorage.setItem('sb_access_token', data.access_token); localStorage.setItem('sb_user_email', email); openProfile();
+    if(!res.ok) throw new Error(data.error_description || data.msg || 'Неверный или просроченный код');
+    localStorage.setItem('sb_access_token', data.access_token);
+    localStorage.setItem('sb_user_email', email);
+    authEmail.style.display = 'block'; btnSendCode.style.display = 'block';
+    authCode.style.display = 'none'; authCode.value = ''; btnVerifyCode.style.display = 'none';
+    openProfile();
   } catch(e) { alert(e.message); }
-  btnIn.innerText = 'Войти';
+  btnVerifyCode.disabled = false; btnVerifyCode.innerText = 'Подтвердить код и войти';
 }
 
 function openProfile(){
@@ -336,7 +350,7 @@ function go(){
   box.innerHTML = f.map(i => {
     let thumb = icons[i.type] || '⚙️';
     if(i.media_url) thumb = isVideo(i.media_url) ? `<video src="${esc(i.media_url)}#t=0.1" muted preload="metadata"></video><span class="vid-badge">▶ Видео</span>` : `<img src="${esc(i.media_url)}" loading="lazy">`;
-    return `<div class="card" onclick="openDetail(${i.id})"><div class="ctop">${thumb}</div><div class="cinf"><div class="prc">${(i.type === 'srv' ? 'от ' : '') + Number(i.price).toLocaleString('ru-RU')} ₽</div><div class="ttl">${esc(i.title)}</div><div class="spc">${esc(i.spec)}</div><div class="mta">${esc(i.shop_city)}</div><div class="sts">● ${i.type === 'srv' ? 'Открыто' : 'В наличии'}</div><div class="btns" onclick="event.stopPropagation()"><a href="tel:+${esc(i.phone)}" class="btn call">Позвонить</a><a href="https://wa.me ${esc(i.phone)}" class="btn wa">WhatsApp</a></div></div></div>`;
+    return `<div class="card" onclick="openDetail(${i.id})"><div class="ctop">${thumb}</div><div class="cinf"><div class="prc">${(i.type === 'srv' ? 'от ' : '') + Number(i.price).toLocaleString('ru-RU')} ₽</div><div class="ttl">${esc(i.title)}</div><div class="spc">${esc(i.spec)}</div><div class="mta">${esc(i.shop_city)}</div><div class="sts">● ${i.type === 'srv' ? 'Открыто' : 'В наличии'}</div><div class="btns" onclick="event.stopPropagation()"><a href="tel:+${esc(i.phone)}" class="btn call">Позвонить</a><a href="https://wa.me{esc(i.phone)}" class="btn wa">WhatsApp</a></div></div></div>`;
   }).join('') || '<p style="grid-column:1/-1;text-align:center;padding:30px;color:var(--sub)">Объявлений пока нет. Нажмите «Добавить»!</p>';
 }
 loadFromCloud();
