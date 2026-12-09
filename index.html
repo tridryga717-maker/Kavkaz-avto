@@ -989,10 +989,14 @@ openM = function(id){
 const _origOpenDetail = openDetail;
 openDetail = function(id){
   _origOpenDetail(id);
-  detailBody.querySelectorAll('a[href^="https://wa.me"]').forEach(a => {
-    a.href = a.href.replace(/^https:\/\/wa\.me(?!\/)/, 'https://wa.me');
+  const item = db.find(x => x.id === id);
+  if(!item) return;
+  const cleanPhone = String(item.phone || '').replace(/\D/g, '');
+  detailBody.querySelectorAll('a[href*="wa.me"]').forEach(a => {
+    a.href = `https://wa.me/${cleanPhone}`;
   });
 };
+
 
 let touchX0 = 0, touchY0 = 0;
 document.addEventListener('touchstart', e => {
