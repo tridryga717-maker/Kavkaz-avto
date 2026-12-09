@@ -1045,8 +1045,6 @@ if(localStorage.getItem('ap_f_saved') === '1') syncFilterUI();
 setInterval(checkUnread, 15000);
 let allProfiles = [], curShopCity = 'Серноводск', curStoreItems = [];
 
-
-
 const _origLoadFromCloud = loadFromCloud;
 loadFromCloud = async function(){
   await _origLoadFromCloud();
@@ -1060,94 +1058,62 @@ function getCityShops(targetCity){
   const qCity = (targetCity || 'Серноводск').toLowerCase();
   const shopsMap = new Map();
 
-  allProfiles.filter(p => p.account_type === 'company' && p.company_name && (p.city || '').toLowerCase().includes(qCity)).forEach(p => {
-    const key = p.company_name.trim().toLowerCase();
-    shopsMap.set(key, {
-      id: p.id,
-      name: p.company_name.trim(),
-      city: p.city || targetCity,
-      phone: p.phone || '',
-      avatar: p.avatar_url || '',
-      email: '',
-      items: []
-    });
-  });
-
-  const cityParts = db.filter(i => (i.shop_city || '').toLowerCase().includes(qCity) && i.type === 'part');
-  cityParts.forEach(item => {
-    const shopTitle = (item.shop_city || '').trim();
-    const key = (item.user_email || shopTitle).toLowerCase();
-    let matchedShop = null;
-
-    for(const s of shopsMap.values()){
-      if(s.name.toLowerCase() === shopTitle.toLowerCase() || (s.phone && cleanWaPhone(s.phone) === cleanWaPhone(item.phone))){
-        matchedShop = s;
-        break;
-      }
-    }
-
-    if(matchedShop){
-      matchedShop.items.push(item);
-      if(!matchedShop.phone && item.phone) matchedShop.phone = item.phone;
-      if(!matchedShop.email && item.user_email) matchedShop.email = item.user_email;
-    } else {
-      if(!shopsMap.has(key)){
-        shopsMap.set(key, {
-          id: 'ad_' + item.id,
-          name: shopTitle || ('Автомагазин ' + targetCity),
-          city: item.shop_city || targetCity,
-          phone: item.phone || '',
-          avatar: '',
-          email: item.user_email || '',
-          items: []
-        });
-      }
-      shopsMap.get(key).items.push(item);
+  allProfiles.forEach(p => {
+    if(p.account_type === 'company' && p.company_name && (p.city || '').toLowerCase().includes(qCity)){
+      shopsMap.set(p.company_name.trim().toLowerCase(), {
+        id: p.id, name: p.company_name.trim(), city: p.city || targetCity,
+        phone: p.phone || '', avatar: p.avatar_url || '', email: '', items: []
+      });
     }
   });
 
+  db.forEach(item => {
+    if((item.shop_city || '').toLowerCase().includes(qCity) && item.type === 'part'){
+      const shopTitle = (item.shop_city || '').trim();
+      const key = (item.user_email || shopTitle).toLowerCase();
+      let matched = null;
+      for(const s of shopsMap.values()){
+        if(s.name.toLowerCase() === shopTitle.toLowerCase() || (s.phone && cleanWaPhone(s.phone) === cleanWaPhone(item.phone))){
+          matched = s; break;
+        }
+      }
+      if(matched){
+        matched.items.push(item);
+        if(!matched.phone && item.phone) matched.phone = item.phone;
+        if(!matched.email && item.user_email) matched.email = item.user_email;
+      } else {
+        if(!shopsMap.has(key)){
+          shopsMap.set(key, {
+            id: 'ad_' + item.id, name: shopTitle || ('Автомагазин ' + targetCity),
+            city: item.shop_city || targetCity, phone: item.phone || '',
+            avatar: '', email: item.user_email || '', items: []
+          });
+        }
+        shopsMap.get(key).items.push(item);
+      }
+    }
+  });
   return Array.from(shopsMap.values());
 }
 
-function openCityShops(targetCity = 'Серноводск'){
-  curShopCity = targetCity;
-  shopsListHeader.innerText = 'Автомагазины: ' + targetCity;
+function openCityShops(targetCity){
+  curShopCity = targetCity || 'Серноводск';
+  document.getElementById('shopsListHeader').innerText = 'Автомагазины: ' + curShopCity;
   openM('shopsListMdl');
-  const shops = getCityShops(targetCity);
+  const shops = getCityShops(curShopCity);
+  const bodyEl = document.getElementById('shopsListBody');
 
   if(!shops.length){
-    shopsListBody.innerHTML = `
-      <div style="text-align:center;padding:36px 16px;background:var(--fill);border-radius:18px">
-        <div style="font-size:40px;margin-bottom:10px">🏪</div>
-        <div style="font-size:16px;font-weight:700;margin-bottom:6px">В г. ${esc(targetCity)} пока нет магазинов</div>
-        <div style="font-size:13px;color:var(--sub);margin-bottom:16px">Если у вас свой автомагазин, выберите в настройках профиля «Компания» и укажите город ${esc(targetCity)}.</div>
-        <button class="sbtn" onclick="openSettings()">Подключить свой магазин</button>
-      </div>`;
+    bodyEl.innerHTML = '<div style="text-align:center;padding:36px 16px;background:var(--fill);border-radius:18px"><div style="font-size:40px;margin-bottom:10px">🏪</div><div style="font-size:16px;font-weight:700;margin-bottom:6px">В г. ' + esc(curShopCity) + ' пока нет магазинов</div><div style="font-size:13px;color:var(--sub);margin-bottom:16px">Выберите в настройках профиля «Компания» и укажите город ' + esc(curShopCity) + '.</div><button class="sbtn" onclick="openSettings()">Подключить свой магазин</button></div>';
     return;
   }
 
   window._curCityShops = shops;
-  shopsListBody.innerHTML = shops.map((s, idx) => {
-    const waPhone = cleanWaPhone(s.phone);
-    const avaHtml = s.avatar
-      ? `<img src="${esc(s.avatar)}" style="width:100%;height:100%;object-fit:cover">`
-      : `🏪`;
-    return `
-      <div onclick="openShopStorefront(${idx})" style="background:var(--fill);border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
-          <div style="width:50px;height:50px;border-radius:14px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden;flex-shrink:0">${avaHtml}</div>
-          <div style="flex:1;min-width:0">
-            <div style="font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(s.name)}</div>
-            <div style="font-size:13px;color:var(--sub)">📍 ${esc(s.city)}</div>
-            <div style="font-size:12px;color:var(--green);font-weight:600;margin-top:2px">● Товаров в наличии: ${s.items.length}</div>
-          </div>
-          <span style="color:var(--sub);font-size:20px">›</span>
-        </div>
-        <div class="btns" onclick="event.stopPropagation()">
-          ${waPhone ? `<a href="tel:+${esc(waPhone)}" class="btn call">Позвонить</a><a href="https://wa.me{esc(waPhone)}" target="_blank" rel="noopener" class="btn wa">WhatsApp</a>` : ''}
-          <button onclick="openShopStorefront(${idx})" class="btn msg-b">Открыть витрину</button>
-        </div>
-      </div>`;
+  bodyEl.innerHTML = shops.map((s, idx) => {
+    const wa = cleanWaPhone(s.phone);
+    const ava = s.avatar ? '<img src="' + esc(s.avatar) + '" style="width:100%;height:100%;object-fit:cover">' : '🏪';
+    const btns = wa ? '<a href="tel:+' + esc(wa) + '" class="btn call">Позвонить</a><a href="https://wa.me' + esc(wa) + '" target="_blank" rel="noopener" class="btn wa">WhatsApp</a>' : '';
+    return '<div onclick="openShopStorefront(' + idx + ')" style="background:var(--fill);border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer"><div style="display:flex;align-items:center;gap:12px;margin-bottom:10px"><div style="width:50px;height:50px;border-radius:14px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden;flex-shrink:0">' + ava + '</div><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(s.name) + '</div><div style="font-size:13px;color:var(--sub)">📍 ' + esc(s.city) + '</div><div style="font-size:12px;color:var(--green);font-weight:600;margin-top:2px">● Товаров в наличии: ' + s.items.length + '</div></div><span style="color:var(--sub);font-size:20px">›</span></div><div class="btns" onclick="event.stopPropagation()">' + btns + '<button onclick="openShopStorefront(' + idx + ')" class="btn msg-b">Открыть витрину</button></div></div>';
   }).join('');
 }
 
@@ -1155,33 +1121,29 @@ function openShopStorefront(idx){
   const shop = (window._curCityShops || [])[idx];
   if(!shop) return;
   curStoreItems = shop.items;
-  storefrontHeader.innerText = shop.name;
-  storeSearchInp.value = '';
-  const waPhone = cleanWaPhone(shop.phone);
-  const chatBtn = shop.email ? `<button onclick="openRoom(${shop.items[0]?.id || 0}, '${esc(shop.name)}', '${esc(shop.email)}')" class="btn msg-b" style="padding:12px;font-size:14px">Чат</button>` : '';
-
-  storefrontInfo.innerHTML = `
-    <div style="background:var(--fill);padding:14px;border-radius:16px;margin-bottom:12px">
-      <div style="font-size:14px;color:var(--sub);margin-bottom:10px">📍 ${esc(shop.city)} • В наличии: <b>${shop.items.length} поз.</b></div>
-      <div class="btns" style="gap:8px">
-        ${waPhone ? `<a href="tel:+${esc(waPhone)}" class="btn call" style="padding:12px;font-size:14px">Позвонить</a><a href="https://wa.me{esc(waPhone)}" target="_blank" rel="noopener" class="btn wa" style="padding:12px;font-size:14px">WhatsApp</a>` : ''}
-        ${chatBtn}
-      </div>
-    </div>`;
-
+  document.getElementById('storefrontHeader').innerText = shop.name;
+  document.getElementById('storeSearchInp').value = '';
+  const wa = cleanWaPhone(shop.phone);
+  const firstId = shop.items[0] ? shop.items[0].id : 0;
+  const btns = wa ? '<a href="tel:+' + esc(wa) + '" class="btn call" style="padding:12px;font-size:14px">Позвонить</a><a href="https://wa.me' + esc(wa) + '" target="_blank" rel="noopener" class="btn wa" style="padding:12px;font-size:14px">WhatsApp</a>' : '';
+  const chat = shop.email ? '<button data-id="' + firstId + '" data-title="' + esc(shop.name) + '" data-peer="' + esc(shop.email) + '" onclick="openRoom(this.dataset.id, this.dataset.title, this.dataset.peer)" class="btn msg-b" style="padding:12px;font-size:14px">Чат</button>' : '';
+  document.getElementById('storefrontInfo').innerHTML = '<div style="background:var(--fill);padding:14px;border-radius:16px;margin-bottom:12px"><div style="font-size:14px;color:var(--sub);margin-bottom:10px">📍 ' + esc(shop.city) + ' • В наличии: <b>' + shop.items.length + ' поз.</b></div><div class="btns" style="gap:8px">' + btns + chat + '</div></div>';
   openM('shopStorefrontMdl');
   filterStorefrontItems();
 }
 
 function filterStorefrontItems(){
-  const qStr = storeSearchInp.value.toLowerCase().trim();
+  const qStr = document.getElementById('storeSearchInp').value.toLowerCase().trim();
   const list = curStoreItems.filter(i => !qStr || (i.title + ' ' + (i.spec || '')).toLowerCase().includes(qStr));
-  storefrontGrid.innerHTML = list.length
-    ? list.map(i => renderCard(i)).join('')
-    : '<p style="grid-column:1/-1;text-align:center;padding:30px;color:var(--sub)">В этом магазине пока нет добавленных товаров</p>';
+  document.getElementById('storefrontGrid').innerHTML = list.length ? list.map(i => renderCard(i)).join('') : '<p style="grid-column:1/-1;text-align:center;padding:30px;color:var(--sub)">В этом магазине пока нет добавленных товаров</p>';
 }
 
-  loadFromCloud();
+loadFromCloud();
 </script>
 </body>
 </html>
+
+
+
+
+
