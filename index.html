@@ -876,6 +876,37 @@ function renderCard(i){
 
 let fPeriod = 'all', fSeller = 'all', fSort = 'new';
 
+function syncFilterUI(){
+  minP.value = localStorage.getItem('ap_f_min') || '';
+  maxP.value = localStorage.getItem('ap_f_max') || '';
+  fPeriod = localStorage.getItem('ap_f_period') || 'all';
+  fSeller = localStorage.getItem('ap_f_seller') || 'all';
+  fSort = localStorage.getItem('ap_f_sort') || 'new';
+  document.querySelectorAll('#chipPeriod .chip').forEach(c => c.classList.toggle('act', c.dataset.val === fPeriod));
+  document.querySelectorAll('#chipSeller .chip').forEach(c => c.classList.toggle('act', c.dataset.val === fSeller));
+  document.querySelectorAll('#chipSort .chip').forEach(c => c.classList.toggle('act', c.dataset.val === fSort));
+  const saveBtn = document.querySelector('.f-save');
+  if(saveBtn){
+    const isSaved = localStorage.getItem('ap_f_saved') === '1';
+    saveBtn.style.color = isSaved ? '#ff3b30' : 'var(--txt)';
+    saveBtn.querySelector('svg')?.setAttribute('fill', isSaved ? '#ff3b30' : 'none');
+    saveBtn.onclick = saveSearchFilters;
+  }
+  updateFilterCount();
+}
+
+function saveSearchFilters(){
+  haptic(15);
+  localStorage.setItem('ap_f_min', minP.value);
+  localStorage.setItem('ap_f_max', maxP.value);
+  localStorage.setItem('ap_f_period', fPeriod);
+  localStorage.setItem('ap_f_seller', fSeller);
+  localStorage.setItem('ap_f_sort', fSort);
+  localStorage.setItem('ap_f_saved', '1');
+  syncFilterUI();
+  alert('Параметры поиска сохранены');
+}
+
 function pickChip(group, val, el){
   haptic(8);
   el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('act'));
@@ -888,15 +919,8 @@ function pickChip(group, val, el){
 
 function resetFilters(){
   haptic(12);
-  fPeriod = 'all'; fSeller = 'all'; fSort = 'new';
-  minP.value = ''; maxP.value = '';
-  document.querySelectorAll('#filterMdl .chips').forEach(box => {
-    box.querySelectorAll('.chip').forEach((c, idx) => {
-      const isDef = (box.id === 'chipPeriod' && c.dataset.val === 'all') || (box.id !== 'chipPeriod' && idx === 0);
-      c.classList.toggle('act', isDef);
-    });
-  });
-  updateFilterCount();
+  ['ap_f_min','ap_f_max','ap_f_period','ap_f_seller','ap_f_sort','ap_f_saved'].forEach(k => localStorage.removeItem(k));
+  syncFilterUI();
 }
 
 function getFilteredList(){
@@ -931,6 +955,14 @@ function updateFilterCount(){
   if(btn) btn.innerText = `Показать ${cnt} объявлений`;
 }
 
+function renderCard(i){
+  const icons = {car:'🚘', part:'⚙️', srv:'🔧'};
+  let thumb = icons[i.type] || '⚙️';
+  if(i.media_url) thumb = isVideo(i.media_url) ? `<video src="${esc(i.media_url)}#t=0.1" muted preload="metadata"></video><span class="vid-badge">▶ Видео</span>` : `<img src="${esc(i.media_url)}" loading="lazy">`;
+  const isLiked = favs.includes(i.id) ? 'liked' : '';
+  return `<div class="card" onclick="openDetail(${i.id})"><div class="ctop">${thumb}<div class="fav-btn ${isLiked}" onclick="event.stopPropagation();toggleFav(${i.id},this)"><svg style="width:15px;height:15px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div></div><div class="cinf"><div class="prc">${(i.type === 'srv' ? 'от ' : '') + Number(i.price).toLocaleString('ru-RU')} ₽</div><div class="ttl">${esc(i.title)}</div><div class="spc">${esc(i.spec)}</div><div class="mta">${esc(i.shop_city)}</div><div class="sts">● ${i.type === 'srv' ? 'Открыто' : 'В наличии'}</div><div class="btns" onclick="event.stopPropagation()"><a href="tel:+${esc(i.phone)}" class="btn call">Звонок</a><a href="https://wa.me{esc(i.phone)}" class="btn wa">WhatsApp</a>${i.user_email ? `<button onclick="startChat(${i.id})" class="btn msg-b">Чат</button>` : ''}</div></div></div>`;
+}
+
 function go(){
   const query = q.value.toLowerCase().trim(); clr.style.display = query ? 'inline' : 'none';
   const w = query.split(' ').filter(Boolean);
@@ -947,6 +979,20 @@ function go(){
   updateFilterCount();
   box.innerHTML = f.map(i => renderCard(i)).join('') || '<p style="grid-column:1/-1;text-align:center;padding:30px;color:var(--sub)">По выбранным фильтрам ничего не найдено</p>';
 }
+
+const _origOpenM = openM;
+openM = function(id){
+  _origOpenM(id);
+  if(id === 'filterMdl') syncFilterUI();
+};
+
+const _origOpenDetail = openDetail;
+openDetail = function(id){
+  _origOpenDetail(id);
+  detailBody.querySelectorAll('a[href^="https://wa.me"]').forEach(a => {
+    a.href = a.href.replace(/^https:\/\/wa\.me(?!\/)/, 'https://wa.me');
+  });
+};
 
 let touchX0 = 0, touchY0 = 0;
 document.addEventListener('touchstart', e => {
@@ -967,8 +1013,10 @@ document.addEventListener('touchend', e => {
   }
 }, { passive: true });
 
+if(localStorage.getItem('ap_f_saved') === '1') syncFilterUI();
 setInterval(checkUnread, 15000);
 loadFromCloud();
+
 </script>
 </body>
 </html>
