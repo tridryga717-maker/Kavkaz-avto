@@ -112,7 +112,20 @@ body.dark .tab.act{color:#ffffff}
 .bub-t{font-size:10px;opacity:0.65;margin-top:4px;text-align:right}
 .chat-bar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;border-top:0.5px solid var(--brd);z-index:30}
 .my-ad{display:flex;justify-content:space-between;align-items:center;background:var(--fill);padding:12px 14px;border-radius:14px;margin-bottom:8px;gap:10px}
-.pull-ind{text-align:center;font-size:12px;color:var(--sub);height:0;overflow:hidden;transition:height .2s;display:flex;align-items:center;justify-content:center}
+.pull-ind{text-align:center;font-size:12px;color:var(--sub);height:0;overflow:hidden;transition:height .2s;display:flex;align-items:center;justify-content:center}#filterMdl{background:#f2f3f5;z-index:35;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+body.dark #filterMdl{background:#000000}#filterMdl{background:#f2f3f5;z-index:35;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+
+.f-card{background:var(--bg);border-radius:18px;padding:16px;margin-bottom:12px}
+body.dark .f-card{background:#1c1c1e}
+.f-title{font-size:17px;font-weight:700;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 14px;border-radius:12px;background:var(--fill);color:var(--txt);font-size:14px;font-weight:500;cursor:pointer;transition:all .15s;border:none}
+body.dark .chip{background:#2c2c2e}
+.chip.act{background:var(--accent);color:#fff;font-weight:600}
+.f-bar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:var(--bg);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;border-top:0.5px solid var(--brd);z-index:40}
+.f-save{width:50px;height:50px;border-radius:14px;border:1.5px solid var(--brd);background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;color:var(--txt)}
+.f-go{flex:1;height:50px;border-radius:14px;border:none;background:var(--accent);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -231,7 +244,53 @@ body.dark .tab.act{color:#ffffff}
   <div class="nbtn" id="nav-prof" onclick="openProfile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>Профиль</div>
 </div>
 
-<div class="mdl" id="filterMdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Фильтры</div><select id="sortSel" class="inp"><option value="new">Сначала свежие</option><option value="cheap">Сначала дешевле</option><option value="exp">Сначала дороже</option></select><div style="display:flex;gap:10px;margin-bottom:16px"><input id="minP" class="inp" type="number" placeholder="Цена от"><input id="maxP" class="inp" type="number" placeholder="Цена до"></div><button class="sbtn" onclick="closeAll();go()">Показать</button></div>
+<div class="mdl" id="filterMdl">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <span onclick="closeAll()" style="font-size:22px;cursor:pointer">✕</span>
+    <b style="font-size:18px">Фильтры</b>
+    <span onclick="resetFilters()" style="font-size:15px;color:var(--accent);font-weight:600;cursor:pointer">Сбросить</span>
+  </div>
+  <div class="f-card">
+    <div class="f-title">Цена, ₽</div>
+    <div style="display:flex;gap:10px">
+      <input class="inp" id="minP" type="number" placeholder="Цена от" style="margin:0" oninput="updateFilterCount()">
+      <input class="inp" id="maxP" type="number" placeholder="до" style="margin:0" oninput="updateFilterCount()">
+    </div>
+  </div>
+  <div class="f-card">
+    <div class="f-title">Период публикации</div>
+    <div class="chips" id="chipPeriod">
+      <button class="chip act" data-val="all" onclick="pickChip('period','all',this)">За все время</button>
+      <button class="chip" data-val="1" onclick="pickChip('period','1',this)">1 день</button>
+      <button class="chip" data-val="7" onclick="pickChip('period','7',this)">7 дней</button>
+      <button class="chip" data-val="30" onclick="pickChip('period','30',this)">30 дней</button>
+    </div>
+  </div>
+  <div class="f-card">
+    <div class="f-title">Продавцы</div>
+    <div class="chips" id="chipSeller">
+      <button class="chip act" data-val="all" onclick="pickChip('seller','all',this)">Все</button>
+      <button class="chip" data-val="company" onclick="pickChip('seller','company',this)">Компании и СТО</button>
+      <button class="chip" data-val="private" onclick="pickChip('seller','private',this)">Частные</button>
+    </div>
+  </div>
+  <div class="f-card">
+    <div class="f-title">Сортировать</div>
+    <div class="chips" id="chipSort">
+      <button class="chip act" data-val="new" onclick="pickChip('sort','new',this)">По умолчанию</button>
+      <button class="chip" data-val="cheap" onclick="pickChip('sort','cheap',this)">Дешевле</button>
+      <button class="chip" data-val="exp" onclick="pickChip('sort','exp',this)">Дороже</button>
+      <button class="chip" data-val="rand" onclick="pickChip('sort','rand',this)">Вперемешку</button>
+    </div>
+  </div>
+  <div class="f-bar">
+    <button class="f-save" onclick="haptic(15);alert('Параметры поиска сохранены')" title="Сохранить поиск">
+      <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+    <button class="f-go" id="fGoBtn" onclick="go();closeAll()">Показать объявления</button>
+  </div>
+</div>
+
 <div class="mdl" id="menu"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Меню</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px"><div class="tile" style="background:#efe9f4" onclick="openProfile()"><span>👤</span>Личный кабинет</div><div class="tile" style="background:#ffeef0" onclick="openFavs()"><span>❤️</span>Избранное</div></div><div class="tile" style="background:#e8f0ec;margin-bottom:16px" onclick="openAdd()"><span>📎</span>Подключить магазин или СТО</div><div class="mrow" onclick="alert('Только авто, автозапчасти и СТО Кавказа')"><span>Правила подачи</span><span style="color:var(--sub)">›</span></div><div class="mrow" onclick="openM('ban')"><span>Запрещенные товары</span><span style="color:var(--sub)">›</span></div><div class="mrow" onclick="document.body.classList.toggle('dark')"><span>Тёмная тема iOS</span><span>🌓</span></div></div>
 <div class="mdl" id="add"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Новое объявление</div><select id="fT" class="inp" onchange="toggleFormFields()"><option value="car">Автомобиль (продажа)</option><option value="part">Автозапчасть / Масло / Разбор</option><option value="srv">Мастер / Автосервис (СТО)</option></select><label class="file-box" for="fMedia"><div id="mediaLabel">📸 Выбрать фото или видео (до 25 МБ)</div><input type="file" id="fMedia" accept="image/*,video/*" style="display:none" onchange="previewFile(this)"></label><div id="mediaPreview" style="text-align:center;margin-bottom:10px"></div><div id="carFields"><input id="fCarModel" class="inp" placeholder="Марка, модель и год"><input id="fCarBody" class="inp" placeholder="Пробег и кузов"><input id="fCarEng" class="inp" placeholder="Двигатель и КПП"></div><div id="otherFields" style="display:none"><input id="fN" class="inp" placeholder="Название"><input id="fSpec" class="inp" placeholder="Характеристики"></div><input id="fP" class="inp" type="number" placeholder="Цена в рублях"><input id="fS" class="inp" placeholder="Город или адрес"><input id="fPh" class="inp" type="tel" placeholder="Телефон (89280000000)"><button class="sbtn" id="pubBtn" onclick="publishToCloud()">Опубликовать</button></div>
 <div class="mdl" id="detailMdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Подробности</div><div id="detailBody"></div></div>
@@ -815,12 +874,66 @@ function renderCard(i){
   return `<div class="card" onclick="openDetail(${i.id})"><div class="ctop">${thumb}<div class="fav-btn ${isLiked}" onclick="event.stopPropagation();toggleFav(${i.id},this)"><svg style="width:15px;height:15px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div></div><div class="cinf"><div class="prc">${(i.type === 'srv' ? 'от ' : '') + Number(i.price).toLocaleString('ru-RU')} ₽</div><div class="ttl">${esc(i.title)}</div><div class="spc">${esc(i.spec)}</div><div class="mta">${esc(i.shop_city)}</div><div class="sts">● ${i.type === 'srv' ? 'Открыто' : 'В наличии'}</div><div class="btns" onclick="event.stopPropagation()"><a href="tel:+${esc(i.phone)}" class="btn call">Звонок</a><a href="https://wa.me{esc(i.phone)}" class="btn wa">WhatsApp</a>${i.user_email ? `<button onclick="startChat(${i.id})" class="btn msg-b">Чат</button>` : ''}</div></div></div>`;
 }
 
-function go(){
-  const query = q.value.toLowerCase().trim(); clr.style.display = query ? 'inline' : 'none';
+let fPeriod = 'all', fSeller = 'all', fSort = 'new';
+
+function pickChip(group, val, el){
+  haptic(8);
+  el.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('act'));
+  el.classList.add('act');
+  if(group === 'period') fPeriod = val;
+  if(group === 'seller') fSeller = val;
+  if(group === 'sort') fSort = val;
+  updateFilterCount();
+}
+
+function resetFilters(){
+  haptic(12);
+  fPeriod = 'all'; fSeller = 'all'; fSort = 'new';
+  minP.value = ''; maxP.value = '';
+  document.querySelectorAll('#filterMdl .chips').forEach(box => {
+    box.querySelectorAll('.chip').forEach((c, idx) => {
+      const isDef = (box.id === 'chipPeriod' && c.dataset.val === 'all') || (box.id !== 'chipPeriod' && idx === 0);
+      c.classList.toggle('act', isDef);
+    });
+  });
+  updateFilterCount();
+}
+
+function getFilteredList(){
+  const query = q.value.toLowerCase().trim();
   const w = query.split(' ').filter(Boolean);
   const pMin = parseInt(minP?.value) || 0;
   const pMax = parseInt(maxP?.value) || Infinity;
-  const sort = sortSel?.value || 'new';
+  const now = Date.now();
+
+  let f = db.filter(i => {
+    if(tp !== 'all' && i.type !== tp) return false;
+    if(city && !i.shop_city.toLowerCase().includes(city.toLowerCase())) return false;
+    if(i.price < pMin || i.price > pMax) return false;
+    if(fPeriod !== 'all' && i.created_at){
+      const days = (now - new Date(i.created_at).getTime()) / 86400000;
+      if(days > Number(fPeriod)) return false;
+    }
+    if(fSeller === 'company' && i.type === 'car' && !/разбор|сто|сервис|магазин|автосалон/i.test(i.title + ' ' + i.shop_city)) return false;
+    if(fSeller === 'private' && i.type === 'srv') return false;
+    return w.every(k => (i.title + ' ' + (i.spec||'') + ' ' + i.shop_city).toLowerCase().includes(k));
+  });
+
+  if(fSort === 'cheap') f = [...f].sort((a,b) => a.price - b.price);
+  else if(fSort === 'exp') f = [...f].sort((a,b) => b.price - a.price);
+  else if(fSort === 'rand') f = [...f].sort(() => Math.random() - 0.5);
+  return f;
+}
+
+function updateFilterCount(){
+  const cnt = getFilteredList().length;
+  const btn = document.getElementById('fGoBtn');
+  if(btn) btn.innerText = `Показать ${cnt} объявлений`;
+}
+
+function go(){
+  const query = q.value.toLowerCase().trim(); clr.style.display = query ? 'inline' : 'none';
+  const w = query.split(' ').filter(Boolean);
 
   if(query.length >= 2){
     const parts = db.filter(i => i.type === 'part' && (!city || i.shop_city.toLowerCase().includes(city.toLowerCase())) && w.every(k => (i.title + ' ' + (i.spec||'')).toLowerCase().includes(k))).sort((a,b) => a.price - b.price);
@@ -830,11 +943,9 @@ function go(){
     } else shopMatch.style.display = 'none';
   } else shopMatch.style.display = 'none';
 
-  let f = db.filter(i => (tp === 'all' || i.type === tp) && (!city || i.shop_city.toLowerCase().includes(city.toLowerCase())) && i.price >= pMin && i.price <= pMax && w.every(k => (i.title + ' ' + (i.spec||'') + ' ' + i.shop_city).toLowerCase().includes(k)));
-  if(sort === 'cheap') f = [...f].sort((a,b) => a.price - b.price);
-  if(sort === 'exp') f = [...f].sort((a,b) => b.price - a.price);
-
-  box.innerHTML = f.map(i => renderCard(i)).join('') || '<p style="grid-column:1/-1;text-align:center;padding:30px;color:var(--sub)">Объявлений пока нет. Нажмите «Добавить»!</p>';
+  const f = getFilteredList();
+  updateFilterCount();
+  box.innerHTML = f.map(i => renderCard(i)).join('') || '<p style="grid-column:1/-1;text-align:center;padding:30px;color:var(--sub)">По выбранным фильтрам ничего не найдено</p>';
 }
 
 let touchX0 = 0, touchY0 = 0;
