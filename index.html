@@ -207,12 +207,11 @@ body.dark .chip{background:#2c2c2e}
   <div class="str" onclick="openAdd()">
     <div class="sring add-ring"><div class="sin"><svg style="width:26px;height:26px;color:#f59e0b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div></div>Добавить
   </div>
-  <div class="str" onclick="pickCity('',this)"><div class="sring act"><div class="sin">🏔️</div></div>Весь Кавказ</div>
-  <div class="str" onclick="openCityShops('Серноводск')" style="flex:0 0 92px"><div class="sring"><div class="sin">🏡</div></div>Автомагазины Серноводска</div>
   <div class="str" onclick="pickCity('Грозный',this)"><div class="sring"><div class="sin">🏙️</div></div>Грозный</div>
   <div class="str" onclick="pickCity('Махачкала',this)"><div class="sring"><div class="sin">🌊</div></div>Махачкала</div>
   <div class="str" onclick="pickCity('Хасавюрт',this)"><div class="sring"><div class="sin">🏪</div></div>Хасавюрт</div>
 </div>
+
 
 <div class="h2">Акции и СТО</div>
 <div class="row">
@@ -238,7 +237,8 @@ body.dark .chip{background:#2c2c2e}
 
 <div class="nav">
   <div class="nbtn act" id="nav-home" onclick="closeAll();q.value='';city='';pickCat('all','',null);setT('all',t1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>Главная</div>
-  <div class="nbtn" id="nav-menu" onclick="openM('menu')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Каталог</div>
+     <div class="nbtn" id="nav-menu" onclick="openM('catalogMdl')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Каталог</div>
+
   <div class="nbtn" id="nav-add" onclick="openAdd()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="5"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Добавить</div>
   <div class="nbtn" id="nav-chat" onclick="openChatList()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Общение<span class="badge-dot" id="navDot"></span></div>
   <div class="nbtn" id="nav-prof" onclick="openProfile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>Профиль</div>
@@ -290,8 +290,26 @@ body.dark .chip{background:#2c2c2e}
   </div>
 </div>
 
-<div class="mdl" id="menu"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Меню</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px"><div class="tile" style="background:#efe9f4" onclick="openProfile()"><span>👤</span>Личный кабинет</div><div class="tile" style="background:#ffeef0" onclick="openFavs()"><span>❤️</span>Избранное</div></div><div class="tile" style="background:#e8f0ec;margin-bottom:16px" onclick="openAdd()"><span>📎</span>Подключить магазин или СТО</div><div class="mrow" onclick="alert('Только авто, автозапчасти и СТО Кавказа')"><span>Правила подачи</span><span style="color:var(--sub)">›</span></div><div class="mrow" onclick="openM('ban')"><span>Запрещенные товары</span><span style="color:var(--sub)">›</span></div><div class="mrow" onclick="document.body.classList.toggle('dark')"><span>Тёмная тема iOS</span><span>🌓</span></div></div>
-<div class="mdl" id="add"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Новое объявление</div><select id="fT" class="inp" onchange="toggleFormFields()"><option value="car">Автомобиль (продажа)</option><option value="part">Автозапчасть / Масло / Разбор</option><option value="srv">Мастер / Автосервис (СТО)</option></select><label class="file-box" for="fMedia"><div id="mediaLabel">📸 Выбрать фото или видео (до 25 МБ)</div><input type="file" id="fMedia" accept="image/*,video/*" style="display:none" onchange="previewFile(this)"></label><div id="mediaPreview" style="text-align:center;margin-bottom:10px"></div><div id="carFields"><input id="fCarModel" class="inp" placeholder="Марка, модель и год"><input id="fCarBody" class="inp" placeholder="Пробег и кузов"><input id="fCarEng" class="inp" placeholder="Двигатель и КПП"></div><div id="otherFields" style="display:none"><input id="fN" class="inp" placeholder="Название"><input id="fSpec" class="inp" placeholder="Характеристики"></div><input id="fP" class="inp" type="number" placeholder="Цена в рублях"><input id="fS" class="inp" placeholder="Город или адрес"><input id="fPh" class="inp" type="tel" placeholder="Телефон (89280000000)"><button class="sbtn" id="pubBtn" onclick="publishToCloud()">Опубликовать</button></div>
+<div class="mdl" id="catalogMdl">
+  <div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Автомагазины по городам</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px;text-align:center">
+    <div class="str" style="flex:none" onclick="openCityShops('Серноводск')"><div class="sring"><div class="sin">🏡</div></div>Автомагазины Серноводска</div>
+    <div class="str" style="flex:none" onclick="openCityShops('Ассиновская')"><div class="sring"><div class="sin">🏪</div></div>Автомагазины Ассиновской</div>
+    <div class="str" style="flex:none" onclick="openCityShops('Ачхой-Мартан')"><div class="sring"><div class="sin">🏬</div></div>Автомагазины Ачхой-Мартана</div>
+    <div class="str" style="flex:none" onclick="openCityShops('Шаами-Юрт')"><div class="sring"><div class="sin">🏘️</div></div>Автомагазины Шаами-Юрта</div>
+    <div class="str" style="flex:none" onclick="openCityShops('Урус-Мартан')"><div class="sring"><div class="sin">🏢</div></div>Автомагазины Урус-Мартана</div>
+    <div class="str" style="flex:none" onclick="openCityShops('Грозный')"><div class="sring"><div class="sin">🏙️</div></div>Автомагазины Грозного</div>
+    <div class="str" style="flex:none" onclick="openCityShops('Слепцовск')"><div class="sring"><div class="sin">🏛️</div></div>Автомагазины Слепцовска</div>
+    <div class="str" style="flex:none" onclick="openCityShops('Назрань')"><div class="sring"><div class="sin">🕌</div></div>Автомагазины Назрани</div>
+    <div class="str" style="flex:none" onclick="openCityShops('Магас')"><div class="sring"><div class="sin">🗼</div></div>Автомагазины Магаса</div>
+    <div class="str" style="flex:none" onclick="openCityShops('Аргун')"><div class="sring"><div class="sin">🌆</div></div>Автомагазины Аргуна</div>
+  </div>
+</div>
+
+
+  <div class="mdl" id="menu"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Меню</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px"><div class="tile" style="background:#efe9f4" onclick="openProfile()"><span>👤</span>Личный кабинет</div><div class="tile" style="background:#ffeef0" onclick="openFavs()"><span>❤️</span>Избранное</div></div><div class="tile" style="background:#e8f0ec;margin-bottom:16px" onclick="openAdd()"><span>📎</span>Подключить магазин или СТО</div><div class="mrow" onclick="alert('Только авто, автозапчасти и СТО Кавказа')"><span>Правила подачи</span><span style="color:var(--sub)">›</span></div><div class="mrow" onclick="openM('ban')"><span>Запрещенные товары</span><span style="color:var(--sub)">›</span></div><div class="mrow" onclick="document.body.classList.toggle('dark')"><span>Тёмная тема iOS</span><span>🌓</span></div></div>
+<div class="mdl" id="add"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Новое объявление</div><select id="fT" class="inp" onchange="toggleFormFields()"><option value="car">Автомобиль (продажа)</option><option value="part">Автозапчасть / Масло / Разбор</option><option value="srv">Мастер / Автосервис (СТО)</option><option value="shop">Магазин автозапчастей</option>
+</select><label class="file-box" for="fMedia"><div id="mediaLabel">📸 Выбрать фото или видео (до 25 МБ)</div><input type="file" id="fMedia" accept="image/*,video/*" style="display:none" onchange="previewFile(this)"></label><div id="mediaPreview" style="text-align:center;margin-bottom:10px"></div><div id="carFields"><input id="fCarModel" class="inp" placeholder="Марка, модель и год"><input id="fCarBody" class="inp" placeholder="Пробег и кузов"><input id="fCarEng" class="inp" placeholder="Двигатель и КПП"></div><div id="otherFields" style="display:none"><input id="fN" class="inp" placeholder="Название"><input id="fSpec" class="inp" placeholder="Характеристики"></div><input id="fP" class="inp" type="number" placeholder="Цена в рублях"><input id="fS" class="inp" placeholder="Город или адрес"><input id="fPh" class="inp" type="tel" placeholder="Телефон (89280000000)"><button class="sbtn" id="pubBtn" onclick="publishToCloud()">Опубликовать</button></div>
 <div class="mdl" id="detailMdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Подробности</div><div id="detailBody"></div></div>
 <div class="mdl" id="favMdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Избранное</div><div class="grid" id="favBox" style="padding:0"></div></div>
 <div class="mdl" id="reportMdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Пожаловаться</div><div style="font-size:14px;color:var(--sub);margin-bottom:14px">Выберите причину жалобы на объявление:</div><div class="mrow" onclick="submitReport('Мошенничество / обман')"><span>Мошенничество или обман</span><span>›</span></div><div class="mrow" onclick="submitReport('Неверная цена / продано')"><span>Неверная цена или уже продано</span><span>›</span></div><div class="mrow" onclick="submitReport('Запрещенный товар / спам')"><span>Запрещенный товар или спам</span><span>›</span></div></div>
@@ -362,16 +380,23 @@ body.dark .chip{background:#2c2c2e}
   <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Телефон / WhatsApp</div>
   <input id="setPhone" class="inp" type="tel" placeholder="89280000000">
   <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Город</div>
-  <select id="setCity" class="inp">
-    <option value="Грозный">Грозный</option>
+    <select id="setCity" class="inp">
     <option value="Серноводск">Серноводск</option>
+    <option value="Ассиновская">Ассиновская</option>
+    <option value="Ачхой-Мартан">Ачхой-Мартан</option>
+    <option value="Шаами-Юрт">Шаами-Юрт</option>
+    <option value="Урус-Мартан">Урус-Мартан</option>
+    <option value="Грозный">Грозный</option>
+    <option value="Слепцовск">Слепцовск</option>
+    <option value="Назрань">Назрань</option>
+    <option value="Магас">Магас</option>
+    <option value="Аргун">Аргун</option>
     <option value="Махачкала">Махачкала</option>
     <option value="Хасавюрт">Хасавюрт</option>
     <option value="Гудермес">Гудермес</option>
-    <option value="Аргун">Аргун</option>
     <option value="Шали">Шали</option>
-    <option value="Назрань">Назрань</option>
   </select>
+ 
   <button class="sbtn" id="saveProfBtn" style="background:var(--green);margin-top:8px" onclick="saveSettings()">Сохранить</button>
   <div class="mrow" style="margin-top:14px" onclick="openProfile()"><span>Мои объявления и аккаунт</span><span style="color:var(--sub)">›</span></div>
 </div>
@@ -411,7 +436,8 @@ function openM(id){
   const mdl = document.getElementById(id);
   if(mdl) mdl.classList.add('open');
   if(id === 'filterMdl') syncFilterUI();
-  if(id === 'menu') setNav('nav-menu');
+    if(id === 'menu' || id === 'catalogMdl') setNav('nav-menu');
+
   else if(id === 'add') setNav('nav-add');
   else if(id === 'chat' || id === 'chatRoom') setNav('nav-chat');
   else if(id === 'cab' || id === 'settingsMdl' || id === 'favMdl') setNav('nav-prof');
@@ -991,39 +1017,121 @@ function updateFilterCount(){
   if(btn) btn.innerText = cnt ? `Показать ${cnt} объявлений` : 'Объявлений не найдено';
 }
 
+const CITY_TITLES = {
+  'Серноводск': 'Автомагазины Серноводска',
+  'Ассиновская': 'Автомагазины Ассиновской',
+  'Ачхой-Мартан': 'Автомагазины Ачхой-Мартана',
+  'Шаами-Юрт': 'Автомагазины Шаами-Юрта',
+  'Урус-Мартан': 'Автомагазины Урус-Мартана',
+  'Грозный': 'Автомагазины Грозного',
+  'Слепцовск': 'Автомагазины Слепцовска',
+  'Назрань': 'Автомагазины Назрани',
+  'Магас': 'Автомагазины Магаса',
+  'Аргун': 'Автомагазины Аргуна'
+};
+
 const CITY_SHOPS = {
   'Серноводск': [
     { name: 'Автозапчасти Серноводск (Центр)', addr: 'ул. Ленина, 42', phone: '79280001122', spec: 'ВАЗ, Приора, Гранта, масла, фильтры и расходники', hours: '08:30 – 20:00' },
     { name: 'Масла и Фильтры №1', addr: 'ул. Кадырова, 15', phone: '79280003344', spec: 'Моторные масла, антифриз, свечи, тормозные колодки', hours: '09:00 – 19:30' },
     { name: 'Авторазбор Серноводск', addr: 'Трасса Кавказ, въезд в Серноводск', phone: '79280005566', spec: 'Кузовные детали, КПП, двигатели и ходовая с разбора', hours: '09:00 – 19:00' },
     { name: 'Шины и Диски Кавказ', addr: 'ул. Орджоникидзе, 8', phone: '79280007788', spec: 'Резина зима/лето, диски, шиномонтаж и балансировка', hours: '08:00 – 21:00' }
-  ]
+  ],
+  'Ассиновская': [],
+  'Ачхой-Мартан': [],
+  'Шаами-Юрт': [],
+  'Урус-Мартан': [],
+  'Грозный': [],
+  'Слепцовск': [],
+  'Назрань': [],
+  'Магас': [],
+  'Аргун': []
 };
-let curShopCity = 'Серноводск', curStoreItems = [];
+let curShopCity = 'Серноводск', curCityShopsList = [], curStoreItems = [];
 
-function openCityShops(c){
+function openAddShop(c){
+  openAdd();
+  setTimeout(() => {
+    fT.value = 'shop';
+    toggleFormFields();
+    fN.placeholder = 'Название автомагазина';
+    fSpec.placeholder = 'Адрес, часы работы и товары (например: ул. Ленина 5, запчасти ВАЗ/иномарки)';
+    fS.value = c;
+    if(!fP.value) fP.value = '1';
+  }, 50);
+}
+
+async function openCityShops(c){
   haptic(12);
   curShopCity = c;
   openM('shopsListMdl');
-  shopsListHeader.innerText = 'Автомагазины ' + (c === 'Серноводск' ? 'Серноводска' : c);
-  const shops = CITY_SHOPS[c] || [];
-  shopsListBody.innerHTML = shops.map((sh, idx) => `
-    <div style="background:var(--fill);border-radius:18px;padding:16px;margin-bottom:12px">
-      <div style="font-size:17px;font-weight:700;margin-bottom:4px">🏪 ${esc(sh.name)}</div>
-      <div style="font-size:13px;color:var(--sub);margin-bottom:6px">📍 ${esc(sh.addr)} • 🕒 ${esc(sh.hours)}</div>
-      <div style="font-size:13px;line-height:1.35;margin-bottom:12px">${esc(sh.spec)}</div>
-      <div class="btns" style="gap:6px">
-        <button class="btn" style="background:var(--accent);color:#fff" onclick="openShopStorefront('${esc(c)}',${idx})">Открыть витрину</button>
-        <a href="tel:+${esc(sh.phone)}" class="btn call">Позвонить</a>
-        <a href="https://wa.me/${esc(sh.phone)}" target="_blank" rel="noopener" class="btn wa">WhatsApp</a>
-      </div>
-    </div>
-  `).join('') + '<button class="sbtn" style="margin-top:6px" onclick="openAdd()">+ Добавить свой автомагазин в ' + esc(c) + '</button>';
+  shopsListHeader.innerText = CITY_TITLES[c] || ('Автомагазины ' + c);
+  shopsListBody.innerHTML = '<p style="text-align:center;color:var(--sub);padding:20px">Загрузка автомагазинов...</p>';
+
+  let profileShops = [];
+  try {
+    const pRes = await fetch(SB_URL + '/rest/v1/profiles?account_type=eq.company&city=ilike.*' + encodeURIComponent(c) + '*&select=*', {
+      headers: { 'apikey': SB_KEY }
+    });
+    if(pRes.ok){
+      const pList = await pRes.json();
+      profileShops = pList.filter(p => p.company_name).map(p => ({
+        name: p.company_name,
+        addr: p.city || c,
+        phone: cleanWaPhone(p.phone),
+        spec: 'Автозапчасти и товары в наличии',
+        hours: 'Открыто',
+        media_url: p.avatar_url,
+        owner_id: p.id
+      }));
+    }
+  } catch(e){}
+
+  const cloudShops = db
+    .filter(item => item.type === 'shop' && (item.shop_city || '').toLowerCase().includes(c.toLowerCase()))
+    .map(item => ({
+      name: item.title,
+      addr: item.shop_city,
+      phone: cleanWaPhone(item.phone),
+      spec: item.spec,
+      hours: 'Открыто',
+      media_url: item.media_url,
+      user_email: item.user_email
+    }));
+
+  curCityShopsList = [...profileShops, ...cloudShops, ...(CITY_SHOPS[c] || [])];
+
+  const listHtml = curCityShopsList.length
+    ? curCityShopsList.map((sh, idx) => {
+        const itemsCnt = db.filter(item =>
+          item.type !== 'shop' && (
+            (sh.user_email && item.user_email === sh.user_email) ||
+            (sh.phone && cleanWaPhone(item.phone) === sh.phone)
+          )
+        ).length;
+
+        return '<div style="background:var(--fill);border-radius:18px;padding:16px;margin-bottom:12px">' +
+          (sh.media_url ? '<img src="' + esc(sh.media_url) + '" style="width:100%;height:130px;object-fit:cover;border-radius:12px;margin-bottom:10px">' : '') +
+          '<div style="font-size:17px;font-weight:700;margin-bottom:4px">🏪 ' + esc(sh.name) + '</div>' +
+          '<div style="font-size:13px;color:var(--sub);margin-bottom:6px">📍 ' + esc(sh.addr) + ' • 🕒 ' + esc(sh.hours) + '</div>' +
+          '<div style="font-size:13px;line-height:1.35;margin-bottom:8px">' + esc(sh.spec) + '</div>' +
+          '<div style="font-size:12.5px;color:var(--green);font-weight:600;margin-bottom:12px">● Товаров в витрине: ' + itemsCnt + ' шт.</div>' +
+          '<div class="btns" style="gap:6px">' +
+            '<button class="btn" style="background:var(--accent);color:#fff" onclick="openShopStorefront(\'' + esc(c) + '\',' + idx + ')">Открыть витрину</button>' +
+            (sh.phone ? '<a href="tel:+' + esc(sh.phone) + '" class="btn call">Позвонить</a>' : '') +
+            (sh.phone ? '<a href="https://wa.me/' + esc(sh.phone) + '" target="_blank" rel="noopener" class="btn wa">WhatsApp</a>' : '') +
+          '</div>' +
+        '</div>';
+      }).join('')
+    : '<div style="text-align:center;padding:28px 14px;color:var(--sub);background:var(--fill);border-radius:18px;margin-bottom:12px">В городе <b>' + esc(c) + '</b> пока нет добавленных автомагазинов.<br>Станьте первым — добавьте свой магазин бесплатно!</div>';
+
+  shopsListBody.innerHTML = listHtml +
+    '<button class="sbtn" style="margin-top:6px" onclick="openAddShop(\'' + esc(c) + '\')">+ Добавить свой автомагазин в ' + esc(c) + '</button>';
 }
 
 function openShopStorefront(c, idx){
   haptic(12);
-  const sh = (CITY_SHOPS[c] || [])[idx];
+  const sh = curCityShopsList[idx];
   if(!sh) return;
   openM('shopStorefrontMdl');
   storefrontHeader.innerText = sh.name;
@@ -1032,13 +1140,15 @@ function openShopStorefront(c, idx){
     '<div style="font-size:13px;color:var(--sub);margin-bottom:4px">📍 ' + esc(sh.addr) + ' • 🕒 ' + esc(sh.hours) + '</div>' +
     '<div style="font-size:13px;margin-bottom:10px">' + esc(sh.spec) + '</div>' +
     '<div class="btns">' +
-      '<a href="tel:+' + esc(sh.phone) + '" class="btn call">Позвонить</a>' +
-      '<a href="https://wa.me' + esc(sh.phone) + '" target="_blank" rel="noopener" class="btn wa">Написать в WhatsApp</a>' +
+      (sh.phone ? '<a href="tel:+' + esc(sh.phone) + '" class="btn call">Позвонить</a>' : '') +
+      (sh.phone ? '<a href="https://wa.me/' + esc(sh.phone) + '" target="_blank" rel="noopener" class="btn wa">Написать в WhatsApp</a>' : '') +
     '</div>' +
   '</div>';
   curStoreItems = db.filter(item =>
-    (item.shop_city || '').toLowerCase().includes(c.toLowerCase()) ||
-    cleanWaPhone(item.phone) === sh.phone
+    item.type !== 'shop' && (
+      (sh.user_email && item.user_email === sh.user_email) ||
+      (sh.phone && cleanWaPhone(item.phone) === sh.phone)
+    )
   );
   renderStorefrontGrid(curStoreItems);
 }
