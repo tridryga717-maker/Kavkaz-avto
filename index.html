@@ -51,7 +51,6 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom));max-width:480px;mar
 .prm{flex:0 0 146px;background:var(--fill);border-radius:16px;overflow:hidden;font-size:12.5px;font-weight:500;cursor:pointer;transition:transform .15s}
 .prm:active{transform:scale(0.96)}
 .pimg{height:108px;background:linear-gradient(135deg,#1e3a8a,#1d4ed8);color:#fff;padding:12px;font-weight:800;font-size:13px;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
-
 .tabs-wrap{padding:16px 16px 12px;display:flex;align-items:center;gap:18px;overflow-x:auto;scrollbar-width:none}
 .tabs-wrap::-webkit-scrollbar{display:none}
 .tab{font-size:22px;font-weight:700;letter-spacing:-0.5px;color:#c5c7cd;cursor:pointer;transition:color .18s,transform .12s;white-space:nowrap}
@@ -146,7 +145,6 @@ body.dark .chip{background:#2c2c2e}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="4" y1="7" x2="14" y2="7"/><circle cx="17" cy="7" r="2.5"/><line x1="20" y1="17" x2="10" y2="17"/><circle cx="7" cy="17" r="2.5"/></svg>
   </div>
 </div>
-
 <div class="row">
   <div class="cat" id="c-car" onclick="pickCat('car','',this)">
     <div class="cbox">
@@ -212,7 +210,6 @@ body.dark .chip{background:#2c2c2e}
   <div class="str" onclick="pickCity('Хасавюрт',this)"><div class="sring"><div class="sin">🏪</div></div>Хасавюрт</div>
 </div>
 
-
 <div class="h2">Акции и СТО</div>
 <div class="row">
   <div class="prm" onclick="q.value='свечи';go()"><div class="pimg">ПОИСК ЗАПЧАСТЕЙ<span style="color:#fde047;font-size:11px;margin-top:4px">МАГАЗИНЫ КАВКАЗА</span></div><div style="padding:10px;line-height:1.3">Свечи, колодки и фильтры</div></div>
@@ -237,8 +234,7 @@ body.dark .chip{background:#2c2c2e}
 
 <div class="nav">
   <div class="nbtn act" id="nav-home" onclick="closeAll();q.value='';city='';pickCat('all','',null);setT('all',t1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg>Главная</div>
-     <div class="nbtn" id="nav-menu" onclick="openM('catalogMdl')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Каталог</div>
-
+  <div class="nbtn" id="nav-menu" onclick="openM('catalogMdl')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Каталог</div>
   <div class="nbtn" id="nav-add" onclick="openAdd()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="5"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Добавить</div>
   <div class="nbtn" id="nav-chat" onclick="openChatList()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Общение<span class="badge-dot" id="navDot"></span></div>
   <div class="nbtn" id="nav-prof" onclick="openProfile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>Профиль</div>
@@ -306,21 +302,36 @@ body.dark .chip{background:#2c2c2e}
   </div>
 </div>
 
+<div class="mdl" id="menu"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Меню</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px"><div class="tile" style="background:#efe9f4" onclick="openProfile()"><span>👤</span>Личный кабинет</div><div class="tile" style="background:#ffeef0" onclick="openFavs()"><span>❤️</span>Избранное</div></div><div class="tile" style="background:#e8f0ec;margin-bottom:16px" onclick="openAdd()"><span>📎</span>Подключить магазин или СТО</div><div class="mrow" onclick="alert('Только авто, автозапчасти и СТО Кавказа')"><span>Правила подачи</span><span style="color:var(--sub)">›</span></div><div class="mrow" onclick="openM('ban')"><span>Запрещенные товары</span><span style="color:var(--sub)">›</span></div><div class="mrow" onclick="document.body.classList.toggle('dark')"><span>Тёмная тема iOS</span><span>🌓</span></div></div>
 
-  <div class="mdl" id="menu"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Меню</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px"><div class="tile" style="background:#efe9f4" onclick="openProfile()"><span>👤</span>Личный кабинет</div><div class="tile" style="background:#ffeef0" onclick="openFavs()"><span>❤️</span>Избранное</div></div><div class="tile" style="background:#e8f0ec;margin-bottom:16px" onclick="openAdd()"><span>📎</span>Подключить магазин или СТО</div><div class="mrow" onclick="alert('Только авто, автозапчасти и СТО Кавказа')"><span>Правила подачи</span><span style="color:var(--sub)">›</span></div><div class="mrow" onclick="openM('ban')"><span>Запрещенные товары</span><span style="color:var(--sub)">›</span></div><div class="mrow" onclick="document.body.classList.toggle('dark')"><span>Тёмная тема iOS</span><span>🌓</span></div></div>
-<div class="mdl" id="add"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Новое объявление</div><select id="fT" class="inp" onchange="toggleFormFields()"><option value="car">Автомобиль (продажа)</option><option value="part">Автозапчасть / Масло / Разбор</option><option value="srv">Мастер / Автосервис (СТО)</option><option value="shop">Магазин автозапчастей</option>
-</select><label class="file-box" for="fMedia"><div id="mediaLabel">📸 Выбрать фото или видео (до 25 МБ)</div><input type="file" id="fMedia" accept="image/*,video/*" style="display:none" onchange="previewFile(this)"></label><div id="mediaPreview" style="text-align:center;margin-bottom:10px"></div><div id="carFields"><input id="fCarModel" class="inp" placeholder="Марка, модель и год"><input id="fCarBody" class="inp" placeholder="Пробег и кузов"><input id="fCarEng" class="inp" placeholder="Двигатель и КПП"></div><div id="otherFields" style="display:none"><input id="fN" class="inp" placeholder="Название"><input id="fSpec" class="inp" placeholder="Характеристики"></div><input id="fP" class="inp" type="number" placeholder="Цена в рублях"><input id="fS" class="inp" placeholder="Город или адрес"><input id="fPh" class="inp" type="tel" placeholder="Телефон (89280000000)"><button class="sbtn" id="pubBtn" onclick="publishToCloud()">Опубликовать</button></div>
+<div class="mdl" id="add"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Новое объявление</div>
+<select id="fT" class="inp" onchange="toggleFormFields()">
+  <option value="car">Автомобиль (продажа)</option>
+  <option value="part">Автозапчасть / Масло / Разбор</option>
+  <option value="srv">Мастер / Автосервис (СТО)</option>
+  <option value="shop">Магазин автозапчастей</option>
+  <option value="shop_item" style="display:none">Товар для витрины магазина</option>
+</select>
+<label class="file-box" for="fMedia"><div id="mediaLabel">📸 Выбрать фото или видео (до 25 МБ)</div><input type="file" id="fMedia" accept="image/*,video/*" style="display:none" onchange="previewFile(this)"></label><div id="mediaPreview" style="text-align:center;margin-bottom:10px"></div><div id="carFields"><input id="fCarModel" class="inp" placeholder="Марка, модель и год"><input id="fCarBody" class="inp" placeholder="Пробег и кузов"><input id="fCarEng" class="inp" placeholder="Двигатель и КПП"></div><div id="otherFields" style="display:none"><input id="fN" class="inp" placeholder="Название"><input id="fSpec" class="inp" placeholder="Характеристики"></div><input id="fP" class="inp" type="number" placeholder="Цена в рублях"><input id="fS" class="inp" placeholder="Город или адрес"><input id="fPh" class="inp" type="tel" placeholder="Телефон (89280000000)"><button class="sbtn" id="pubBtn" onclick="publishToCloud()">Опубликовать</button></div>
+
 <div class="mdl" id="detailMdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Подробности</div><div id="detailBody"></div></div>
 <div class="mdl" id="favMdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Избранное</div><div class="grid" id="favBox" style="padding:0"></div></div>
 <div class="mdl" id="reportMdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Пожаловаться</div><div style="font-size:14px;color:var(--sub);margin-bottom:14px">Выберите причину жалобы на объявление:</div><div class="mrow" onclick="submitReport('Мошенничество / обман')"><span>Мошенничество или обман</span><span>›</span></div><div class="mrow" onclick="submitReport('Неверная цена / продано')"><span>Неверная цена или уже продано</span><span>›</span></div><div class="mrow" onclick="submitReport('Запрещенный товар / спам')"><span>Запрещенный товар или спам</span><span>›</span></div></div>
 <div class="mdl" id="chat"><div style="font-size:22px;font-weight:700;margin-bottom:14px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Сообщения</div><div id="chatListBody"></div></div>
 <div class="mdl" id="chatRoom"><div style="position:sticky;top:0;background:var(--bg);padding-bottom:10px;z-index:5;border-bottom:0.5px solid var(--brd);margin-bottom:12px"><div style="font-size:18px;font-weight:700"><span onclick="openChatList()" style="cursor:pointer;margin-right:10px;color:var(--accent)">‹ Чаты</span><span id="roomTitle">Диалог</span></div><div style="font-size:12px;color:var(--sub);margin-top:2px" id="roomSub"></div></div><div class="chat-box" id="roomMsgs"></div><div class="chat-bar"><input id="msgInp" class="inp" style="margin:0;flex:1" placeholder="Написать сообщение..." onkeydown="if(event.key==='Enter')sendChatMsg()"><button class="sbtn" style="width:auto;padding:0 18px" onclick="sendChatMsg()">↑</button></div></div>
 <div id="auth" class="mdl" style="background:rgba(0,0,0,.45);padding:0;align-items:flex-end;justify-content:center;z-index:35" onclick="if(event.target==this)closeAll()"><div style="background:var(--bg);width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:14px 18px calc(28px + env(safe-area-inset-bottom));text-align:center"><div style="width:40px;height:5px;background:var(--sub);opacity:0.4;border-radius:4px;margin:0 auto 18px"></div><div style="font-size:22px;font-weight:700;margin-bottom:8px">Вход по коду на почту</div><div style="font-size:14px;color:var(--sub);margin-bottom:18px" id="authHint">Отправим 6-значный код на ваш Email</div><input id="authEmail" class="inp" type="email" placeholder="Введите ваш Email"><input id="authCode" class="inp" type="number" inputmode="numeric" placeholder="6-значный код из письма" style="display:none;text-align:center;font-size:20px;font-weight:700;letter-spacing:4px"><button class="sbtn" id="btnSendCode" onclick="sendEmailOtp()">Получить код на почту</button><button class="sbtn" id="btnVerifyCode" style="display:none;background:var(--green)" onclick="verifyEmailOtp()">Подтвердить код и войти</button></div></div>
+
 <div id="cab" class="mdl">
   <div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Профиль</div>
-  <div onclick="openSettings()" style="background:var(--fill);padding:16px;border-radius:18px;display:flex;align-items:center;gap:14px;margin-bottom:16px;cursor:pointer">
-    <div style="width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;overflow:hidden;flex-shrink:0" id="uAva">К</div>
-    <div><div style="font-size:17px;font-weight:700" id="uTitle">Пользователь</div><div style="font-size:14px;color:var(--sub)" id="uCont">...</div></div>
+  <div style="display:flex;gap:10px;margin-bottom:16px">
+    <div onclick="openSettings()" style="flex:1;min-width:0;background:var(--fill);padding:14px;border-radius:18px;display:flex;align-items:center;gap:12px;cursor:pointer">
+      <div style="width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;overflow:hidden;flex-shrink:0" id="uAva">К</div>
+      <div style="min-width:0"><div style="font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="uTitle">Пользователь</div><div style="font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="uCont">...</div></div>
+    </div>
+    <div id="myShopProfileBtn" onclick="openMyShopFromProfile()" style="display:none;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:12px 14px;border-radius:18px;flex-direction:column;justify-content:center;align-items:flex-end;cursor:pointer;flex-shrink:0;max-width:44%">
+      <div style="font-size:11px;opacity:0.85;font-weight:600">🏪 Мой магазин</div>
+      <div id="myShopProfileName" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;margin-top:2px">Открыть ›</div>
+    </div>
   </div>
   <button class="sbtn" style="margin-bottom:14px" onclick="openAdd()">+ Добавить объявление</button>
   <div class="mrow" onclick="openFavs()"><span>❤️ Избранные объявления</span><span style="color:var(--sub)" id="favCnt">0 ›</span></div>
@@ -337,7 +348,7 @@ body.dark .chip{background:#2c2c2e}
 </div>
 
 <div class="mdl" id="shopStorefrontMdl">
-  <div style="font-size:22px;font-weight:700;margin-bottom:14px"><span onclick="openCityShops(curShopCity)" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Магазины</span><span id="storefrontHeader">Магазин</span></div>
+  <div style="font-size:22px;font-weight:700;margin-bottom:14px"><span id="storefrontBackBtn" onclick="openCityShops(curShopCity)" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Магазины</span><span id="storefrontHeader">Магазин</span></div>
   <div id="storefrontInfo"></div>
   <div class="srch" style="margin-bottom:14px">
     <svg style="width:18px;height:18px;color:var(--sub);flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
@@ -380,7 +391,7 @@ body.dark .chip{background:#2c2c2e}
   <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Телефон / WhatsApp</div>
   <input id="setPhone" class="inp" type="tel" placeholder="89280000000">
   <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Город</div>
-    <select id="setCity" class="inp">
+  <select id="setCity" class="inp">
     <option value="Серноводск">Серноводск</option>
     <option value="Ассиновская">Ассиновская</option>
     <option value="Ачхой-Мартан">Ачхой-Мартан</option>
@@ -396,7 +407,6 @@ body.dark .chip{background:#2c2c2e}
     <option value="Гудермес">Гудермес</option>
     <option value="Шали">Шали</option>
   </select>
- 
   <button class="sbtn" id="saveProfBtn" style="background:var(--green);margin-top:8px" onclick="saveSettings()">Сохранить</button>
   <div class="mrow" style="margin-top:14px" onclick="openProfile()"><span>Мои объявления и аккаунт</span><span style="color:var(--sub)">›</span></div>
 </div>
@@ -436,8 +446,7 @@ function openM(id){
   const mdl = document.getElementById(id);
   if(mdl) mdl.classList.add('open');
   if(id === 'filterMdl') syncFilterUI();
-    if(id === 'menu' || id === 'catalogMdl') setNav('nav-menu');
-
+  if(id === 'menu' || id === 'catalogMdl' || id === 'shopsListMdl' || id === 'shopStorefrontMdl') setNav('nav-menu');
   else if(id === 'add') setNav('nav-add');
   else if(id === 'chat' || id === 'chatRoom') setNav('nav-chat');
   else if(id === 'cab' || id === 'settingsMdl' || id === 'favMdl') setNav('nav-prof');
@@ -572,7 +581,8 @@ function toggleFormFields(){
 async function publishToCloud(){
   if(needAuth()) return;
   const email = localStorage.getItem('sb_user_email');
-  const isCar = fT.value === 'car';
+  const currentType = fT.value;
+  const isCar = currentType === 'car';
   const title = isCar ? fCarModel.value.trim() : fN.value.trim();
   const spec = isCar
     ? [fCarBody.value.trim(), fCarEng.value.trim()].filter(Boolean).join(' • ') || 'Отличное состояние'
@@ -600,7 +610,7 @@ async function publishToCloud(){
     const res = await sbFetch('/rest/v1/listings', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ type: fT.value, title, spec, price, shop_city: fS.value.trim() || 'Кавказ', phone: cleanPhone, media_url: mediaUrl, user_email: email })
+      body: JSON.stringify({ type: currentType, title, spec, price, shop_city: fS.value.trim() || 'Кавказ', phone: cleanPhone, media_url: mediaUrl, user_email: email })
     });
     if(res.status === 401) throw new Error('Сессия истекла. Войдите заново.');
     if(!res.ok) throw new Error('Ошибка сохранения (' + res.status + ')');
@@ -609,11 +619,18 @@ async function publishToCloud(){
     fCarModel.value = ''; fCarBody.value = ''; fCarEng.value = '';
     fN.value = ''; fSpec.value = ''; fP.value = ''; fMedia.value = '';
     mediaPreview.innerHTML = ''; mediaLabel.innerText = '📸 Выбрать фото или видео (до 25 МБ)';
-    closeAll(); loadFromCloud();
+
+    await loadFromCloud();
+    if(currentType === 'shop'){
+      openCityShops(curShopCity);
+    } else if(currentType === 'shop_item' && activeShopObj){
+      renderStorefrontView(activeShopObj, openedFromProfile);
+    } else {
+      closeAll();
+    }
   } catch(e) { alert(e.message); }
   pubBtn.innerText = 'Опубликовать'; pubBtn.disabled = false;
 }
-
 async function sendEmailOtp(){
   const email = authEmail.value.trim();
   if(!email || !email.includes('@')) return alert('Введите корректный Email');
@@ -662,6 +679,7 @@ async function verifyEmailOtp(){
   } catch(e) { alert(e.message); }
   btnVerifyCode.disabled = false; btnVerifyCode.innerText = 'Подтвердить код и войти';
 }
+
 async function openProfile(){
   if(needAuth()) return;
   syncFavsWithDb();
@@ -679,7 +697,16 @@ async function openProfile(){
     ? `<img src="${esc(savedAva)}" style="width:100%;height:100%;object-fit:cover">`
     : initialName[0].toUpperCase();
 
-  const mine = db.filter(x => x.user_email === email);
+  const userShopItem = db.find(x => x.type === 'shop' && x.user_email === email);
+  const shopBtn = document.getElementById('myShopProfileBtn');
+  if(userShopItem){
+    shopBtn.style.display = 'flex';
+    document.getElementById('myShopProfileName').innerText = userShopItem.title + ' ›';
+  } else {
+    shopBtn.style.display = 'none';
+  }
+
+  const mine = db.filter(x => x.user_email === email && x.type !== 'shop' && x.type !== 'shop_item');
   myAdsBox.innerHTML = mine.length ? mine.map(m => `
     <div class="my-ad">
       <div style="flex:1;min-width:0" onclick="openDetail(${m.id})">
@@ -833,10 +860,9 @@ function logoutCloud(){
   curProfile = null;
   closeAll();
 }
-
 function openDetail(id){
   const i = db.find(x => Number(x.id) === Number(id)); if(!i) return;
-  const icons = {car:'🚘', part:'⚙️', srv:'🔧'}, pStr = (i.type === 'srv' ? 'от ' : '') + Number(i.price).toLocaleString('ru-RU') + ' ₽';
+  const icons = {car:'🚘', part:'⚙️', srv:'🔧', shop_item:'⚙️'}, pStr = (i.type === 'srv' ? 'от ' : '') + Number(i.price).toLocaleString('ru-RU') + ' ₽';
   const waPhone = cleanWaPhone(i.phone);
   let mediaHtml = `<div style="height:200px;background:var(--fill);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:64px;margin-bottom:16px">${icons[i.type] || '⚙️'}</div>`;
   if(i.media_url) mediaHtml = isVideo(i.media_url) ? `<video src="${esc(i.media_url)}" controls playsinline style="width:100%;max-height:280px;border-radius:18px;background:#000;margin-bottom:16px"></video>` : `<img src="${esc(i.media_url)}" style="width:100%;max-height:280px;object-fit:cover;border-radius:18px;margin-bottom:16px">`;
@@ -860,6 +886,7 @@ function startChat(listingId){
   if(item.user_email === me) return alert('Это ваше собственное объявление');
   openRoom(item.id, item.title, item.user_email);
 }
+
 async function openChatList(){
   if(needAuth()) return;
   openM('chat');
@@ -947,12 +974,12 @@ async function checkUnread(){
 }
 
 function renderCard(i){
-  const icons = {car:'🚘', part:'⚙️', srv:'🔧'}, pStr = (i.type === 'srv' ? 'от ' : '') + Number(i.price).toLocaleString('ru-RU') + ' ₽';
+  const icons = {car:'🚘', part:'⚙️', srv:'🔧', shop_item:'⚙️'}, pStr = (i.type === 'srv' ? 'от ' : '') + Number(i.price).toLocaleString('ru-RU') + ' ₽';
   const waPhone = cleanWaPhone(i.phone);
   const liked = favs.includes(Number(i.id)) ? 'liked' : '';
   let media = `<div class="ctop">${icons[i.type] || '⚙️'}<div class="fav-btn ${liked}" onclick="event.stopPropagation();toggleFav(${i.id},this)">♥</div></div>`;
   if(i.media_url) media = isVideo(i.media_url) ? `<div class="ctop"><video src="${esc(i.media_url)}#t=0.1" muted playsinline preload="metadata"></video><span class="vid-badge">▶ Видео</span><div class="fav-btn ${liked}" onclick="event.stopPropagation();toggleFav(${i.id},this)">♥</div></div>` : `<div class="ctop"><img src="${esc(i.media_url)}" loading="lazy"><div class="fav-btn ${liked}" onclick="event.stopPropagation();toggleFav(${i.id},this)">♥</div></div>`;
-  return `<div class="card" onclick="openDetail(${i.id})">${media}<div class="cinf"><div class="prc">${pStr}</div><div class="ttl">${esc(i.title)}</div><div class="spc">${esc(i.spec)}</div><div class="mta">📍 ${esc(i.shop_city)}</div><div class="sts">${i.type === 'srv' ? '● Открыто • Запись' : '● В наличии'}</div><div class="btns" onclick="event.stopPropagation()"><a href="tel:+${esc(waPhone)}" class="btn call">Позвонить</a><a href="https://wa.me/${esc(waPhone)}" target="_blank" rel="noopener" class="btn wa">WhatsApp</a></div></div></div>`;
+  return `<div class="card" onclick="openDetail(${i.id})">${media}<div class="cinf"><div class="prc">${pStr}</div><div class="ttl">${esc(i.title)}</div><div class="spc">${esc(i.spec)}</div><div class="mta">📍 ${esc(i.shop_city)}</div><div class="sts">${i.type === 'srv' ? '● Открыто • Запись' : '● В наличии'}</div><div class="btns" onclick="event.stopPropagation()"><a href="tel:+${esc(waPhone)}" class="btn call">Позвонить</a><a href="https://wa.me{esc(waPhone)}" target="_blank" rel="noopener" class="btn wa">WhatsApp</a></div></div></div>`;
 }
 
 function pickChip(group, val, el){
@@ -990,6 +1017,8 @@ function getFilteredList(){
   const s = q.value.toLowerCase().trim(), mn = +minP.value || 0, mx = +maxP.value || 9e9;
   const now = Date.now();
   let list = db.filter(i => {
+    if(i.type === 'shop' || i.type === 'shop_item') return false;
+
     const matchText = !s || (i.title + ' ' + i.spec).toLowerCase().includes(s);
     const matchType = tp === 'all' || i.type === tp;
     const matchCity = !city || (i.shop_city || '').toLowerCase().includes(city.toLowerCase());
@@ -1031,12 +1060,7 @@ const CITY_TITLES = {
 };
 
 const CITY_SHOPS = {
-  'Серноводск': [
-    { name: 'Автозапчасти Серноводск (Центр)', addr: 'ул. Ленина, 42', phone: '79280001122', spec: 'ВАЗ, Приора, Гранта, масла, фильтры и расходники', hours: '08:30 – 20:00' },
-    { name: 'Масла и Фильтры №1', addr: 'ул. Кадырова, 15', phone: '79280003344', spec: 'Моторные масла, антифриз, свечи, тормозные колодки', hours: '09:00 – 19:30' },
-    { name: 'Авторазбор Серноводск', addr: 'Трасса Кавказ, въезд в Серноводск', phone: '79280005566', spec: 'Кузовные детали, КПП, двигатели и ходовая с разбора', hours: '09:00 – 19:00' },
-    { name: 'Шины и Диски Кавказ', addr: 'ул. Орджоникидзе, 8', phone: '79280007788', spec: 'Резина зима/лето, диски, шиномонтаж и балансировка', hours: '08:00 – 21:00' }
-  ],
+  'Серноводск': [],
   'Ассиновская': [],
   'Ачхой-Мартан': [],
   'Шаами-Юрт': [],
@@ -1047,7 +1071,8 @@ const CITY_SHOPS = {
   'Магас': [],
   'Аргун': []
 };
-let curShopCity = 'Серноводск', curCityShopsList = [], curStoreItems = [];
+
+let curShopCity = 'Серноводск', curCityShopsList = [], curStoreItems = [], activeShopObj = null, openedFromProfile = false;
 
 function openAddShop(c){
   openAdd();
@@ -1059,6 +1084,59 @@ function openAddShop(c){
     fS.value = c;
     if(!fP.value) fP.value = '1';
   }, 50);
+}
+
+function openAddShopItem(){
+  if(!activeShopObj) return openAdd();
+  openAdd();
+  setTimeout(() => {
+    fT.value = 'shop_item';
+    toggleFormFields();
+    fN.placeholder = 'Название товара в магазин';
+    fSpec.placeholder = 'Описание / артикул / наличие';
+    fS.value = activeShopObj.addr || curShopCity;
+    if(activeShopObj.phone) fPh.value = activeShopObj.phone;
+  }, 50);
+}
+
+function openMyShopFromProfile(){
+  const email = localStorage.getItem('sb_user_email');
+  const myShop = db.find(x => x.type === 'shop' && x.user_email === email);
+  if(!myShop) return alert('У вас пока нет добавленного автомагазина');
+  const shObj = {
+    id: myShop.id,
+    name: myShop.title,
+    addr: myShop.shop_city,
+    phone: cleanWaPhone(myShop.phone),
+    spec: myShop.spec,
+    hours: 'Открыто',
+    media_url: myShop.media_url,
+    user_email: myShop.user_email
+  };
+  renderStorefrontView(shObj, true);
+}
+
+async function deleteShopItemFromStore(itemId){
+  if(!confirm('Удалить этот товар из витрины магазина?')) return;
+  const res = await sbFetch(`/rest/v1/listings?id=eq.${itemId}`, { method: 'DELETE' });
+  if(res.ok){
+    haptic(20);
+    await loadFromCloud();
+    if(activeShopObj) renderStorefrontView(activeShopObj, openedFromProfile);
+  } else {
+    alert('Не удалось удалить товар');
+  }
+}
+
+async function deleteWholeShop(shopId){
+  if(!confirm('Удалить ваш автомагазин и все товары в его витрине? Это действие необратимо.')) return;
+  const email = localStorage.getItem('sb_user_email');
+  if(shopId) await sbFetch(`/rest/v1/listings?id=eq.${shopId}`, { method: 'DELETE' });
+  if(email) await sbFetch(`/rest/v1/listings?type=eq.shop_item&user_email=eq.${encodeURIComponent(email)}`, { method: 'DELETE' });
+  haptic(25);
+  await loadFromCloud();
+  if(openedFromProfile) openProfile();
+  else openCityShops(curShopCity);
 }
 
 async function openCityShops(c){
@@ -1090,6 +1168,7 @@ async function openCityShops(c){
   const cloudShops = db
     .filter(item => item.type === 'shop' && (item.shop_city || '').toLowerCase().includes(c.toLowerCase()))
     .map(item => ({
+      id: item.id,
       name: item.title,
       addr: item.shop_city,
       phone: cleanWaPhone(item.phone),
@@ -1104,7 +1183,7 @@ async function openCityShops(c){
   const listHtml = curCityShopsList.length
     ? curCityShopsList.map((sh, idx) => {
         const itemsCnt = db.filter(item =>
-          item.type !== 'shop' && (
+          item.type === 'shop_item' && (
             (sh.user_email && item.user_email === sh.user_email) ||
             (sh.phone && cleanWaPhone(item.phone) === sh.phone)
           )
@@ -1133,9 +1212,28 @@ function openShopStorefront(c, idx){
   haptic(12);
   const sh = curCityShopsList[idx];
   if(!sh) return;
+  renderStorefrontView(sh, false);
+}
+
+function renderStorefrontView(sh, fromProf){
+  activeShopObj = sh;
+  openedFromProfile = !!fromProf;
   openM('shopStorefrontMdl');
+  const backBtn = document.getElementById('storefrontBackBtn');
+  if(backBtn){
+    if(openedFromProfile){
+      backBtn.innerText = '‹ Профиль';
+      backBtn.onclick = () => openProfile();
+    } else {
+      backBtn.innerText = '‹ Магазины';
+      backBtn.onclick = () => openCityShops(curShopCity);
+    }
+  }
   storefrontHeader.innerText = sh.name;
   storeSearchInp.value = '';
+  const me = localStorage.getItem('sb_user_email');
+  const isOwner = me && sh.user_email && me === sh.user_email;
+
   storefrontInfo.innerHTML = '<div style="background:var(--fill);border-radius:16px;padding:14px;margin-bottom:12px">' +
     '<div style="font-size:13px;color:var(--sub);margin-bottom:4px">📍 ' + esc(sh.addr) + ' • 🕒 ' + esc(sh.hours) + '</div>' +
     '<div style="font-size:13px;margin-bottom:10px">' + esc(sh.spec) + '</div>' +
@@ -1143,9 +1241,12 @@ function openShopStorefront(c, idx){
       (sh.phone ? '<a href="tel:+' + esc(sh.phone) + '" class="btn call">Позвонить</a>' : '') +
       (sh.phone ? '<a href="https://wa.me/' + esc(sh.phone) + '" target="_blank" rel="noopener" class="btn wa">Написать в WhatsApp</a>' : '') +
     '</div>' +
+    (isOwner ? '<button class="sbtn" style="margin-top:10px;padding:11px;font-size:14px;background:var(--green)" onclick="openAddShopItem()">+ Добавить товар в витрину</button>' : '') +
+    (isOwner && sh.id ? '<button class="sbtn" style="margin-top:8px;padding:10px;font-size:13px;background:rgba(255,59,48,0.12);color:#ff3b30" onclick="deleteWholeShop(' + sh.id + ')">Удалить автомагазин</button>' : '') +
   '</div>';
+
   curStoreItems = db.filter(item =>
-    item.type !== 'shop' && (
+    item.type === 'shop_item' && (
       (sh.user_email && item.user_email === sh.user_email) ||
       (sh.phone && cleanWaPhone(item.phone) === sh.phone)
     )
@@ -1160,9 +1261,18 @@ function filterStorefrontItems(){
 }
 
 function renderStorefrontGrid(list){
+  const me = localStorage.getItem('sb_user_email');
+  const isOwner = me && activeShopObj && activeShopObj.user_email && me === activeShopObj.user_email;
   storefrontGrid.innerHTML = list.length
-    ? list.map(i => renderCard(i)).join('')
-    : '<div style="grid-column:1/-1;text-align:center;padding:30px 16px;color:var(--sub)">В витрине этого магазина пока нет добавленных товаров.<br><button class="sbtn" style="max-width:220px;margin:14px auto 0;padding:11px" onclick="openAdd()">+ Добавить товар магазина</button></div>';
+    ? list.map(i => {
+        const cardHtml = renderCard(i);
+        if(!isOwner) return cardHtml;
+        return '<div style="display:flex;flex-direction:column;gap:4px">' + cardHtml +
+          '<button onclick="deleteShopItemFromStore(' + i.id + ')" style="border:none;background:rgba(255,59,48,0.12);color:#ff3b30;padding:7px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer">Удалить товар</button></div>';
+      }).join('')
+    : '<div style="grid-column:1/-1;text-align:center;padding:30px 16px;color:var(--sub)">В витрине этого магазина пока нет добавленных товаров.' +
+      (isOwner ? '<br><button class="sbtn" style="max-width:220px;margin:14px auto 0;padding:11px" onclick="openAddShopItem()">+ Добавить товар магазина</button>' : '') +
+      '</div>';
 }
 
 function go(){
@@ -1182,6 +1292,26 @@ function go(){
 
   box.innerHTML = list.length ? list.map(i => renderCard(i)).join('') : '<p style="grid-column:1/-1;text-align:center;padding:30px;color:var(--sub)">Ничего не найдено</p>';
 }
+
+openDetail = function(id){
+  const i = db.find(x => Number(x.id) === Number(id)); if(!i) return;
+  const icons = {car:'🚘', part:'⚙️', srv:'🔧', shop_item:'⚙️'}, pStr = (i.type === 'srv' ? 'от ' : '') + Number(i.price).toLocaleString('ru-RU') + ' ₽';
+  const waPhone = cleanWaPhone(i.phone);
+  let mediaHtml = '<div style="height:200px;background:var(--fill);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:64px;margin-bottom:16px">' + (icons[i.type] || '⚙️') + '</div>';
+  if(i.media_url) mediaHtml = isVideo(i.media_url) ? '<video src="' + esc(i.media_url) + '" controls playsinline style="width:100%;max-height:280px;border-radius:18px;background:#000;margin-bottom:16px"></video>' : '<img src="' + esc(i.media_url) + '" style="width:100%;max-height:280px;object-fit:cover;border-radius:18px;margin-bottom:16px">';
+  const chatBtn = i.user_email ? '<button onclick="startChat(' + i.id + ')" class="btn msg-b" style="padding:14px;font-size:15px">Написать</button>' : '';
+  detailBody.innerHTML = mediaHtml + '<div style="font-size:24px;font-weight:800;margin-bottom:4px">' + pStr + '</div><div style="font-size:18px;font-weight:700;margin-bottom:6px">' + esc(i.title) + '</div><div style="font-size:14px;color:var(--accent);font-weight:600;margin-bottom:12px">' + esc(i.spec) + '</div><div style="background:var(--fill);padding:14px;border-radius:14px;margin-bottom:18px"><div style="font-size:12px;color:var(--sub)">Продавец / Адрес:</div><div style="font-size:15px;font-weight:600;margin-top:2px">📍 ' + esc(i.shop_city) + '</div></div><div class="btns" style="gap:8px;margin-bottom:16px"><a href="tel:+' + esc(waPhone) + '" class="btn call" style="padding:14px;font-size:15px">Позвонить</a><a href="https://wa.me/' + esc(waPhone) + '" target="_blank" rel="noopener" class="btn wa" style="padding:14px;font-size:15px">WhatsApp</a>' + chatBtn + '</div><div onclick="openReport(' + i.id + ')" style="text-align:center;font-size:13px;color:var(--sub);padding:10px;cursor:pointer">⚑ Пожаловаться на объявление</div>';
+  openM('detailMdl');
+};
+
+renderCard = function(i){
+  const icons = {car:'🚘', part:'⚙️', srv:'🔧', shop_item:'⚙️'}, pStr = (i.type === 'srv' ? 'от ' : '') + Number(i.price).toLocaleString('ru-RU') + ' ₽';
+  const waPhone = cleanWaPhone(i.phone);
+  const liked = favs.includes(Number(i.id)) ? 'liked' : '';
+  let media = '<div class="ctop">' + (icons[i.type] || '⚙️') + '<div class="fav-btn ' + liked + '" onclick="event.stopPropagation();toggleFav(' + i.id + ',this)">♥</div></div>';
+  if(i.media_url) media = isVideo(i.media_url) ? '<div class="ctop"><video src="' + esc(i.media_url) + '#t=0.1" muted playsinline preload="metadata"></video><span class="vid-badge">▶ Видео</span><div class="fav-btn ' + liked + '" onclick="event.stopPropagation();toggleFav(' + i.id + ',this)">♥</div></div>' : '<div class="ctop"><img src="' + esc(i.media_url) + '" loading="lazy"><div class="fav-btn ' + liked + '" onclick="event.stopPropagation();toggleFav(' + i.id + ',this)">♥</div></div>';
+  return '<div class="card" onclick="openDetail(' + i.id + ')">' + media + '<div class="cinf"><div class="prc">' + pStr + '</div><div class="ttl">' + esc(i.title) + '</div><div class="spc">' + esc(i.spec) + '</div><div class="mta">📍 ' + esc(i.shop_city) + '</div><div class="sts">' + (i.type === 'srv' ? '● Открыто • Запись' : '● В наличии') + '</div><div class="btns" onclick="event.stopPropagation()"><a href="tel:+' + esc(waPhone) + '" class="btn call">Позвонить</a><a href="https://wa.me/' + esc(waPhone) + '" target="_blank" rel="noopener" class="btn wa">WhatsApp</a></div></div></div>';
+};
 
 let startY = 0;
 window.addEventListener('touchstart', e => { if(window.scrollY === 0) startY = e.touches[0].clientY; }, {passive:true});
