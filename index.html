@@ -573,9 +573,30 @@ async function loadFromCloud(){
 }
 
 function toggleFormFields(){
-  const isCar = fT.value === 'car';
+  const t = fT.value;
+  const isCar = t === 'car';
+  const isShop = t === 'shop'|| t === 'srv'
   carFields.style.display = isCar ? 'block' : 'none';
   otherFields.style.display = isCar ? 'none' : 'block';
+  fSpec.style.display = isShop ? 'none' : 'block';
+  fP.style.display = isShop ? 'none' : 'block';
+
+  if(isShop){
+    fN.placeholder = 'Имя магазина';
+    fS.placeholder = 'Город и адрес магазина';
+    fSpec.value = '';
+    fP.value = '0';
+  } else if(t === 'shop_item'){
+    fN.placeholder = 'Название товара в магазин';
+    fSpec.placeholder = 'Описание / артикул / наличие';
+    fS.placeholder = 'Город или адрес';
+    if(fP.value === '0' || fP.value === '1') fP.value = '';
+  } else {
+    fN.placeholder = 'Название';
+    fSpec.placeholder = 'Характеристики';
+    fS.placeholder = 'Город или адрес';
+    if(fP.value === '0') fP.value = '';
+  }
 }
 
 async function publishToCloud(){
@@ -586,11 +607,11 @@ async function publishToCloud(){
   const title = isCar ? fCarModel.value.trim() : fN.value.trim();
   const spec = isCar
     ? [fCarBody.value.trim(), fCarEng.value.trim()].filter(Boolean).join(' • ') || 'Отличное состояние'
-    : (fSpec.value.trim() || 'В наличии');
+    : (currentType === 'shop' ? 'Магазин автозапчастей' : (fSpec.value.trim() || 'В наличии'));
   const price = parseInt(fP.value);
   const rawPhone = fPh.value.replace(/\D/g, '');
 
-  if(!title || !price) return alert(isCar ? 'Укажите марку, модель, год и цену' : 'Укажите название и цену');
+  if(!title || (currentType !== 'shop' && currentType !== 'srv' &&!price)) return alert(isCar ? 'Укажите марку, модель, год и цену' : (currentType === 'shop' ? 'Укажите имя магазина' : 'Укажите название и цену'));
   if(rawPhone.length < 10) return alert('Укажите корректный номер телефона (11 цифр), чтобы работали звонки и WhatsApp');
 
   pubBtn.disabled = true; let mediaUrl = null;
@@ -599,18 +620,18 @@ async function publishToCloud(){
     if(file){
       pubBtn.innerText = 'Загрузка фото/видео...';
       const fileName = Date.now() + '_' + Math.random().toString(36).slice(2) + '.' + file.name.split('.').pop();
-      const upRes = await sbFetch(`/storage/v1/object/media/${fileName}`, {
+      const upRes = await sbFetch('/storage/v1/object/media/' + fileName, {
         method: 'POST', headers: { 'Content-Type': file.type }, body: file
       });
       if(!upRes.ok) throw new Error('Ошибка загрузки файла.');
-      mediaUrl = `${SB_URL}/storage/v1/object/public/media/${fileName}`;
+      mediaUrl = SB_URL + '/storage/v1/object/public/media/' + fileName;
     }
     pubBtn.innerText = 'Публикуем...';
     const cleanPhone = rawPhone.replace(/^8/, '7');
     const res = await sbFetch('/rest/v1/listings', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ type: currentType, title, spec, price, shop_city: fS.value.trim() || 'Кавказ', phone: cleanPhone, media_url: mediaUrl, user_email: email })
+      body: JSON.stringify({ type: currentType, title, spec, price: price || 0, shop_city: fS.value.trim() || 'Кавказ', phone: cleanPhone, media_url: mediaUrl, user_email: email })
     });
     if(res.status === 401) throw new Error('Сессия истекла. Войдите заново.');
     if(!res.ok) throw new Error('Ошибка сохранения (' + res.status + ')');
@@ -631,6 +652,7 @@ async function publishToCloud(){
   } catch(e) { alert(e.message); }
   pubBtn.innerText = 'Опубликовать'; pubBtn.disabled = false;
 }
+
 async function sendEmailOtp(){
   const email = authEmail.value.trim();
   if(!email || !email.includes('@')) return alert('Введите корректный Email');
@@ -1074,15 +1096,15 @@ const CITY_SHOPS = {
 
 let curShopCity = 'Серноводск', curCityShopsList = [], curStoreItems = [], activeShopObj = null, openedFromProfile = false;
 
-function openAddShop(c){
+function openAddShop(c){ 
   openAdd();
   setTimeout(() => {
     fT.value = 'shop';
     toggleFormFields();
-    fN.placeholder = 'Название автомагазина';
-    fSpec.placeholder = 'Адрес, часы работы и товары (например: ул. Ленина 5, запчасти ВАЗ/иномарки)';
+  
+    
     fS.value = c;
-    if(!fP.value) fP.value = '1';
+    
   }, 50);
 }
 
