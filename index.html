@@ -1319,6 +1319,22 @@ function renderStorefrontGrid(list){
   setTimeout(() => searchTabInp.focus(), 80);
 }
 
+const CAR_ALIASES = {
+  'камри': 'camry', 'тойота': 'toyota', 'королла': 'corolla', 'рав4': 'rav4', 'прадо': 'prado', 'крузак': 'land cruiser',
+  'солярис': 'solaris', 'хендай': 'hyundai', 'хундай': 'hyundai', 'акцент': 'accent', 'элантра': 'elantra', 'крета': 'creta', 'туссан': 'tucson',
+  'киа': 'kia', 'рио': 'rio', 'церато': 'cerato', 'оптима': 'optima', 'спортейдж': 'sportage', 'сид': 'ceed', 'к5': 'k5',
+  'форд': 'ford', 'фокус': 'focus', 'мондео': 'mondeo', 'фьюжн': 'fusion', 'транзит': 'transit',
+  'приора': 'priora', 'гранта': 'granta', 'веста': 'vesta', 'калина': 'kalina', 'нива': 'niva', 'лада': 'lada', 'ваз': 'lada', 'десятка': '2110', 'четырка': '2114', 'семерка': '2107',
+  'мерседес': 'mercedes', 'бмв': 'bmw', 'ауди': 'audi', 'фольксваген': 'volkswagen', 'поло': 'polo', 'пассат': 'passat', 'тигуан': 'tiguan', 'джетта': 'jetta',
+  'ниссан': 'nissan', 'альмера': 'almera', 'кашкай': 'qashqai', 'хтрейл': 'x-trail', 'мазда': 'mazda', 'шевроле': 'chevrolet', 'круз': 'cruze', 'лачетти': 'lacetti', 'авео': 'aveo',
+  'рено': 'renault', 'логан': 'logan', 'дастер': 'duster', 'сандеро': 'sandero', 'меган': 'megane', 'шкода': 'skoda', 'октавия': 'octavia', 'рапид': 'rapid',
+  'митсубиси': 'mitsubishi', 'лансер': 'lancer', 'аутлендер': 'outlander', 'опель': 'opel', 'астра': 'astra', 'газель': 'gazelle', 'газ': 'gaz'
+};
+
+function normCarWords(str){
+  return str.toLowerCase().replace(/[^a-zа-яё0-9\s]/gi, ' ').split(/\s+/).filter(w => w && !['на','для','в','по','к','от','и'].includes(w)).map(w => CAR_ALIASES[w] || w);
+}
+
 function runLiveShopSearch(){
   const raw = searchTabInp.value;
   const s = raw.toLowerCase().trim();
@@ -1328,14 +1344,17 @@ function runLiveShopSearch(){
   go();
 
   if(!s){
-    searchTabResults.innerHTML = '<div style="text-align:center;color:var(--sub);padding:40px 16px;font-size:14px">Начните вводить название запчасти — покажем все автомагазины, где она есть в наличии.</div>';
+    searchTabResults.innerHTML = '<div style="text-align:center;color:var(--sub);padding:40px 16px;font-size:14px">Введите запчасть и марку авто (например: «колодки передние камри» или «свечи приора») — покажем магазины, где она в наличии.</div>';
     return;
   }
 
-  const matches = db.filter(i =>
-    i.type === 'shop_item' &&
-    (i.title + ' ' + (i.spec || '')).toLowerCase().includes(s)
-  );
+  const queryWords = normCarWords(s);
+  const matches = db.filter(i => {
+    if(i.type !== 'shop_item') return false;
+    const itemText = normCarWords(i.title + ' ' + (i.spec || '')).join(' ');
+    return queryWords.every(w => itemText.includes(w));
+  });
+
 
   const shopsMap = new Map();
   matches.forEach(item => {
