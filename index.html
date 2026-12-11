@@ -644,7 +644,11 @@ async function publishToCloud(){
       mediaUrl = SB_URL + '/storage/v1/object/public/media/' + fileName;
     }
     pubBtn.innerText = 'Публикуем...';
-    const cleanPhone = rawPhone.replace(/^8/, '7');
+        let cleanPhone = rawPhone.replace(/^8/, '7');
+    if(currentType === 'shop_item' && typeof activeShopObj !== 'undefined' && activeShopObj && activeShopObj.phone){
+      cleanPhone = cleanWaPhone(activeShopObj.phone);
+    }
+
     const res = await sbFetch('/rest/v1/listings', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
@@ -1440,7 +1444,8 @@ function openMatchedStorefront(idx){
 function go(){
   const s = q.value.toLowerCase().trim();
   clr.style.display = s ? 'inline' : 'none';
-  const list = getFilteredList();
+    const list = getFilteredList().filter(i => i.type !== 'shop_item' && i.type !== 'shop');
+
 
   if(s.length >= 2){
     const shops = new Map();
