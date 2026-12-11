@@ -430,7 +430,9 @@ body.dark .chip{background:#2c2c2e}
 <script>
 const SB_URL = 'https://' + 'sytocvfiiwcjqjekkaqs' + '.supabase.co';
 const SB_KEY = 'sb_publishable_ygs5ulM9jENksLredPlgyg_suIgHBH0';
-let tp = 'all', city = '', db = [], curChat = null, chatPoll = null, reportAdId = null;
+let tp = 'all', city = '', db = [], curChat = null, chatPoll = null, reportAdId = null, editAdId = null;
+
+
 let favs = JSON.parse(localStorage.getItem('ap_favs') || '[]');
 let curProfile = null, accType = 'private', tempAvaUrl = '';
 let fPeriod = 'all', fSeller = 'all', fSort = 'new';
@@ -535,8 +537,17 @@ async function sbFetch(path, opts = {}){
   return res;
 }
 
-async function openAdd(){
+async function openAdd(keepEdit = false){
   if(needAuth()) return;
+  if(!keepEdit){
+    editAdId = null;
+    document.querySelector('#add div').innerHTML = '<span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Новое объявление';
+    pubBtn.innerText = 'Опубликовать';
+    fT.disabled = false;
+    fCarModel.value = ''; fCarBody.value = ''; fCarEng.value = '';
+    fN.value = ''; fSpec.value = ''; fP.value = ''; fMedia.value = '';
+    mediaPreview.innerHTML = ''; mediaLabel.innerText = '📸 Выбрать фото или видео (до 25 МБ)';
+  }
   openM('add');
   if(!curProfile){
     const uid = getUserIdFromToken();
@@ -545,11 +556,51 @@ async function openAdd(){
       if(r.ok){ const a = await r.json(); curProfile = a[0] || null; }
     }
   }
-  if(curProfile){
+  if(curProfile && !keepEdit){
     if(!fPh.value && curProfile.phone) fPh.value = curProfile.phone;
     if(!fS.value && curProfile.city) fS.value = curProfile.city;
   }
 }
+
+function openEditAd(id){
+  const item = db.find(x => Number(x.id) === Number(id));
+  if(!item) return;
+  editAdId = item.id;
+  openAdd(true);
+
+  document.querySelector('#add div').innerHTML = '<span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Редактировать объявление';
+  pubBtn.innerText = 'Сохранить изменения';
+
+  fT.value = item.type;
+  fT.disabled = true;
+  toggleFormFields();
+
+  if(item.type === 'car'){
+    fCarModel.value = item.title || '';
+    const parts = (item.spec || '').split(' • ');
+    fCarBody.value = parts[0] || '';
+    fCarEng.value = parts[1] || '';
+  } else {
+    fN.value = item.title || '';
+    fSpec.value = item.spec || '';
+  }
+
+  fP.value = item.price || '';
+  fS.value = item.shop_city || '';
+  fPh.value = item.phone || '';
+  fMedia.value = '';
+
+  if(item.media_url){
+    mediaLabel.innerText = '🔄 Нажмите, чтобы заменить фото/видео';
+    mediaPreview.innerHTML = isVideo(item.media_url)
+      ? `<video src="${esc(item.media_url)}" controls style="max-height:180px;border-radius:12px;max-width:100%"></video>`
+      : `<img src="${esc(item.media_url)}" style="max-height:180px;border-radius:12px;max-width:100%">`;
+  } else {
+    mediaLabel.innerText = '📸 Выбрать фото или видео (до 25 МБ)';
+    mediaPreview.innerHTML = '';
+  }
+}
+
 
 function previewFile(input){
   const file = input.files[0];
@@ -628,10 +679,13 @@ async function publishToCloud(){
   const price = parseInt(fP.value);
   const rawPhone = fPh.value.replace(/\D/g, '');
 
-  if(!title || (currentType !== 'shop' && currentType !== 'srv' &&!price)) return alert(isCar ? 'Укажите марку, модель, год и цену' : (currentType === 'shop' ? 'Укажите имя магазина' : 'Укажите название и цену'));
+  if(!title || (currentType !== 'shop' && currentType !== 'srv' && !price)) return alert(isCar ? 'Укажите марку, модель, год и цену' : (currentType === 'shop' ? 'Укажите имя магазина' : 'Укажите название и цену'));
   if(rawPhone.length < 10) return alert('Укажите корректный номер телефона (11 цифр), чтобы работали звонки и WhatsApp');
 
-  pubBtn.disabled = true; let mediaUrl = null;
+  pubBtn.disabled = true;
+  const oldItem = editAdId ? db.find(x => Number(x.id) === Number(editAdId)) : null;
+  let mediaUrl = oldItem ? oldItem.media_url : null;
+
   try {
     const file = fMedia.files[0];
     if(file){
@@ -643,21 +697,40 @@ async function publishToCloud(){
       if(!upRes.ok) throw new Error('Ошибка загрузки файла.');
       mediaUrl = SB_URL + '/storage/v1/object/public/media/' + fileName;
     }
-    pubBtn.innerText = 'Публикуем...';
-        let cleanPhone = rawPhone.replace(/^8/, '7');
+
+    pubBtn.innerText = editAdId ? 'Сохраняем...' : 'Публикуем...';
+    let cleanPhone = rawPhone.replace(/^8/, '7');
     if(currentType === 'shop_item' && typeof activeShopObj !== 'undefined' && activeShopObj && activeShopObj.phone){
       cleanPhone = cleanWaPhone(activeShopObj.phone);
     }
 
-    const res = await sbFetch('/rest/v1/listings', {
-      method: 'POST',
+    const payload = {
+      type: currentType,
+      title,
+      spec,
+      price: price || 0,
+      shop_city: fS.value.trim() || 'Кавказ',
+      phone: cleanPhone,
+      media_url: mediaUrl,
+      user_email: email
+    };
+
+    const url = editAdId ? `/rest/v1/listings?id=eq.${editAdId}` : '/rest/v1/listings';
+    const method = editAdId ? 'PATCH' : 'POST';
+
+    const res = await sbFetch(url, {
+      method,
       headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-      body: JSON.stringify({ type: currentType, title, spec, price: price || 0, shop_city: fS.value.trim() || 'Кавказ', phone: cleanPhone, media_url: mediaUrl, user_email: email })
+      body: JSON.stringify(payload)
     });
+
     if(res.status === 401) throw new Error('Сессия истекла. Войдите заново.');
     if(!res.ok) throw new Error('Ошибка сохранения (' + res.status + ')');
 
     haptic(25);
+    const wasEditing = !!editAdId;
+    editAdId = null;
+    fT.disabled = false;
     fCarModel.value = ''; fCarBody.value = ''; fCarEng.value = '';
     fN.value = ''; fSpec.value = ''; fP.value = ''; fMedia.value = '';
     mediaPreview.innerHTML = ''; mediaLabel.innerText = '📸 Выбрать фото или видео (до 25 МБ)';
@@ -667,12 +740,15 @@ async function publishToCloud(){
       openCityShops(curShopCity);
     } else if(currentType === 'shop_item' && activeShopObj){
       renderStorefrontView(activeShopObj, openedFromProfile);
+    } else if(wasEditing){
+      openProfile();
     } else {
       closeAll();
     }
   } catch(e) { alert(e.message); }
   pubBtn.innerText = 'Опубликовать'; pubBtn.disabled = false;
 }
+
 
 async function sendEmailOtp(){
   const email = authEmail.value.trim();
@@ -749,14 +825,17 @@ async function openProfile(){
     shopBtn.style.display = 'none';
   }
 
-  const mine = db.filter(x => x.user_email === email && x.type !== 'shop' && x.type !== 'shop_item');
+    const mine = db.filter(x => x.user_email === email && x.type !== 'shop' && x.type !== 'shop_item');
   myAdsBox.innerHTML = mine.length ? mine.map(m => `
     <div class="my-ad">
       <div style="flex:1;min-width:0" onclick="openDetail(${m.id})">
         <div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.title)}</div>
         <div style="font-size:13px;color:var(--sub)">${Number(m.price).toLocaleString('ru-RU')} ₽</div>
       </div>
-      <button onclick="deleteMyAd(${m.id})" style="border:none;background:rgba(255,59,48,0.12);color:#ff3b30;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer">Удалить</button>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button onclick="openEditAd(${m.id})" style="border:none;background:rgba(59,130,246,0.12);color:var(--accent);padding:8px 10px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer">Изменить</button>
+        <button onclick="deleteMyAd(${m.id})" style="border:none;background:rgba(255,59,48,0.12);color:#ff3b30;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer">Удалить</button>
+      </div>
     </div>
   `).join('') : '<div style="font-size:13px;color:var(--sub);padding:10px 0">У вас пока нет активных объявлений</div>';
 
@@ -1311,12 +1390,16 @@ function renderStorefrontGrid(list){
         const cardHtml = renderCard(i);
         if(!isOwner) return cardHtml;
         return '<div style="display:flex;flex-direction:column;gap:4px">' + cardHtml +
-          '<button onclick="deleteShopItemFromStore(' + i.id + ')" style="border:none;background:rgba(255,59,48,0.12);color:#ff3b30;padding:7px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer">Удалить товар</button></div>';
+          '<div style="display:flex;gap:4px">' +
+            '<button onclick="openEditAd(' + i.id + ')" style="flex:1;border:none;background:rgba(59,130,246,0.12);color:var(--accent);padding:7px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer">Изменить</button>' +
+            '<button onclick="deleteShopItemFromStore(' + i.id + ')" style="flex:1;border:none;background:rgba(255,59,48,0.12);color:#ff3b30;padding:7px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer">Удалить</button>' +
+          '</div></div>';
       }).join('')
     : '<div style="grid-column:1/-1;text-align:center;padding:30px 16px;color:var(--sub)">В витрине этого магазина пока нет добавленных товаров.' +
       (isOwner ? '<br><button class="sbtn" style="max-width:220px;margin:14px auto 0;padding:11px" onclick="openAddShopItem()">+ Добавить товар магазина</button>' : '') +
       '</div>';
-}function openSearchTab(){
+}
+function openSearchTab(){
   openM('searchMdl');
   searchTabInp.value = q.value;
   runLiveShopSearch();
