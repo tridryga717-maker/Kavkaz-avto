@@ -1457,7 +1457,8 @@ function go(){
     } else shopMatch.style.display = 'none';
   } else shopMatch.style.display = 'none';
 
-  box.innerHTML = list.length ? list.map(i => renderCard(i)).join('') : '<p style="grid-column:1/-1;text-align:center;padding:30px;color:var(--sub)">Ничего не найдено</p>';
+    box.innerHTML = list.length ? list.map(i => renderCard(i)).join('') : '';
+
 }
 
 openDetail = function(id){
