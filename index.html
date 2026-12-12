@@ -206,9 +206,8 @@ body.dark .chip{background:#2c2c2e}
   <div class="str" onclick="openAdd()">
     <div class="sring add-ring"><div class="sin"><svg style="width:26px;height:26px;color:#f59e0b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div></div>Добавить
   </div>
-  <div class="str" onclick="pickCity('Грозный',this)"><div class="sring"><div class="sin">🏙️</div></div>Грозный</div>
-  <div class="str" onclick="pickCity('Махачкала',this)"><div class="sring"><div class="sin">🌊</div></div>Махачкала</div>
-  <div class="str" onclick="pickCity('Хасавюрт',this)"><div class="sring"><div class="sin">🏪</div></div>Хасавюрт</div>
+    <div class="str" style="flex:0 0 88px" onclick="openRegionMasters('chechnya')"><div class="sring" style="background:linear-gradient(135deg,#059669,#10b981)"><div class="sin">👨‍🔧</div></div>Мастера Чеченской Республики</div>
+  <div class="str" style="flex:0 0 88px" onclick="openRegionMasters('ingushetia')"><div class="sring" style="background:linear-gradient(135deg,#2563eb,#38bdf8)"><div class="sin">🛠️</div></div>Мастера Ингушетии</div>
 </div>
 
 <div class="h2">Акции и СТО</div>
@@ -318,6 +317,35 @@ body.dark .chip{background:#2c2c2e}
     <div class="str" style="flex:none" onclick="openCityShops('Аргун')"><div class="sring"><div class="sin">🌆</div></div>Автомагазины Аргуна</div>
   </div>
 </div>
+<div class="mdl" id="mastersChechnyaMdl">
+  <div style="font-size:21px;font-weight:700;margin-bottom:14px">
+    <span onclick="closeAll()" style="cursor:pointer;margin-right:10px;color:var(--accent)">‹ Назад</span>
+    <span id="mastersRegionHeader">Мастера Чеченской Республики</span>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-bottom:10px">
+    <div class="srch" style="flex:1">
+      <svg style="width:18px;height:18px;color:var(--sub);flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+      <input id="masterSearchInp" placeholder="Услуга, марка авто или имя..." oninput="renderChechnyaMasters()">
+    </div>
+    <select id="masterCitySelect" onchange="pickMasterCitySelect(this.value)" style="border:none;background:var(--fill);color:var(--txt);border-radius:14px;padding:0 10px;font-size:13.5px;font-weight:600;height:40px;max-width:155px;outline:none"></select>
+  </div>
+
+  <div class="row" id="masterSpecChips" style="padding:0 0 12px">
+    <button class="chip act" onclick="pickMasterSpec('',this)">Все</button>
+    <button class="chip" onclick="pickMasterSpec('выезд',this)">🚗 Выезд на место</button>
+    <button class="chip" onclick="pickMasterSpec('24/7',this)">🕒 24/7</button>
+    <button class="chip" onclick="pickMasterSpec('моторист',this)">Моторист</button>
+    <button class="chip" onclick="pickMasterSpec('электрик',this)">Электрик</button>
+    <button class="chip" onclick="pickMasterSpec('ходовик',this)">Ходовик</button>
+    <button class="chip" onclick="pickMasterSpec('кузов',this)">Кузовщик</button>
+    <button class="chip" onclick="pickMasterSpec('шиномонтаж',this)">Шиномонтаж</button>
+  </div>
+
+  <button class="sbtn" style="margin-bottom:14px;background:var(--green)" onclick="openSettingsAsMaster()">+ Зарегистрироваться как мастер</button>
+
+  <div id="mastersChechnyaBody"></div>
+</div>
 
 <div class="mdl" id="menu"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Меню</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px"><div class="tile" style="background:#efe9f4" onclick="openProfile()"><span>👤</span>Личный кабинет</div><div class="tile" style="background:#ffeef0" onclick="openFavs()"><span>❤️</span>Избранное</div></div><div class="tile" style="background:#e8f0ec;margin-bottom:16px" onclick="openAdd()"><span>📎</span>Подключить магазин или СТО</div><div class="mrow" onclick="alert('Только авто, автозапчасти и СТО Кавказа')"><span>Правила подачи</span><span style="color:var(--sub)">›</span></div><div class="mrow" onclick="openM('ban')"><span>Запрещенные товары</span><span style="color:var(--sub)">›</span></div><div class="mrow" onclick="document.body.classList.toggle('dark')"><span>Тёмная тема iOS</span><span>🌓</span></div></div>
 
@@ -389,14 +417,30 @@ body.dark .chip{background:#2c2c2e}
     <input type="file" id="avaFile" accept="image/*" style="display:none" onchange="uploadAvatar(this)">
   </div>
   <div style="font-size:20px;font-weight:700;margin-bottom:14px">Личные данные</div>
-  <div style="display:inline-flex;background:var(--fill);border-radius:22px;padding:3px;margin-bottom:18px">
-    <button type="button" id="segPriv" onclick="setAccType('private')" style="border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:600;padding:9px 18px;border-radius:19px;cursor:pointer">Частное лицо</button>
-    <button type="button" id="segComp" onclick="setAccType('company')" style="border:none;background:transparent;color:var(--accent);font-size:14px;font-weight:600;padding:9px 18px;border-radius:19px;cursor:pointer">Компания</button>
+    <div style="display:flex;background:var(--fill);border-radius:22px;padding:3px;margin-bottom:18px;gap:2px">
+    <button type="button" id="segPriv" onclick="setAccType('private')" style="flex:1;border:none;background:var(--accent);color:#fff;font-size:13px;font-weight:600;padding:9px 8px;border-radius:19px;cursor:pointer">Частное лицо</button>
+    <button type="button" id="segComp" onclick="setAccType('company')" style="flex:1;border:none;background:transparent;color:var(--accent);font-size:13px;font-weight:600;padding:9px 8px;border-radius:19px;cursor:pointer">Компания</button>
+    <button type="button" id="segMaster" onclick="setAccType('master')" style="flex:1;border:none;background:transparent;color:var(--accent);font-size:13px;font-weight:600;padding:9px 8px;border-radius:19px;cursor:pointer">Мастер</button>
   </div>
   <div id="compNameWrap" style="display:none">
-    <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Название компании (СТО / Авторазбор)</div>
+    <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Название компании (Магазин / Авторазбор)</div>
     <input id="setCompName" class="inp" placeholder="Например: Авторазбор Грозный">
   </div>
+  <div id="masterSpecWrap" style="display:none;background:var(--fill);padding:12px;border-radius:16px;margin-bottom:14px">
+    <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Специализация мастера</div>
+    <input id="setMasterSpec" class="inp" style="background:var(--bg)" placeholder="Например: Моторист, Автоэлектрик, Ходовик">
+    <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Какие марки авто чините</div>
+    <input id="setMasterCars" class="inp" style="background:var(--bg)" placeholder="Например: ВАЗ, Toyota, Kia или Все марки">
+    <div style="display:flex;gap:14px;padding-top:4px">
+      <label style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;cursor:pointer">
+        <input type="checkbox" id="setMasterCallout" style="width:18px;height:18px"> 🚗 Выезд на место
+      </label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;cursor:pointer">
+        <input type="checkbox" id="setMaster247" style="width:18px;height:18px"> 🕒 Работаю 24/7
+      </label>
+    </div>
+  </div>
+
   <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Имя</div>
   <input id="setFirst" class="inp" placeholder="Введите имя">
   <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Фамилия</div>
@@ -408,22 +452,8 @@ body.dark .chip{background:#2c2c2e}
   <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Телефон / WhatsApp</div>
   <input id="setPhone" class="inp" type="tel" placeholder="89280000000">
   <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Город</div>
-  <select id="setCity" class="inp">
-    <option value="Серноводск">Серноводск</option>
-    <option value="Ассиновская">Ассиновская</option>
-    <option value="Ачхой-Мартан">Ачхой-Мартан</option>
-    <option value="Шаами-Юрт">Шаами-Юрт</option>
-    <option value="Урус-Мартан">Урус-Мартан</option>
-    <option value="Грозный">Грозный</option>
-    <option value="Слепцовск">Слепцовск</option>
-    <option value="Назрань">Назрань</option>
-    <option value="Магас">Магас</option>
-    <option value="Аргун">Аргун</option>
-    <option value="Махачкала">Махачкала</option>
-    <option value="Хасавюрт">Хасавюрт</option>
-    <option value="Гудермес">Гудермес</option>
-    <option value="Шали">Шали</option>
-  </select>
+    <input id="setCity" class="inp" placeholder="Напишите город (например: Серноводск или Назрань)">
+
   <button class="sbtn" id="saveProfBtn" style="background:var(--green);margin-top:8px" onclick="saveSettings()">Сохранить</button>
   <div class="mrow" style="margin-top:14px" onclick="openProfile()"><span>Мои объявления и аккаунт</span><span style="color:var(--sub)">›</span></div>
 </div>
@@ -465,7 +495,8 @@ function openM(id){
   const mdl = document.getElementById(id);
   if(mdl) mdl.classList.add('open');
   if(id === 'filterMdl') syncFilterUI();
-  if(id === 'menu' || id === 'catalogMdl' || id === 'shopsListMdl' || id === 'shopStorefrontMdl') setNav('nav-menu');
+  if(id === 'menu' || id === 'catalogMdl' || id === 'shopsListMdl' || id === 'shopStorefrontMdl'  || id === 'mastersChechnyaMdl')
+setNav('nav-menu');
   else if(id === 'add') setNav('nav-add');
   else if(id === 'chat' || id === 'chatRoom') setNav('nav-chat');
   else if(id === 'cab' || id === 'settingsMdl' || id === 'favMdl') setNav('nav-prof');
@@ -862,13 +893,73 @@ async function openProfile(){
   }
 }
 
+const REGION_CONFIG = {
+  chechnya: {
+    title: 'Мастера Чеченской Республики',
+    keywords: ['грозн', 'ачхой', 'серноводск', 'урус', 'аргун', 'гудермес', 'шали', 'ассиновск', 'шаами', 'курчало', 'наурск', 'шелковск', 'веден', 'шатой', 'итум', 'ножай', 'чечн'],
+    cities: [
+      { val: '', label: 'Все города ЧР' },
+      { val: 'Серноводск', label: 'Серноводск' },
+      { val: 'Ассиновск', label: 'Ассиновская' },
+      { val: 'Ачхой', label: 'Ачхой-Мартан' },
+      { val: 'Урус', label: 'Урус-Мартан' },
+      { val: 'Грозн', label: 'Грозный' },
+      { val: 'Аргун', label: 'Аргун' },
+      { val: 'Гудермес', label: 'Гудермес' },
+      { val: 'Шали', label: 'Шали' },
+      { val: 'Шаами', label: 'Шаами-Юрт' }
+    ]
+  },
+  ingushetia: {
+    title: 'Мастера Ингушетии',
+    keywords: ['назран', 'магас', 'слепцов', 'сунж', 'карабулак', 'малгобек', 'нестеровск', 'орджоникидзевск', 'троицк', 'кантышев', 'экажев', 'плиев', 'яндаре', 'ингуш'],
+    cities: [
+      { val: '', label: 'Все города РИ' },
+      { val: 'Назран', label: 'Назрань' },
+      { val: 'Магас', label: 'Магас' },
+      { val: 'Слепцов|Сунж', label: 'Сунжа (Слепцовск)' },
+      { val: 'Карабулак', label: 'Карабулак' },
+      { val: 'Малгобек', label: 'Малгобек' },
+      { val: 'Нестеровск', label: 'Нестеровская' },
+      { val: 'Троицк', label: 'Троицкая' },
+      { val: 'Экажев', label: 'Экажево' }
+    ]
+  }
+};
+
+function detectMasterRegion(cityStr){
+  const c = (cityStr || '').toLowerCase();
+  if(REGION_CONFIG.chechnya.keywords.some(k => c.includes(k))) return 'chechnya';
+  if(REGION_CONFIG.ingushetia.keywords.some(k => c.includes(k))) return 'ingushetia';
+  return null;
+}
+
+function matchCityPattern(cityStr, pattern){
+  if(!pattern) return true;
+  const c = (cityStr || '').toLowerCase();
+  return pattern.split('|').some(part => c.includes(part.toLowerCase()));
+}
+
+function parseMasterMeta(raw){
+  const parts = (raw || '').split('||');
+  return {
+    spec: (parts[0] || '').trim(),
+    cars: (parts[1] || '').trim(),
+    callout: parts.includes('callout'),
+    is247: parts.includes('247')
+  };
+}
+
 function setAccType(t){
   accType = t;
-  segPriv.style.background = t === 'private' ? 'var(--accent)' : 'transparent';
-  segPriv.style.color = t === 'private' ? '#fff' : 'var(--accent)';
-  segComp.style.background = t === 'company' ? 'var(--accent)' : 'transparent';
-  segComp.style.color = t === 'company' ? '#fff' : 'var(--accent)';
+  const btns = { private: segPriv, company: segComp, master: segMaster };
+  Object.keys(btns).forEach(k => {
+    if(!btns[k]) return;
+    btns[k].style.background = t === k ? 'var(--accent)' : 'transparent';
+    btns[k].style.color = t === k ? '#fff' : 'var(--accent)';
+  });
   compNameWrap.style.display = t === 'company' ? 'block' : 'none';
+  masterSpecWrap.style.display = t === 'master' ? 'block' : 'none';
 }
 
 function openSettings(){
@@ -877,14 +968,33 @@ function openSettings(){
   const p = curProfile || {};
   setAccType(p.account_type || 'private');
   setCompName.value = p.company_name || '';
+  if(p.account_type === 'master'){
+    const meta = parseMasterMeta(p.middle_name);
+    setMasterSpec.value = meta.spec;
+    setMasterCars.value = meta.cars;
+    setMasterCallout.checked = meta.callout;
+    setMaster247.checked = meta.is247;
+    setMid.value = '';
+  } else {
+    setMasterSpec.value = '';
+    setMasterCars.value = '';
+    setMasterCallout.checked = false;
+    setMaster247.checked = false;
+    setMid.value = p.middle_name || '';
+  }
   setFirst.value = p.first_name || '';
   setLast.value = p.last_name || '';
-  setMid.value = p.middle_name || '';
   setShort.value = p.short_name || '';
   setPhone.value = p.phone || '';
-  if(p.city) setCity.value = p.city;
+  setCity.value = p.city || '';
   tempAvaUrl = p.avatar_url || localStorage.getItem('ap_user_ava') || '';
   if(tempAvaUrl) setAvaBox.innerHTML = `<img src="${esc(tempAvaUrl)}" style="width:100%;height:100%;object-fit:cover">`;
+}
+
+function openSettingsAsMaster(){
+  if(needAuth()) return;
+  openSettings();
+  setAccType('master');
 }
 
 async function uploadAvatar(input){
@@ -916,6 +1026,22 @@ async function saveSettings(){
   const uid = getUserIdFromToken();
   const email = localStorage.getItem('sb_user_email') || '';
   if(!uid) return alert('Войдите в аккаунт заново');
+
+  if(accType === 'master'){
+    if(!setFirst.value.trim() && !setShort.value.trim()) return alert('Укажите ваше имя');
+    if(!setMasterSpec.value.trim()) return alert('Укажите вашу специализацию (например: Моторист, Электрик)');
+    if(!setPhone.value.trim()) return alert('Укажите телефон для связи с клиентами');
+    if(!setCity.value.trim()) return alert('Укажите ваш город');
+  }
+
+  let masterPacked = setMid.value.trim();
+  if(accType === 'master'){
+    const arr = [setMasterSpec.value.trim(), setMasterCars.value.trim()];
+    if(setMasterCallout.checked) arr.push('callout');
+    if(setMaster247.checked) arr.push('247');
+    masterPacked = arr.join('||');
+  }
+
   saveProfBtn.disabled = true; saveProfBtn.innerText = 'Сохранение...';
   const body = {
     id: uid,
@@ -923,10 +1049,10 @@ async function saveSettings(){
     company_name: accType === 'company' ? setCompName.value.trim() : null,
     first_name: setFirst.value.trim(),
     last_name: setLast.value.trim(),
-    middle_name: setMid.value.trim(),
+    middle_name: masterPacked,
     short_name: setShort.value.trim(),
     phone: setPhone.value.trim(),
-    city: setCity.value,
+    city: setCity.value.trim(),
     avatar_url: tempAvaUrl
   };
   const res = await sbFetch('/rest/v1/profiles?on_conflict=id', {
@@ -942,10 +1068,135 @@ async function saveSettings(){
       : (body.short_name || body.first_name || email.split('@')[0]);
     localStorage.setItem('ap_user_name', name);
     if(body.avatar_url) localStorage.setItem('ap_user_ava', body.avatar_url);
-    openProfile();
+
+    const reg = detectMasterRegion(body.city);
+    if(accType === 'master' && reg){
+      alert('Профиль мастера сохранён! Вы добавлены в раздел «' + REGION_CONFIG[reg].title + '».');
+      openRegionMasters(reg);
+    } else {
+      openProfile();
+    }
   } else {
     alert('Ошибка сохранения (' + res.status + ')');
   }
+}
+
+let allRegionMasters = [], curMasterRegion = 'chechnya', curMasterCity = '', curMasterSpec = '';
+
+function updateMasterCityCounters(){
+  const sel = document.getElementById('masterCitySelect');
+  const cfg = REGION_CONFIG[curMasterRegion];
+  if(!sel || !cfg) return;
+  sel.innerHTML = cfg.cities.map(opt => {
+    const cnt = allRegionMasters.filter(m => matchCityPattern(m.city, opt.val)).length;
+    return `<option value="${opt.val}">${opt.label} (${cnt})</option>`;
+  }).join('');
+  sel.value = curMasterCity;
+}
+
+async function openRegionMasters(regionKey){
+  haptic(12);
+  curMasterRegion = regionKey;
+  curMasterCity = '';
+  curMasterSpec = '';
+  masterSearchInp.value = '';
+  mastersRegionHeader.innerText = REGION_CONFIG[regionKey].title;
+  document.querySelectorAll('#masterSpecChips .chip').forEach((c, idx) => c.classList.toggle('act', idx === 0));
+  openM('mastersChechnyaMdl');
+  mastersChechnyaBody.innerHTML = '<p style="text-align:center;color:var(--sub);padding:24px">Загрузка мастеров...</p>';
+  try {
+    const res = await fetch(SB_URL + '/rest/v1/profiles?account_type=eq.master&select=*', {
+      headers: { 'apikey': SB_KEY }
+    });
+    const list = res.ok ? await res.json() : [];
+    allRegionMasters = list.filter(m => detectMasterRegion(m.city) === regionKey);
+    updateMasterCityCounters();
+    renderChechnyaMasters();
+  } catch(e){
+    mastersChechnyaBody.innerHTML = '<p style="text-align:center;color:var(--sub);padding:24px">Ошибка загрузки списка мастеров</p>';
+  }
+}
+
+function pickMasterCitySelect(val){
+  haptic(8);
+  curMasterCity = val;
+  renderChechnyaMasters();
+}
+
+function pickMasterSpec(specWord, el){
+  haptic(8);
+  curMasterSpec = specWord;
+  document.querySelectorAll('#masterSpecChips .chip').forEach(b => b.classList.remove('act'));
+  el.classList.add('act');
+  renderChechnyaMasters();
+}
+
+function shareMasterContact(name, spec, city, phone){
+  haptic(12);
+  const text = `Автомастер: ${name}\nУслуги: ${spec}\nГород: ${city}\nТелефон: +${phone}\nНайдено в АвтоПоиск Кавказ: ${window.location.origin}`;
+  if(navigator.share){
+    navigator.share({ title: name, text }).catch(() => {});
+  } else {
+        window.open('https://wa.me' + encodeURIComponent(text), '_blank');
+  }
+}
+
+function renderChechnyaMasters(){
+  const qStr = masterSearchInp.value.toLowerCase().trim();
+  const filtered = allRegionMasters.filter(m => {
+    const fullName = [m.short_name, m.first_name, m.last_name].filter(Boolean).join(' ');
+    const meta = parseMasterMeta(m.middle_name);
+    const cityStr = (m.city || '').toLowerCase();
+    const matchCity = matchCityPattern(cityStr, curMasterCity);
+
+    let matchSpec = true;
+    if(curMasterSpec === 'выезд') matchSpec = meta.callout;
+    else if(curMasterSpec === '24/7') matchSpec = meta.is247;
+    else if(curMasterSpec) matchSpec = meta.spec.toLowerCase().includes(curMasterSpec.toLowerCase());
+
+    const matchText = !qStr || (fullName + ' ' + meta.spec + ' ' + meta.cars + ' ' + cityStr).toLowerCase().includes(qStr);
+    return matchCity && matchSpec && matchText;
+  });
+
+  if(!filtered.length){
+    mastersChechnyaBody.innerHTML = `<div style="text-align:center;padding:30px 16px;color:var(--sub);background:var(--fill);border-radius:18px">
+      По выбранным фильтрам мастеров пока нет.<br>Нажмите кнопку выше, чтобы добавить свой профиль!
+    </div>`;
+    return;
+  }
+
+  mastersChechnyaBody.innerHTML = filtered.map(m => {
+    const name = m.short_name || [m.first_name, m.last_name].filter(Boolean).join(' ') || 'Автомастер';
+    const meta = parseMasterMeta(m.middle_name);
+    const spec = meta.spec || 'Автосервис и ремонт';
+    const waPhone = cleanWaPhone(m.phone);
+    const badges = [
+      meta.callout ? '<span style="background:rgba(34,197,94,0.14);color:var(--green);font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px">🚗 Выезд на место</span>' : '',
+      meta.is247 ? '<span style="background:rgba(59,130,246,0.14);color:var(--accent);font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px">🕒 24/7</span>' : ''
+    ].filter(Boolean).join(' ');
+
+    return `
+      <div style="background:var(--fill);border-radius:18px;padding:16px;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+          <div style="width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;overflow:hidden;flex-shrink:0">
+            ${m.avatar_url ? `<img src="${esc(m.avatar_url)}" style="width:100%;height:100%;object-fit:cover">` : esc(name[0].toUpperCase())}
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(name)}</div>
+            <div style="font-size:13px;color:var(--accent);font-weight:600;margin-top:2px">📍 ${esc(m.city)}</div>
+          </div>
+        </div>
+        ${badges ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">${badges}</div>` : ''}
+        <div style="font-size:14px;color:var(--green);font-weight:600;margin-bottom:${meta.cars ? '4px' : '12px'}">🔧 ${esc(spec)}</div>
+        ${meta.cars ? `<div style="font-size:12.5px;color:var(--sub);margin-bottom:12px">🚘 Авто: ${esc(meta.cars)}</div>` : ''}
+        ${waPhone ? `<div class="btns" style="gap:6px">
+          <a href="tel:+${esc(waPhone)}" class="btn call" style="padding:11px;font-size:13px">Позвонить</a>
+          <a href="https://wa.me/${esc(waPhone)}" target="_blank" rel="noopener" class="btn wa" style="padding:11px;font-size:13px">WhatsApp</a>
+          <button onclick='shareMasterContact(${JSON.stringify(name)}, ${JSON.stringify(spec)}, ${JSON.stringify(m.city || '')}, ${JSON.stringify(waPhone)})' class="btn msg-b" style="padding:11px;font-size:13px">Поделиться</button>
+        </div>` : ''}
+      </div>
+    `;
+  }).join('');
 }
 
 async function deleteMyAd(id){
