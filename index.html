@@ -1139,9 +1139,9 @@ async function saveProfile(silent = false){
     });
   }
 
-  const payload = {
+  
+      const payload = {
     id: uid,
-    email: email,
     account_type: dbAccType,
     company_name: dbCompName,
     first_name: setFirstName.value.trim(),
@@ -1152,6 +1152,8 @@ async function saveProfile(silent = false){
     city: cityVal,
     avatar_url: tempAvaUrl || (curProfile && curProfile.avatar_url) || ''
   };
+
+    
   try {
         let res = await sbFetch('/rest/v1/profiles?id=eq.' + uid, {
       method: 'PATCH',
