@@ -930,7 +930,8 @@ async function openProfile(){
   uCont.innerText = email;
   if(uid){
     const pRes = await sbFetch(`/rest/v1/profiles?id=eq.${uid}&select=*`);
-    if(pRes.ok){ const arr = await pRes.json(); curProfile = arr[0] || null; }
+        if(pRes.ok){ const arr = await pRes.json(); curProfile = unpackMasterProfile(arr[0] || null); }
+
   }
   const dName = getDisplayName(curProfile, email);
   uTitle.innerText = dName;
@@ -1029,7 +1030,8 @@ async function openSettings(){
   const uid = getUserIdFromToken();
   if(uid){
     const pRes = await sbFetch(`/rest/v1/profiles?id=eq.${uid}&select=*`);
-    if(pRes.ok){ const arr = await pRes.json(); curProfile = arr[0] || null; }
+        if(pRes.ok){ const arr = await pRes.json(); curProfile = unpackMasterProfile(arr[0] || null); }
+
   }
   const dName = getDisplayName(curProfile, email);
   setAvaBox.innerHTML = renderAvaHTML(curProfile, dName);
@@ -1421,12 +1423,13 @@ async function openRegionMasters(region){
   if(sInp) sInp.value = '';
   document.querySelectorAll('#masterSpecChips .chip').forEach((c, idx) => c.classList.toggle('act', idx === 0));
   const boxEl = document.getElementById('mastersChechnyaBody');
-  boxEl.innerHTML = '<div style="text-align:center;padding:30px;color:var(--sub)">Загружаем мастеров...</div>';
+    boxEl.innerHTML = '<div style="text-align:center;padding:30px;color:var(--sub)">Загружаем мастеров...</div>';
   try {
-    const res = await fetch(SB_URL + '/rest/v1/profiles?account_type=eq.master&select=*', {
+    const res = await fetch(SB_URL + '/rest/v1/profiles?select=*', {
       headers: { 'apikey': SB_KEY }
     });
-    loadedMasters = res.ok ? await res.json() : [];
+    const allP = res.ok ? await res.json() : [];
+    loadedMasters = allP.map(unpackMasterProfile).filter(x => x.account_type === 'master');
   } catch(e){ loadedMasters = []; }
   renderChechnyaMasters();
 }
@@ -1520,7 +1523,7 @@ function renderChechnyaMasters(){
         ${m.master_cars ? `<div style="font-size:12.5px;background:var(--bg);padding:8px 10px;border-radius:10px;margin-bottom:10px"><b>Марки авто:</b> ${esc(m.master_cars)}</div>` : ''}
         <div class="btns">
           <a class="btn call" style="padding:10px;font-size:13px" href="tel:+${esc(waPhone)}">📞 Позвонить</a>
-          <a class="btn wa" style="padding:10px;font-size:13px" href="https://wa.me{esc(waPhone)}" target="_blank">💬 WhatsApp</a>
+          <a class="btn wa" style="padding:10px;font-size:13px" href="https://wa.me/${esc(waPhone)}" target="_blank">💬 WhatsApp</a>
           <button class="btn" style="padding:10px;font-size:13px;background:var(--bg);color:var(--txt);max-width:46px" onclick="shareMasterContact(${idx})" title="Поделиться контактом">📤</button>
         </div>
       </div>`;
@@ -1535,7 +1538,7 @@ function shareMasterContact(idx){
   if(navigator.share){
     navigator.share({ title: name, text }).catch(() => {});
   } else {
-    window.open('https://wa.me' + encodeURIComponent(text), '_blank');
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
   }
 }
 
@@ -1751,7 +1754,7 @@ function renderCard(i){
       '<div class="sts">● В наличии</div>' +
       '<div class="btns" onclick="event.stopPropagation()">' +
         '<a class="btn call" href="tel:+' + esc(waPhone) + '">Звонок</a>' +
-        '<a class="btn wa" href="https://wa.me' + esc(waPhone) + '" target="_blank">WA</a>' +
+        '<a class="btn wa" href="https://wa.me/' + esc(waPhone) + '" target="_blank">WA</a>' +
         '<button class="btn msg-b" onclick="openChatRoom(' + i.id + ',\'' + esc(i.user_email) + '\',\'' + esc(i.title) + '\')">Чат</button>' +
       '</div>' +
     '</div>' +
@@ -1845,7 +1848,11 @@ function go(){
 
   const res = getFilteredList();
   updateFilterCount();
-  box.innerHTML = res.length ? res.map(i => renderCard(i)).join('') : '<p style="grid-column:1/-1;text-align:center;color:var(--sub);padding:30px">По вашему запросу ничего не найдено.<br>Попробуйте изменить фильтры или добавить объявление.</p>';
+    const emptyText = w
+    ? 'По вашему запросу ничего не найдено.<br>Попробуйте изменить поиск или загляните в автомагазины.'
+    : 'В этой категории пока нет объявлений.<br>Нажмите «+ Добавить» внизу, чтобы разместить первым!';
+  box.innerHTML = res.length ? res.map(i => renderCard(i)).join('') : '<p style="grid-column:1/-1;text-align:center;color:var(--sub);padding:30px">' + emptyText + '</p>';
+ 
 }
 
 let startY = 0;
