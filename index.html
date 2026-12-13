@@ -1101,23 +1101,55 @@ async function onAvaPicked(input){
   }
 }
 
+function unpackMasterProfile(p){
+  if(!p) return p;
+  if(p.company_name && p.company_name.startsWith('MASTER|')){
+    try {
+      const m = JSON.parse(p.company_name.slice(7));
+      return { ...p, account_type: 'master', company_name: '', master_spec: m.spec || '', master_cars: m.cars || '', master_callout: !!m.callout, master_247: !!m.h247 };
+    } catch(e){}
+  }
+  return p;
+}
+
 async function saveProfile(silent = false){
   const uid = getUserIdFromToken();
   const email = localStorage.getItem('sb_user_email');
   if(!uid) return alert('Ошибка сессии, перезайдите в аккаунт');
   saveProfBtn.disabled = true; saveProfBtn.innerText = 'Сохраняем...';
+  const compName = setCompName.value.trim();
+  const phoneVal = setPhone.value.trim();
+  const cityVal = setCity.value.trim();
+
+  if(accType === 'company' && !compName){
+    saveProfBtn.disabled = false;
+    saveProfBtn.innerText = isOnboardingReg ? 'Завершить регистрацию' : 'Сохранить';
+    return alert('Укажите название вашего автомагазина');
+  }
+
+  let dbAccType = accType;
+  let dbCompName = compName;
+  if(accType === 'master'){
+    dbAccType = 'private';
+    dbCompName = 'MASTER|' + JSON.stringify({
+      spec: setMasterSpec.value.trim(),
+      cars: setMasterCars.value.trim(),
+      callout: setMasterCallout.checked,
+      h247: setMaster247.checked
+    });
+  }
+
   const payload = {
     id: uid,
     email: email,
-    account_type: accType,
-    company_name: setCompName.value.trim(),
-    
+    account_type: dbAccType,
+    company_name: dbCompName,
     first_name: setFirstName.value.trim(),
     last_name: setLastName.value.trim(),
     middle_name: setMidName.value.trim(),
     short_name: setShort.value.trim(),
-    phone: setPhone.value.trim(),
-    city: setCity.value.trim(),
+    phone: phoneVal,
+    city: cityVal,
     avatar_url: tempAvaUrl || (curProfile && curProfile.avatar_url) || ''
   };
   try {
@@ -1128,7 +1160,40 @@ async function saveProfile(silent = false){
     });
     if(!res.ok) throw new Error('Ошибка сохранения профиля (' + res.status + ')');
     const saved = await res.json();
-    curProfile = saved[0] || payload;
+    curProfile = unpackMasterProfile(saved[0] || payload);
+
+    if(accType === 'company' && compName){
+      const cleanPhone = phoneVal.replace(/\D/g, '').replace(/^8/, '7') || '79000000000';
+      const existingShop = db.find(x => x.type === 'shop' && x.user_email === email);
+      if(!existingShop){
+        await sbFetch('/rest/v1/listings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify({
+            type: 'shop',
+            title: compName,
+            spec: 'Магазин автозапчастей',
+            price: 0,
+            shop_city: cityVal || 'Серноводск',
+            phone: cleanPhone,
+            media_url: payload.avatar_url || null,
+            user_email: email
+          })
+        });
+      } else {
+        await sbFetch('/rest/v1/listings?id=eq.' + existingShop.id, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify({
+            title: compName,
+            shop_city: cityVal || existingShop.shop_city || 'Серноводск',
+            phone: cleanPhone
+          })
+        });
+      }
+      await loadFromCloud();
+    }
+
     haptic(20);
     if(!silent){
       if(isOnboardingReg){
@@ -1141,6 +1206,7 @@ async function saveProfile(silent = false){
   } catch(e) { alert(e.message); }
   saveProfBtn.disabled = false; saveProfBtn.innerText = isOnboardingReg ? 'Завершить регистрацию' : 'Сохранить';
 }
+
 
 async function deleteAd(id){
   if(!confirm('Удалить это объявление?')) return;
