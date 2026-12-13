@@ -1243,44 +1243,44 @@ async function saveProfile(){
     masterPacked = arr.join('||');
   }
 
-  saveProfBtn.disabled = true; saveProfBtn.innerText = 'Сохранение...';
-  const body = {
-    id: uid,
-    account_type: accType,
-    company_name: accType === 'company' ? setCompName.value.trim() : null,
-    first_name: setFirstName.value.trim(),
-          last_name: setLastName.value.trim(),
-
-    middle_name: masterPacked,
-    short_name: setShort.value.trim(),
-    phone: setPhone.value.trim(),
-    city: setCity.value.trim(),
-    avatar_url: tempAvaUrl
-  };
-  const res = await sbFetch('/rest/v1/profiles?on_conflict=id', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-    body: JSON.stringify(body)
-  });
-  saveProfBtn.disabled = false; saveProfBtn.innerText = 'Сохранить';
-  if(res.ok){
-    curProfile = body;
-    const name = (body.account_type === 'company' && body.company_name)
-      ? body.company_name
-      : (body.short_name || body.first_name || email.split('@')[0]);
-    localStorage.setItem('ap_user_name', name);
-    if(body.avatar_url) localStorage.setItem('ap_user_ava', body.avatar_url);
-
-    const reg = detectMasterRegion(body.city);
-    if(accType === 'master' && reg){
-      alert('Профиль мастера сохранён! Вы добавлены в раздел «' + REGION_CONFIG[reg].title + '».');
-      openRegionMasters(reg);
+    saveProfBtn.disabled = true; saveProfBtn.innerText = 'Сохранение...';
+  try {
+    const body = {
+      id: uid,
+      account_type: accType,
+      company_name: accType === 'company' ? setCompName.value.trim() : '',
+      first_name: setFirstName.value.trim(),
+      last_name: setLastName.value.trim(),
+      middle_name: masterPacked,
+      short_name: setShort.value.trim(),
+      phone: setPhone.value.trim(),
+      city: setCity.value.trim(),
+      avatar_url: tempAvaUrl
+    };
+    const res = await sbFetch('/rest/v1/profiles?on_conflict=id', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' },
+      body: JSON.stringify(body)
+    });
+    if(res.ok){
+      curProfile = body;
+      const name = (body.account_type === 'company' && body.company_name) ? body.company_name : (body.short_name || body.first_name || email.split('@')[0]);
+      localStorage.setItem('ap_user_name', name);
+      if(body.avatar_url) localStorage.setItem('ap_user_ava', body.avatar_url);
+      const reg = detectMasterRegion(body.city);
+      if(accType === 'master' && reg){
+        alert('Профиль мастера сохранён! Вы добавлены в список мастеров.');
+        openRegionMasters(reg);
+      } else {
+        openSettings();
+      }
     } else {
-      openProfile();
+      alert('Ошибка сохранения (' + res.status + ')');
     }
-  } else {
-    alert('Ошибка сохранения (' + res.status + ')');
+  } catch(e) {
+    alert('Ошибка сети: ' + e.message);
   }
+  saveProfBtn.disabled = false; saveProfBtn.innerText = 'Сохранить';
 }
 
 let allRegionMasters = [], curMasterRegion = 'chechnya', curMasterCity = '', curMasterSpec = '';
