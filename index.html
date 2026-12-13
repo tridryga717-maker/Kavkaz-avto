@@ -1153,13 +1153,24 @@ async function saveProfile(silent = false){
     avatar_url: tempAvaUrl || (curProfile && curProfile.avatar_url) || ''
   };
   try {
-    const res = await sbFetch('/rest/v1/profiles?on_conflict=id', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=representation' },
+        let res = await sbFetch('/rest/v1/profiles?id=eq.' + uid, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
       body: JSON.stringify(payload)
     });
-    if(!res.ok) throw new Error('Ошибка сохранения профиля (' + res.status + ')');
-    const saved = await res.json();
+    let saved = res.ok ? await res.json() : [];
+    if(!res.ok || !saved.length){
+      res = await sbFetch('/rest/v1/profiles', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+        body: JSON.stringify(payload)
+      });
+      if(!res.ok){
+        const errText = await res.text();
+        throw new Error('Ошибка базы (' + res.status + '): ' + errText);
+      }
+      saved = await res.json();
+    }
     curProfile = unpackMasterProfile(saved[0] || payload);
 
     if(accType === 'company' && compName){
