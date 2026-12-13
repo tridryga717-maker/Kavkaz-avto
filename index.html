@@ -124,6 +124,9 @@ body.dark .chip{background:#2c2c2e}
 .f-bar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:var(--bg);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;border-top:0.5px solid var(--brd);z-index:40}
 .f-save{width:50px;height:50px;border-radius:14px;border:1.5px solid var(--brd);background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;color:var(--txt)}
 .f-go{flex:1;height:50px;border-radius:14px;border:none;background:var(--accent);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+.pub-tabs{display:flex;gap:18px;border-bottom:1px solid var(--brd);margin-bottom:14px}
+.pub-tab{padding:10px 2px;font-size:15px;font-weight:600;color:var(--sub);cursor:pointer;border-bottom:2px solid transparent}
+.pub-tab.act{color:var(--txt);border-bottom-color:var(--accent);font-weight:700}
 </style>
 </head>
 <body>
@@ -369,23 +372,51 @@ body.dark .chip{background:#2c2c2e}
 <div id="cab" class="mdl">
   <div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Профиль</div>
   <div style="display:flex;gap:10px;margin-bottom:16px">
-    <div onclick="openSettings()" style="flex:1;min-width:0;background:var(--fill);padding:14px;border-radius:18px;display:flex;align-items:center;gap:12px;cursor:pointer">
-      <div style="width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;overflow:hidden;flex-shrink:0" id="uAva">К</div>
-      <div style="min-width:0"><div style="font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="uTitle">Пользователь</div><div style="font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="uCont">...</div></div>
+    <div onclick="openPublicProfile()" style="flex:1;min-width:0;background:var(--fill);padding:14px;border-radius:18px;display:flex;align-items:center;gap:12px;cursor:pointer">
+      <div style="width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;overflow:hidden;flex-shrink:0" id="uAva">К</div>
+      <div style="min-width:0;flex:1">
+        <div style="font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="uTitle">Пользователь</div>
+        <div style="font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="uRoleLine">Частное лицо</div>
+        <div style="font-size:12.5px;color:var(--green);font-weight:600;margin-top:2px">Как вас видят ›</div>
+      </div>
     </div>
     <div id="myShopProfileBtn" onclick="openMyShopFromProfile()" style="display:none;background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:12px 14px;border-radius:18px;flex-direction:column;justify-content:center;align-items:flex-end;cursor:pointer;flex-shrink:0;max-width:44%">
       <div style="font-size:11px;opacity:0.85;font-weight:600">🏪 Мой магазин</div>
       <div id="myShopProfileName" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;margin-top:2px">Открыть ›</div>
     </div>
   </div>
-  <button class="sbtn" style="margin-bottom:14px" onclick="openAdd()">+ Добавить объявление</button>
   <div class="mrow" onclick="openFavs()"><span>❤️ Избранные объявления</span><span style="color:var(--sub)" id="favCnt">0 ›</span></div>
   <div style="font-size:16px;font-weight:700;margin:14px 0 8px">Мои объявления</div>
   <div id="myAdsBox" style="margin-bottom:16px"></div>
   <div class="mrow" onclick="openSettings()"><span>Настройки и тёмная тема</span><span style="color:var(--sub)">›</span></div>
   <div class="mrow" style="color:#ff3b30" onclick="logoutCloud()"><span>Выйти из профиля</span><span>›</span></div>
   <div class="mrow" style="color:#8e8e93;font-size:14px" onclick="deleteAccount()"><span>Удалить аккаунт</span><span>›</span></div>
+  <div id="uCont" style="text-align:center;font-size:12px;color:var(--sub);margin-top:8px"></div>
 </div>
+
+<div id="publicProfMdl" class="mdl">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+    <span onclick="openProfile()" style="font-size:24px;cursor:pointer;color:var(--txt);padding-right:12px">‹</span>
+    <span onclick="shareMyProfile()" style="cursor:pointer;color:var(--txt);padding:4px" title="Поделиться профилем">
+      <svg style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+    </span>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px">
+    <div id="pubAva" style="width:76px;height:76px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;overflow:hidden;flex-shrink:0">А</div>
+    <div style="min-width:0;flex:1">
+      <div id="pubName" style="font-size:22px;font-weight:800">Пользователь</div>
+      <div id="pubSub" style="font-size:13.5px;color:var(--sub);margin-top:3px">На площадке с 2026 года</div>
+    </div>
+  </div>
+  <div id="pubRoleCard" style="background:var(--fill);border-radius:16px;padding:14px;margin-bottom:14px"></div>
+  <button onclick="openSettings()" style="width:100%;padding:13px;border:none;border-radius:14px;background:#0f766e;color:#fff;font-size:15.5px;font-weight:600;cursor:pointer;margin-bottom:18px">Редактировать профиль</button>
+  <div class="pub-tabs">
+    <div class="pub-tab act">Объявления <span id="pubAdsCnt">0</span></div>
+    <div class="pub-tab" onclick="alert('Раздел отзывов скоро появится!')">Отзывы 0</div>
+  </div>
+  <div class="grid" id="pubAdsGrid" style="padding:0"></div>
+</div>
+
 
 <div class="mdl" id="shopsListMdl">
   <div style="font-size:22px;font-weight:700;margin-bottom:14px"><span onclick="closeAll()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span><span id="shopsListHeader">Автомагазины Серноводска</span></div>
@@ -499,7 +530,8 @@ function openM(id){
 setNav('nav-menu');
   else if(id === 'add') setNav('nav-add');
   else if(id === 'chat' || id === 'chatRoom') setNav('nav-chat');
-  else if(id === 'cab' || id === 'settingsMdl' || id === 'favMdl') setNav('nav-prof');
+  else if(id === 'cab' || id === 'settingsMdl' || id === 'favMdl' || id === 'publicProfMdl') setNav('nav-prof');
+
 }
 
 function closeAll(){
@@ -888,10 +920,74 @@ async function openProfile(){
           uAva.innerText = name[0].toUpperCase();
           localStorage.removeItem('ap_user_ava');
         }
+        if(curProfile.account_type === 'master'){
+          const meta = parseMasterMeta(curProfile.middle_name);
+          uRoleLine.innerText = '🔧 Мастер' + (meta.spec ? ' • ' + meta.spec : '');
+        } else if(curProfile.account_type === 'company'){
+          uRoleLine.innerText = '🏪 Компания / Магазин';
+        } else {
+          uRoleLine.innerText = curProfile.city ? '📍 ' + curProfile.city : 'Частное лицо';
+        }
       }
     }
   }
 }
+
+function openPublicProfile(){
+  haptic(10);
+  openM('publicProfMdl');
+  const email = localStorage.getItem('sb_user_email') || '';
+  const p = curProfile || {};
+  const name = (p.account_type === 'company' && p.company_name)
+    ? p.company_name
+    : (p.short_name || [p.first_name, p.last_name].filter(Boolean).join(' ') || uTitle.innerText || email.split('@')[0]);
+
+  pubName.innerText = name;
+  pubSub.innerText = (p.city ? '📍 ' + p.city + ' • ' : '') + 'На площадке с 2026 года';
+  pubAva.innerHTML = uAva.innerHTML;
+
+  if(p.account_type === 'master'){
+    const meta = parseMasterMeta(p.middle_name);
+    const badges = [
+      meta.callout ? '<span style="background:rgba(34,197,94,0.15);color:var(--green);font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px">🚗 Выезд на место</span>' : '',
+      meta.is247 ? '<span style="background:rgba(59,130,246,0.15);color:var(--accent);font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px">🕒 Работаю 24/7</span>' : ''
+    ].filter(Boolean).join(' ');
+
+    pubRoleCard.innerHTML = `
+      <div style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:4px">СТАТУС ПРОФИЛЯ</div>
+      <div style="font-size:16px;font-weight:700;color:var(--green);margin-bottom:6px">🔧 Автомастер${meta.spec ? ' — ' + esc(meta.spec) : ''}</div>
+      ${meta.cars ? `<div style="font-size:13.5px;margin-bottom:6px">🚘 Обслуживаемые авто: <b>${esc(meta.cars)}</b></div>` : ''}
+      ${p.phone ? `<div style="font-size:13.5px;margin-bottom:${badges ? '10px' : '0'}">📞 Телефон: <b>${esc(p.phone)}</b></div>` : ''}
+      ${badges ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${badges}</div>` : ''}
+    `;
+  } else if(p.account_type === 'company'){
+    pubRoleCard.innerHTML = `
+      <div style="font-size:12px;color:var(--sub);font-weight:600;margin-bottom:4px">СТАТУС ПРОФИЛЯ</div>
+      <div style="font-size:16px;font-weight:700;color:var(--accent);margin-bottom:4px">🏪 Компания / Автомагазин</div>
+      ${p.phone ? `<div style="font-size:13.5px">📞 Телефон: <b>${esc(p.phone)}</b></div>` : ''}
+    `;
+  } else {
+    pubRoleCard.innerHTML = `
+      <div style="font-size:15px;font-weight:600">👤 Частное лицо</div>
+      ${p.phone ? `<div style="font-size:13.5px;color:var(--sub);margin-top:4px">📞 ${esc(p.phone)}</div>` : ''}
+    `;
+  }
+
+  const mine = db.filter(x => x.user_email === email && x.type !== 'shop' && x.type !== 'shop_item');
+  pubAdsCnt.innerText = mine.length;
+  pubAdsGrid.innerHTML = mine.length
+    ? mine.map(i => renderCard(i)).join('')
+    : '<div style="grid-column:1/-1;text-align:center;padding:44px 16px;color:var(--sub)"><div style="font-size:38px;margin-bottom:8px;opacity:0.5">📋</div><div style="font-size:16px;font-weight:600;color:var(--txt)">Пока нет объявлений</div></div>';
+}
+
+function shareMyProfile(){
+  haptic(12);
+  const name = pubName.innerText || uTitle.innerText || 'Продавец';
+  const text = `Мой профиль на АвтоПоиск Кавказ (${name}): ${window.location.origin}`;
+  if(navigator.share) navigator.share({ title: 'АвтоПоиск Кавказ', text }).catch(() => {});
+  else alert('Ссылка скопирована: ' + window.location.origin);
+}
+
 
 const REGION_CONFIG = {
   chechnya: {
