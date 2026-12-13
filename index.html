@@ -127,6 +127,14 @@ body.dark .chip{background:#2c2c2e}
 .pub-tabs{display:flex;gap:18px;border-bottom:1px solid var(--brd);margin-bottom:14px}
 .pub-tab{padding:10px 2px;font-size:15px;font-weight:600;color:var(--sub);cursor:pointer;border-bottom:2px solid transparent}
 .pub-tab.act{color:var(--txt);border-bottom-color:var(--accent);font-weight:700}
+.set-page{background:#f2f3f5 !important}
+body.dark .set-page{background:#000000 !important}
+.set-card{background:var(--bg);border-radius:18px;padding:16px;margin-bottom:12px}
+body.dark .set-card{background:#1c1c1e}
+.set-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:0.5px solid var(--brd);cursor:pointer}
+.set-row:last-child{border-bottom:none;padding-bottom:0}
+.set-row:first-child{padding-top:0}
+
 </style>
 </head>
 <body>
@@ -435,59 +443,120 @@ body.dark .chip{background:#2c2c2e}
 
 <div id="ban" class="mdl"><div style="font-size:22px;font-weight:700;margin-bottom:18px"><span onclick="openM('menu')" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹ Назад</span>Запрещенные товары</div><div style="font-size:14px;line-height:1.5;background:var(--fill);padding:16px;border-radius:16px"><p>• Оружие, боеприпасы, наркотики, документы, номера, лекарства, алкоголь, табак и иные запрещенные товары РФ.</p></div></div>
 
-<div id="settingsMdl" class="mdl">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
-    <div style="font-size:22px;font-weight:700"><span onclick="openProfile()" style="cursor:pointer;margin-right:12px;color:var(--accent)">‹</span>Настройки</div>
-    <button onclick="document.body.classList.toggle('dark')" style="border:none;background:var(--fill);color:var(--txt);padding:7px 12px;border-radius:18px;font-size:13px;font-weight:600;cursor:pointer">🌓 Тема</button>
+<!-- Экран 1: Настройки (в синем фирменном стиле) -->
+<div id="settingsMdl" class="mdl set-page">
+  <div style="display:flex;align-items:center;margin-bottom:18px">
+    <span onclick="openPublicProfile()" style="font-size:26px;cursor:pointer;margin-right:14px;color:var(--txt);line-height:1">‹</span>
+    <span style="font-size:22px;font-weight:800">Настройки</span>
   </div>
-  <div onclick="document.getElementById('avaFile').click()" style="position:relative;width:92px;height:92px;margin:4px 0 22px;cursor:pointer">
-    <div id="setAvaBox" style="width:92px;height:92px;border-radius:50%;background:#dbeafe;display:flex;align-items:center;justify-content:center;overflow:hidden">
-      <svg viewBox="0 0 24 24" style="width:56px;height:56px;fill:#64748b"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+
+  <!-- Карточка фото -->
+  <div class="set-card" style="text-align:center;padding:20px 16px">
+    <div style="position:relative;display:inline-block">
+      <div id="setAvaBox" style="width:84px;height:84px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;overflow:hidden;margin:0 auto">А</div>
+      <label for="avaFile" style="position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid #e5e7eb;color:#111;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,0.12)">📷</label>
     </div>
-    <div style="position:absolute;right:0;bottom:0;width:28px;height:28px;border-radius:50%;background:var(--green);border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px">📷</div>
-    <input type="file" id="avaFile" accept="image/*" style="display:none" onchange="uploadAvatar(this)">
+    <div style="margin-top:10px">
+      <label for="avaFile" style="color:var(--accent);font-size:15px;font-weight:600;cursor:pointer">Изменить фото</label>
+    </div>
+    <input type="file" id="avaFile" accept="image/*" style="display:none" onchange="onAvaPicked(this)">
   </div>
-  <div style="font-size:20px;font-weight:700;margin-bottom:14px">Личные данные</div>
-    <div style="display:flex;background:var(--fill);border-radius:22px;padding:3px;margin-bottom:18px;gap:2px">
-    <button type="button" id="segPriv" onclick="setAccType('private')" style="flex:1;border:none;background:var(--accent);color:#fff;font-size:13px;font-weight:600;padding:9px 8px;border-radius:19px;cursor:pointer">Частное лицо</button>
-    <button type="button" id="segComp" onclick="setAccType('company')" style="flex:1;border:none;background:transparent;color:var(--accent);font-size:13px;font-weight:600;padding:9px 8px;border-radius:19px;cursor:pointer">Компания</button>
-    <button type="button" id="segMaster" onclick="setAccType('master')" style="flex:1;border:none;background:transparent;color:var(--accent);font-size:13px;font-weight:600;padding:9px 8px;border-radius:19px;cursor:pointer">Мастер</button>
+
+  <!-- Карточка Личные данные -->
+  <div class="set-card" onclick="openPersonalData()" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+    <div>
+      <div style="font-size:16px;font-weight:700;margin-bottom:4px">Личные данные</div>
+      <div id="setSummaryRole" style="font-size:13px;color:var(--sub)">Частное лицо</div>
+      <div id="setSummaryName" style="font-size:15px;font-weight:600;margin-top:2px">Пользователь</div>
+    </div>
+    <span style="color:var(--sub);font-size:20px">›</span>
   </div>
-  <div id="compNameWrap" style="display:none">
-    <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Название компании (Магазин / Авторазбор)</div>
-    <input id="setCompName" class="inp" placeholder="Например: Авторазбор Грозный">
-  </div>
-  <div id="masterSpecWrap" style="display:none;background:var(--fill);padding:12px;border-radius:16px;margin-bottom:14px">
-    <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Специализация мастера</div>
-    <input id="setMasterSpec" class="inp" style="background:var(--bg)" placeholder="Например: Моторист, Автоэлектрик, Ходовик">
-    <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Какие марки авто чините</div>
-    <input id="setMasterCars" class="inp" style="background:var(--bg)" placeholder="Например: ВАЗ, Toyota, Kia или Все марки">
-    <div style="display:flex;gap:14px;padding-top:4px">
-      <label style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;cursor:pointer">
-        <input type="checkbox" id="setMasterCallout" style="width:18px;height:18px"> 🚗 Выезд на место
-      </label>
-      <label style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;cursor:pointer">
-        <input type="checkbox" id="setMaster247" style="width:18px;height:18px"> 🕒 Работаю 24/7
-      </label>
+
+  <!-- Карточка Вход и контакты -->
+  <div class="set-card">
+    <div style="font-size:16px;font-weight:700;margin-bottom:12px">Вход и контакты</div>
+    <div class="set-row" onclick="openPersonalData()">
+      <div>
+        <div style="font-size:13px;color:var(--sub)">Номер телефона</div>
+        <div id="setSummaryPhone" style="font-size:15px;font-weight:500;margin-top:2px">Не указан</div>
+      </div>
+      <span style="color:var(--sub);font-size:20px">›</span>
+    </div>
+    <div class="set-row">
+      <div>
+        <div style="font-size:13px;color:var(--sub)">Электронная почта</div>
+        <div id="setSummaryEmail" style="font-size:15px;font-weight:500;margin-top:2px">—</div>
+        <span style="display:inline-block;margin-top:6px;background:rgba(15,118,110,0.12);color:#0f766e;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px">подтверждена</span>
+      </div>
     </div>
   </div>
 
-  <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Имя</div>
-  <input id="setFirst" class="inp" placeholder="Введите имя">
-  <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Фамилия</div>
-  <input id="setLast" class="inp" placeholder="Введите фамилию">
-  <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Отчество</div>
-  <input id="setMid" class="inp" placeholder="Необязательно">
-  <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Короткое имя</div>
-  <input id="setShort" class="inp" placeholder="Отображается в объявлениях">
-  <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Телефон / WhatsApp</div>
-  <input id="setPhone" class="inp" type="tel" placeholder="89280000000">
-  <div style="font-size:14px;color:var(--sub);margin-bottom:6px">Город</div>
-    <input id="setCity" class="inp" placeholder="Напишите город (например: Серноводск или Назрань)">
-
-  <button class="sbtn" id="saveProfBtn" style="background:var(--green);margin-top:8px" onclick="saveSettings()">Сохранить</button>
-  <div class="mrow" style="margin-top:14px" onclick="openProfile()"><span>Мои объявления и аккаунт</span><span style="color:var(--sub)">›</span></div>
+  <!-- Карточка Оформление -->
+  <div class="set-card">
+    <div style="font-size:16px;font-weight:700;margin-bottom:10px">Оформление</div>
+    <div class="set-row" onclick="document.body.classList.toggle('dark');localStorage.setItem('ap_dark',document.body.classList.contains('dark')?'1':'0')">
+      <div style="font-size:15px;font-weight:500">Тёмная тема приложения</div>
+      <span style="color:var(--accent);font-weight:600;font-size:14px">Переключить ›</span>
+    </div>
+  </div>
 </div>
+
+<!-- Экран 2: Личные данные -->
+<div id="personalDataMdl" class="mdl set-page">
+  <div style="display:flex;align-items:center;margin-bottom:18px">
+    <span onclick="openSettings()" style="font-size:26px;cursor:pointer;margin-right:14px;color:var(--txt);line-height:1">‹</span>
+    <span style="font-size:22px;font-weight:800">Личные данные</span>
+  </div>
+
+  <div class="set-card">
+    <div style="font-size:15px;font-weight:700;margin-bottom:10px">Тип аккаунта</div>
+    <div class="seg" style="margin-bottom:0">
+      <button type="button" id="segPriv" class="act" onclick="setAccType('private')">Частное лицо</button>
+      <button type="button" id="segComp" onclick="setAccType('company')">Компания</button>
+      <button type="button" id="segMaster" onclick="setAccType('master')">Мастер</button>
+    </div>
+  </div>
+
+  <div class="set-card">
+    <div style="font-size:15px;font-weight:700;margin-bottom:12px">Личные данные</div>
+
+    <div id="compNameWrap" style="display:none">
+      <div class="flbl">Название компании</div>
+      <input class="inp" id="setCompName" placeholder="Введите название компании">
+    </div>
+
+    <div id="masterSpecWrap" style="display:none">
+      <div class="flbl">Специализация мастера</div>
+      <input class="inp" id="setMasterSpec" placeholder="Например: Автоэлектрик, Моторист, Ходовик">
+      <div class="flbl">Какие марки авто чините</div>
+      <input class="inp" id="setMasterCars" placeholder="Например: Все марки / ВАЗ, Toyota, Mercedes">
+      <div style="display:flex;gap:14px;margin:4px 0 12px;flex-wrap:wrap">
+        <label style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;cursor:pointer"><input type="checkbox" id="setMasterCallout" style="width:18px;height:18px"> 🚗 Выезд на место</label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;cursor:pointer"><input type="checkbox" id="setMaster247" style="width:18px;height:18px"> 🕒 Работаю 24/7</label>
+      </div>
+    </div>
+
+    <div id="privFieldsWrap">
+      <div class="flbl">Имя</div>
+      <input class="inp" id="setFirstName" placeholder="Введите имя">
+      <div class="flbl">Фамилия</div>
+      <input class="inp" id="setLastName" placeholder="Необязательно">
+      <div class="flbl">Отчество</div>
+      <input class="inp" id="setMidName" placeholder="Необязательно">
+      <div class="flbl">Короткое имя (для ленты)</div>
+      <input class="inp" id="setShort" placeholder="Например: Ахмед">
+    </div>
+
+    <div class="flbl">Телефон для связи</div>
+    <input class="inp" id="setPhone" type="tel" placeholder="+7 (999) 000-00-00">
+
+    <div class="flbl">Город</div>
+    <input class="inp" id="setCity" placeholder="Например: Серноводск">
+  </div>
+
+  <button id="saveProfBtn" onclick="saveProfile()" style="width:100%;padding:15px;border:none;border-radius:14px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:4px">Сохранить</button>
+</div>
+
 <script>
 const SB_URL = 'https://' + 'sytocvfiiwcjqjekkaqs' + '.supabase.co';
 const SB_KEY = 'sb_publishable_ygs5ulM9jENksLredPlgyg_suIgHBH0';
@@ -530,7 +599,8 @@ function openM(id){
 setNav('nav-menu');
   else if(id === 'add') setNav('nav-add');
   else if(id === 'chat' || id === 'chatRoom') setNav('nav-chat');
-  else if(id === 'cab' || id === 'settingsMdl' || id === 'favMdl' || id === 'publicProfMdl') setNav('nav-prof');
+  else if(id === 'cab' || id === 'settingsMdl' || id === 'favMdl' || id === 'publicProfMdl' || id === 'personalDataMdl') setNav('nav-prof');
+
 
 }
 
@@ -1061,6 +1131,35 @@ function setAccType(t){
 function openSettings(){
   if(needAuth()) return;
   openM('settingsMdl');
+  const email = localStorage.getItem('sb_user_email') || '';
+  const p = curProfile || {};
+
+  setSummaryEmail.innerText = email || 'Не указана';
+  setSummaryPhone.innerText = p.phone || 'Не указан';
+  setSummaryPhone.style.color = p.phone ? 'var(--txt)' : 'var(--sub)';
+
+  const name = (p.account_type === 'company' && p.company_name)
+    ? p.company_name
+    : (p.short_name || [p.first_name, p.last_name].filter(Boolean).join(' ') || email.split('@')[0] || 'Пользователь');
+  setSummaryName.innerText = name;
+
+  if(p.account_type === 'master'){
+    const meta = parseMasterMeta(p.middle_name);
+    setSummaryRole.innerText = 'Мастер' + (meta.spec ? ' • ' + meta.spec : '');
+  } else if(p.account_type === 'company'){
+    setSummaryRole.innerText = 'Компания / Магазин';
+  } else {
+    setSummaryRole.innerText = 'Частное лицо';
+  }
+
+  tempAvaUrl = p.avatar_url || localStorage.getItem('ap_user_ava') || '';
+  if(tempAvaUrl) setAvaBox.innerHTML = `<img src="${esc(tempAvaUrl)}" style="width:100%;height:100%;object-fit:cover">`;
+  else setAvaBox.innerText = name[0].toUpperCase();
+}
+
+function openPersonalData(){
+  if(needAuth()) return;
+  openM('personalDataMdl');
   const p = curProfile || {};
   setAccType(p.account_type || 'private');
   setCompName.value = p.company_name || '';
@@ -1070,28 +1169,34 @@ function openSettings(){
     setMasterCars.value = meta.cars;
     setMasterCallout.checked = meta.callout;
     setMaster247.checked = meta.is247;
-    setMid.value = '';
+    setMidName.value = '';
   } else {
     setMasterSpec.value = '';
     setMasterCars.value = '';
     setMasterCallout.checked = false;
     setMaster247.checked = false;
-    setMid.value = p.middle_name || '';
+    setMidName.value = p.middle_name || '';
   }
-  setFirst.value = p.first_name || '';
-  setLast.value = p.last_name || '';
+  setFirstName.value = p.first_name || '';
+  setLastName.value = p.last_name || '';
   setShort.value = p.short_name || '';
   setPhone.value = p.phone || '';
   setCity.value = p.city || '';
-  tempAvaUrl = p.avatar_url || localStorage.getItem('ap_user_ava') || '';
-  if(tempAvaUrl) setAvaBox.innerHTML = `<img src="${esc(tempAvaUrl)}" style="width:100%;height:100%;object-fit:cover">`;
+  if(!window.setFirst) window.setFirst = setFirstName;
+  if(!window.setLast) window.setLast = setLastName;
+  if(!window.setMid) window.setMid = setMidName;
+}
+
+function onAvaPicked(inp){
+  uploadAvatar(inp).then(() => saveProfile());
 }
 
 function openSettingsAsMaster(){
   if(needAuth()) return;
-  openSettings();
+  openPersonalData();
   setAccType('master');
 }
+
 
 async function uploadAvatar(input){
   const file = input.files[0];
