@@ -1223,19 +1223,19 @@ async function uploadAvatar(input){
   saveProfBtn.disabled = false; saveProfBtn.innerText = 'Сохранить';
 }
 
-async function saveSettings(){
+async function saveProfile(){
   const uid = getUserIdFromToken();
   const email = localStorage.getItem('sb_user_email') || '';
   if(!uid) return alert('Войдите в аккаунт заново');
 
   if(accType === 'master'){
-    if(!setFirst.value.trim() && !setShort.value.trim()) return alert('Укажите ваше имя');
+    if(! setFirstName.value.trim() && !setShort.value.trim()) return alert('Укажите ваше имя');
     if(!setMasterSpec.value.trim()) return alert('Укажите вашу специализацию (например: Моторист, Электрик)');
     if(!setPhone.value.trim()) return alert('Укажите телефон для связи с клиентами');
     if(!setCity.value.trim()) return alert('Укажите ваш город');
   }
 
-  let masterPacked = setMid.value.trim();
+  let masterPacked =  setMidName.value.trim();
   if(accType === 'master'){
     const arr = [setMasterSpec.value.trim(), setMasterCars.value.trim()];
     if(setMasterCallout.checked) arr.push('callout');
@@ -1248,8 +1248,9 @@ async function saveSettings(){
     id: uid,
     account_type: accType,
     company_name: accType === 'company' ? setCompName.value.trim() : null,
-    first_name: setFirst.value.trim(),
-    last_name: setLast.value.trim(),
+    first_name: setFirstName.value.trim(),
+          last_name: setLastName.value.trim(),
+
     middle_name: masterPacked,
     short_name: setShort.value.trim(),
     phone: setPhone.value.trim(),
