@@ -1784,8 +1784,9 @@ function getFilteredList(){
   const dayMs = 86400000;
 
   let res = db.filter(i => {
-    if(i.type === 'shop') return false;
-    const matchType = tp === 'all' || i.type === tp || (tp === 'part' && i.type === 'shop_item');
+        if(i.type === 'shop' || i.type === 'shop_item') return false;
+    const matchType = tp === 'all' || i.type === tp;
+
     const matchCity = !city || (i.shop_city || '').toLowerCase().includes(city.toLowerCase());
     const matchWord = !w || (i.title + ' ' + (i.spec || '') + ' ' + (i.shop_city || '')).toLowerCase().includes(w);
     const price = Number(i.price) || 0;
