@@ -512,7 +512,7 @@ body.dark .set-card{background:#1c1c1e}
     <div style="font-size:15px;font-weight:700;margin-bottom:10px">Тип аккаунта</div>
     <div class="seg" style="margin-bottom:0">
       <button type="button" id="segPriv" class="act" onclick="setAccType('private')">Частное лицо</button>
-      <button type="button" id="segComp" onclick="setAccType('company')">Компания</button>
+      <button type="button" id="segComp" onclick="setAccType('company')">Автомагазин</button>
       <button type="button" id="segMaster" onclick="setAccType('master')">Мастер</button>
     </div>
   </div>
@@ -521,7 +521,7 @@ body.dark .set-card{background:#1c1c1e}
     <div style="font-size:15px;font-weight:700;margin-bottom:12px">Личные данные</div>
 
     <div id="compNameWrap" style="display:none">
-      <div class="flbl">Название компании</div>
+      <div class="flbl">Название Автомагазина</div>
       <input class="inp" id="setCompName" placeholder="Введите название компании">
     </div>
 
@@ -950,13 +950,8 @@ async function openProfile(){
     : initialName[0].toUpperCase();
 
   const userShopItem = db.find(x => x.type === 'shop' && x.user_email === email);
-  const shopBtn = document.getElementById('myShopProfileBtn');
-  if(userShopItem){
-    shopBtn.style.display = 'flex';
-    document.getElementById('myShopProfileName').innerText = userShopItem.title + ' ›';
-  } else {
-    shopBtn.style.display = 'none';
-  }
+    const shopBtn = document.getElementById('myShopProfileBtn');
+  if(shopBtn) shopBtn.style.display = 'none';
 
     const mine = db.filter(x => x.user_email === email && x.type !== 'shop' && x.type !== 'shop_item');
   myAdsBox.innerHTML = mine.length ? mine.map(m => `
@@ -990,14 +985,19 @@ async function openProfile(){
           uAva.innerText = name[0].toUpperCase();
           localStorage.removeItem('ap_user_ava');
         }
-        if(curProfile.account_type === 'master'){
+                if(curProfile.account_type === 'master'){
           const meta = parseMasterMeta(curProfile.middle_name);
           uRoleLine.innerText = '🔧 Мастер' + (meta.spec ? ' • ' + meta.spec : '');
         } else if(curProfile.account_type === 'company'){
-          uRoleLine.innerText = '🏪 Компания / Магазин';
+          uRoleLine.innerText = '🏪 Автомагазин';
+          if(userShopItem && shopBtn){
+            shopBtn.style.display = 'flex';
+            document.getElementById('myShopProfileName').innerText = userShopItem.title || curProfile.company_name || 'Открыть ›';
+          }
         } else {
           uRoleLine.innerText = curProfile.city ? '📍 ' + curProfile.city : 'Частное лицо';
         }
+
       }
     }
   }
