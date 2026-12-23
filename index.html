@@ -1118,7 +1118,9 @@ async function saveProfile(silent = false){
   const uid = getUserIdFromToken();
   const email = localStorage.getItem('sb_user_email');
   if(!uid) return alert('Ошибка сессии, перезайдите в аккаунт');
-  saveProfBtn.disabled = true; saveProfBtn.innerText = 'Сохраняем...';
+  saveProfBtn.disabled = true;
+  saveProfBtn.innerText = 'Сохраняем...';
+
   const compName = setCompName.value.trim();
   const phoneVal = setPhone.value.trim();
   const cityVal = setCity.value.trim();
@@ -1141,8 +1143,7 @@ async function saveProfile(silent = false){
     });
   }
 
-  
-      const payload = {
+  const payload = {
     id: uid,
     account_type: dbAccType,
     company_name: dbCompName,
@@ -1155,33 +1156,32 @@ async function saveProfile(silent = false){
     avatar_url: tempAvaUrl || (curProfile && curProfile.avatar_url) || ''
   };
 
-    
   try {
-        let res = await sbFetch('/rest/v1/profiles?id=eq.' + uid, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+    // Используем upsert (создаст или обновит профиль одним запросом)
+    const res = await sbFetch('/rest/v1/profiles?on_conflict=id', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates,return=representation'
+      },
       body: JSON.stringify(payload)
     });
-    let saved = res.ok ? await res.json() : [];
-    if(!res.ok || !saved.length){
-      res = await sbFetch('/rest/v1/profiles', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
-        body: JSON.stringify(payload)
-      });
-      if(!res.ok){
-        const errText = await res.text();
-        throw new Error('Ошибка базы (' + res.status + '): ' + errText);
-      }
-      saved = await res.json();
+
+    if(!res.ok){
+      const errText = await res.text();
+      throw new Error('Не удалось сохранить профиль (' + res.status + '): ' + errText);
     }
-    curProfile = unpackMasterProfile(saved[0] || payload);
+
+    const saved = await res.json();
+    curProfile = unpackMasterProfile((saved && saved[0]) || payload);
 
     if(accType === 'company' && compName){
-      const cleanPhone = phoneVal.replace(/\D/g, '').replace(/^8/, '7') || '79000000000';
+      const digits = phoneVal.replace(/\D/g, '');
+      const cleanPhone = digits.length === 10 ? '7' + digits : (digits.replace(/^8/, '7') || '79000000000');
       const existingShop = db.find(x => x.type === 'shop' && x.user_email === email);
+
       if(!existingShop){
-        await sbFetch('/rest/v1/listings', {
+        const shopRes = await sbFetch('/rest/v1/listings', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
           body: JSON.stringify({
@@ -1195,6 +1195,10 @@ async function saveProfile(silent = false){
             user_email: email
           })
         });
+        if(!shopRes.ok){
+          const sErr = await shopRes.text();
+          throw new Error('Профиль сохранён, но витрина магазина не создалась: ' + sErr);
+        }
       } else {
         await sbFetch('/rest/v1/listings?id=eq.' + existingShop.id, {
           method: 'PATCH',
@@ -1218,9 +1222,15 @@ async function saveProfile(silent = false){
         openSettings();
       }
     }
-  } catch(e) { alert(e.message); }
-  saveProfBtn.disabled = false; saveProfBtn.innerText = isOnboardingReg ? 'Завершить регистрацию' : 'Сохранить';
+  } catch(e) {
+    alert(e.message || 'Ошибка сети при сохранении. Попробуйте ещё раз.');
+  } finally {
+    // Гарантированно возвращаем кнопку в рабочее состояние при любом исходе
+    saveProfBtn.disabled = false;
+    saveProfBtn.innerText = isOnboardingReg ? 'Завершить регистрацию' : 'Сохранить';
+  }
 }
+
 
 
 async function deleteAd(id){
