@@ -1934,7 +1934,8 @@ loadFromCloud();
     btn.disabled = true; btn.innerText = 'Отправка...';
 
     try {
-      const uid = getUserIdFromToken();
+            const uid = getUserIdFromToken();
+      if(uid === activeBookingMaster.id) throw new Error('Нельзя записаться на ремонт к самому себе');
       const myPhone = (typeof curProfile !== 'undefined' && curProfile && curProfile.phone) ? curProfile.phone : '';
       const payload = 'BOOKING|' + JSON.stringify({
         car, problem, desired, phone: myPhone, status: 'pending', appointed: ''
@@ -1946,11 +1947,15 @@ loadFromCloud();
         body: JSON.stringify({
           sender_id: uid,
           receiver_id: activeBookingMaster.id,
-          text: payload
+          content: payload
         })
       });
 
-      if(!res.ok) throw new Error('Не удалось отправить заявку');
+      if(!res.ok){
+        const errInfo = await res.text();
+        throw new Error('Ошибка базы (' + res.status + '): ' + errInfo);
+      }
+
       document.getElementById('bookMasterMdl').style.display = 'none';
 
       const mPhone = (activeBookingMaster.phone || '').replace(/\D/g, '');
@@ -1984,7 +1989,7 @@ loadFromCloud();
       body: JSON.stringify({
         sender_id: getUserIdFromToken(),
         receiver_id: receiverId,
-        text: statusText
+        content: statusText
       })
     });
     if(res.ok && typeof openChat === 'function') openChat(receiverId);
