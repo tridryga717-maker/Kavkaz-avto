@@ -1881,5 +1881,153 @@ window.addEventListener('touchend', () => {
 
 loadFromCloud();
 </script>
+  <div id="bookMasterMdl" class="modal" onclick="if(event.target===this)this.classList.remove('active')" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:flex-end;justify-content:center;">
+  <div style="background:#fff;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:20px;box-sizing:border-box;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <b id="bmTitle" style="font-size:17px;">Запись к мастеру</b>
+      <button onclick="document.getElementById('bookMasterMdl').style.display='none'" style="border:none;background:#f2f3f5;width:30px;height:30px;border-radius:50%;font-size:16px;">✕</button>
+    </div>
+    <input id="bmCar" placeholder="Марка и модель авто (например: Приора 2012)" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:10px;box-sizing:border-box;font-size:15px;">
+    <textarea id="bmProblem" rows="3" placeholder="Что нужно сделать или какая проблема?" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:10px;box-sizing:border-box;font-size:15px;font-family:inherit;"></textarea>
+    <input id="bmDate" placeholder="Желаемый день (например: Завтра после обеда)" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:14px;box-sizing:border-box;font-size:15px;">
+    <button id="bmSendBtn" onclick="submitMasterBooking()" style="width:100%;padding:14px;background:#007aff;color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:600;">Отправить заявку</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  let activeBookingMaster = null;
+
+  function patchMasterCards(){
+    if(typeof loadedMasters === 'undefined') return;
+    document.querySelectorAll('[onclick*="shareMasterContact"]').forEach((btn, i) => {
+      const card = btn.closest('div[style*="border"]') || btn.parentElement.parentElement;
+      if(!card || card.querySelector('.book-master-btn')) return;
+      const m = loadedMasters[i];
+      if(!m || !m.id) return;
+      const b = document.createElement('button');
+      b.className = 'book-master-btn';
+      b.innerText = '📅 Записаться на ремонт';
+      b.style.cssText = 'width:100%;margin-top:8px;padding:10px;background:#007aff;color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:600;cursor:pointer;';
+      b.onclick = (e) => {
+        e.stopPropagation();
+        if(typeof needAuth === 'function' && needAuth()) return;
+        activeBookingMaster = m;
+        document.getElementById('bmTitle').innerText = 'Запись: ' + (m.first_name || m.short_name || 'Мастер');
+        document.getElementById('bmCar').value = '';
+        document.getElementById('bmProblem').value = '';
+        document.getElementById('bmDate').value = '';
+        document.getElementById('bookMasterMdl').style.display = 'flex';
+      };
+      card.appendChild(b);
+    });
+  }
+
+  window.submitMasterBooking = async function(){
+    if(!activeBookingMaster) return;
+    const car = document.getElementById('bmCar').value.trim();
+    const problem = document.getElementById('bmProblem').value.trim();
+    const desired = document.getElementById('bmDate').value.trim() || 'В ближайшее время';
+    if(!car || !problem) return alert('Укажите марку авто и суть проблемы');
+
+    const btn = document.getElementById('bmSendBtn');
+    btn.disabled = true; btn.innerText = 'Отправка...';
+
+    try {
+      const uid = getUserIdFromToken();
+      const myPhone = (typeof curProfile !== 'undefined' && curProfile && curProfile.phone) ? curProfile.phone : '';
+      const payload = 'BOOKING|' + JSON.stringify({
+        car, problem, desired, phone: myPhone, status: 'pending', appointed: ''
+      });
+
+      const res = await sbFetch('/rest/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify({
+          sender_id: uid,
+          receiver_id: activeBookingMaster.id,
+          text: payload
+        })
+      });
+
+      if(!res.ok) throw new Error('Не удалось отправить заявку');
+      document.getElementById('bookMasterMdl').style.display = 'none';
+
+      const mPhone = (activeBookingMaster.phone || '').replace(/\D/g, '');
+      const cleanMPhone = mPhone.length === 10 ? '7' + mPhone : mPhone.replace(/^8/, '7');
+      if(cleanMPhone && confirm('Заявка отправлена мастеру на сайте! Продублировать её сразу в WhatsApp мастера?')){
+        const waText = encodeURIComponent(`Здравствуйте! Оставил заявку на ремонт через Кавказ-Авто:\nАвто: ${car}\nПроблема: ${problem}\nЖелаемый день: ${desired}`);
+        window.open(`https://wa.me{cleanMPhone}?text=${waText}`, '_blank');
+      } else {
+        alert('Заявка успешно отправлена! Статус можно смотреть в разделе Сообщения.');
+      }
+    } catch(e) {
+      alert(e.message || 'Ошибка при отправке заявки');
+    } finally {
+      btn.disabled = false; btn.innerText = 'Отправить заявку';
+    }
+  };
+
+  window.respondToBooking = async function(msgId, receiverId, car, problem, accept){
+    let appointed = '';
+    if(accept){
+      appointed = prompt('Напишите дату и время приёма (например: Завтра в 11:00):');
+      if(!appointed || !appointed.trim()) return;
+    }
+    const statusText = accept
+      ? `✅ Заявка ПРИНЯТА (${car}: ${problem}). Жду вас: ${appointed.trim()}`
+      : `❌ Заявка ОТКЛОНЕНА (${car}: ${problem}). К сожалению, сейчас не смогу принять.`;
+
+    const res = await sbFetch('/rest/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({
+        sender_id: getUserIdFromToken(),
+        receiver_id: receiverId,
+        text: statusText
+      })
+    });
+    if(res.ok && typeof openChat === 'function') openChat(receiverId);
+  };
+
+  function beautifyBookingMessages(){
+    const myId = typeof getUserIdFromToken === 'function' ? getUserIdFromToken() : null;
+    document.querySelectorAll('#chatMsgs div, #chatBox div').forEach(el => {
+      if(el.children.length > 0) return;
+      const txt = el.textContent || '';
+      if(!txt.startsWith('BOOKING|')) return;
+      try {
+        const data = JSON.parse(txt.slice(8));
+        el.innerHTML = `
+          <div style="background:#f0f7ff;border:1px solid #cce3ff;border-radius:12px;padding:10px;color:#111;text-align:left;">
+            <div style="font-weight:700;color:#0066cc;margin-bottom:4px;">🔧 Заявка на ремонт</div>
+            <div><b>Авто:</b> ${data.car}</div>
+            <div><b>Работа:</b> ${data.problem}</div>
+            <div><b>Когда:</b> ${data.desired}</div>
+            ${data.phone ? `<div><b>Тел:</b> ${data.phone}</div>` : ''}
+          </div>
+        `;
+        const parentRow = el.parentElement;
+        if(parentRow && myId && !parentRow.dataset.bActions){
+          parentRow.dataset.bActions = '1';
+          const bar = document.createElement('div');
+          bar.style.cssText = 'display:flex;gap:6px;margin-top:6px;';
+          bar.innerHTML = `
+            <button onclick="respondToBooking(null, window.curChatPeer, '${data.car.replace(/'/g,"")}', '${data.problem.replace(/'/g,"")}', true)" style="flex:1;padding:7px;background:#28a745;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;">✅ Принять и назначить дату</button>
+            <button onclick="respondToBooking(null, window.curChatPeer, '${data.car.replace(/'/g,"")}', '${data.problem.replace(/'/g,"")}', false)" style="padding:7px 10px;background:#dc3545;color:#fff;border:none;border-radius:8px;font-size:12px;">✕</button>
+          `;
+          el.appendChild(bar);
+        }
+      } catch(e){}
+    });
+  }
+
+  setInterval(() => {
+    patchMasterCards();
+    beautifyBookingMessages();
+  }, 600);
+})();
+</script>
+
 </body>
 </html>
