@@ -2448,16 +2448,7 @@ loadFromCloud();
     if(html) localStorage.setItem('cache_master_stories', html);
   };
 
-  let storyAutoTimer = null;
-  let curStoryList = new Array();
-  let curStoryIndex = 0;
-  let curStoryMaster = null;
-
-  function showStorySlide(idx){
-    const mdl = document.getElementById('storyViewMdl');
-    if(!mdl || !curStoryMaster) return;
-    if(idx >= curStoryList.length){
-        let storyAutoTimer = null;
+          let storyAutoTimer = null;
   let curStoryList = new Array();
   let curStoryIndex = 0;
   let curStoryMaster = null;
