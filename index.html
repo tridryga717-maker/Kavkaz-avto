@@ -2548,6 +2548,7 @@ loadFromCloud();
   const cachedStoriesHtml = localStorage.getItem('cache_master_stories');
   const rowInit = document.getElementById('masterStoriesRow');
   if(rowInit && cachedStoriesHtml) rowInit.innerHTML = cachedStoriesHtml;
+  window.onerror = function(msg, url, line){ alert('Ошибка в коде (строка ' + line + '): ' + msg); };
 
   loadMasterStories();
 })();
