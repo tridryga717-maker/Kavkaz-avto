@@ -640,10 +640,12 @@ function needAuth(){
   return false;
 }
 async function sbFetch(path, opts = {}){
-  let token = localStorage.getItem('sb_access_token');
-  const headers = { 'apikey': SB_KEY, ...(opts.headers || {}) };
+  let token = (localStorage.getItem('sb_access_token') || '').trim();
+  const cleanUrl = SB_URL.replace(/\s+/g, '');
+  const headers = { 'apikey': SB_KEY.trim(), ...(opts.headers || {}) };
   if(token) headers['Authorization'] = 'Bearer ' + token;
-  let res = await fetch(SB_URL + path, { ...opts, headers });
+  let res = await fetch(cleanUrl + path, { ...opts, headers });
+
   if(res.status === 401 && localStorage.getItem('sb_refresh_token')){
     const rRes = await fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
       method: 'POST',
