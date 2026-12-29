@@ -2478,17 +2478,22 @@ loadFromCloud();
       txtBox.innerHTML = (slide.img ? `<img src="${esc(slide.img)}" style="width:100%;max-height:280px;object-fit:cover;border-radius:14px;margin-bottom:12px;pointer-events:none;">` : '') + esc(slide.text || '');
     }
 
-    const topBarsWrap = mdl.querySelector('div > div');
-    if(topBarsWrap){
-      topBarsWrap.style.cssText = 'display:flex;gap:4px;margin-bottom:14px;background:none;height:3px;';
-      topBarsWrap.innerHTML = curStoryList.map((_, i) => `<div style="flex:1;height:3px;background:rgba(255,255,255,0.28);border-radius:3px;overflow:hidden;"><div class="st-seg-fill" style="height:100%;background:#fff;width:${i < idx ? '100%' : '0%'};"></div></div>`).join('');
-      const activeFill = topBarsWrap.querySelectorAll('.st-seg-fill').item(idx);
-      if(activeFill){
-        void activeFill.offsetWidth;
-        activeFill.style.transition = 'width 5s linear';
-        activeFill.style.width = '100%';
-      }
+        let topBarsWrap = mdl.querySelector('.sv-bars-wrap');
+    if(!topBarsWrap){
+      topBarsWrap = document.createElement('div');
+      topBarsWrap.className = 'sv-bars-wrap';
+      const host = mdl.firstElementChild || mdl;
+      host.insertBefore(topBarsWrap, host.firstChild);
     }
+    topBarsWrap.style.cssText = 'display:flex;gap:4px;margin-bottom:14px;background:none;height:3px;';
+    topBarsWrap.innerHTML = curStoryList.map((_, i) => `<div style="flex:1;height:3px;background:rgba(255,255,255,0.28);border-radius:3px;overflow:hidden;"><div class="st-seg-fill" style="height:100%;background:#fff;width:${i < idx ? '100%' : '0%'};"></div></div>`).join('');
+    const activeFill = topBarsWrap.querySelectorAll('.st-seg-fill').item(idx);
+    if(activeFill){
+      void activeFill.offsetWidth;
+      activeFill.style.transition = 'width 5s linear';
+      activeFill.style.width = '100%';
+    }
+
 
     if(storyAutoTimer) clearTimeout(storyAutoTimer);
     storyAutoTimer = setTimeout(() => showStorySlide(idx + 1), 5000);
