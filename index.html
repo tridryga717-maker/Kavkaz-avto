@@ -521,8 +521,7 @@ body.dark .set-card{background:#1c1c1e}
       <input class="inp" id="setCompName" placeholder="Введите название компании">
     </div>
     <div id="masterSpecWrap" style="display:none">
-            <div class="flbl">Статус в ленте на 24 часа (как в Instagram)</div>
-      <input class="inp" id="setMasterStatus" maxlength="120" placeholder="Например: Свободен сегодня на диагностику! Заезжайте">
+            
 
       <div class="flbl">Специализация мастера</div>
       <input class="inp" id="setMasterSpec" placeholder="Например: Автоэлектрик, Моторист, Ходовик">
@@ -2017,13 +2016,12 @@ loadFromCloud();
     try {
       const res = await sbFetch('/rest/v1/profiles?on_conflict=id', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=representation' },
+        headers: { 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal' },
         body: JSON.stringify(payload)
       });
       if(!res.ok) throw new Error('Не удалось сохранить профиль (' + res.status + ')');
 
-      const saved = await res.json();
-      curProfile = unpackMasterProfile((saved && saved[0]) || payload);
+      curProfile = unpackMasterProfile(payload);
 
       if(accType === 'company' && compName){
         const digits = phoneVal.replace(/\D/g, '');
