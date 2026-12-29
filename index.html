@@ -218,7 +218,10 @@ body.dark .set-card{background:#1c1c1e}
   </div>
   <div class="str" style="flex:0 0 88px" onclick="openRegionMasters('chechnya')"><div class="sring" style="background:linear-gradient(135deg,#059669,#10b981)"><div class="sin">👨‍🔧</div></div>Мастера Чеченской Республики</div>
   <div class="str" style="flex:0 0 88px" onclick="openRegionMasters('ingushetia')"><div class="sring" style="background:linear-gradient(135deg,#2563eb,#38bdf8)"><div class="sin">🛠️</div></div>Мастера Ингушетии</div>
+  <div id="masterStoriesRow" style="display:contents"></div>
 </div>
+
+  
 
 <div class="h2">Акции и СТО</div>
 <div class="row">
@@ -518,6 +521,9 @@ body.dark .set-card{background:#1c1c1e}
       <input class="inp" id="setCompName" placeholder="Введите название компании">
     </div>
     <div id="masterSpecWrap" style="display:none">
+            <div class="flbl">Статус в ленте на 24 часа (как в Instagram)</div>
+      <input class="inp" id="setMasterStatus" maxlength="120" placeholder="Например: Свободен сегодня на диагностику! Заезжайте">
+
       <div class="flbl">Специализация мастера</div>
       <input class="inp" id="setMasterSpec" placeholder="Например: Автоэлектрик, Моторист, Ходовик">
       <div class="flbl">Какие марки авто чините</div>
@@ -1881,47 +1887,259 @@ window.addEventListener('touchend', () => {
 
 loadFromCloud();
 </script>
-  <div id="bookMasterMdl" class="modal" onclick="if(event.target===this)this.classList.remove('active')" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:flex-end;justify-content:center;">
-  <div style="background:#fff;width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:20px;box-sizing:border-box;">
+   <div id="bookMasterMdl" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:flex-end;justify-content:center;">
+  <div style="background:var(--bg);color:var(--txt);width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:20px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
       <b id="bmTitle" style="font-size:17px;">Запись к мастеру</b>
-      <button onclick="document.getElementById('bookMasterMdl').style.display='none'" style="border:none;background:#f2f3f5;width:30px;height:30px;border-radius:50%;font-size:16px;">✕</button>
+      <button onclick="document.getElementById('bookMasterMdl').style.display='none'" style="border:none;background:var(--fill);color:var(--txt);width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;">✕</button>
     </div>
-    <input id="bmCar" placeholder="Марка и модель авто (например: Приора 2012)" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:10px;box-sizing:border-box;font-size:15px;">
-    <textarea id="bmProblem" rows="3" placeholder="Что нужно сделать или какая проблема?" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:10px;box-sizing:border-box;font-size:15px;font-family:inherit;"></textarea>
-    <input id="bmDate" placeholder="Желаемый день (например: Завтра после обеда)" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin-bottom:14px;box-sizing:border-box;font-size:15px;">
-    <button id="bmSendBtn" onclick="submitMasterBooking()" style="width:100%;padding:14px;background:#007aff;color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:600;">Отправить заявку</button>
+    <input id="bmCar" class="inp" placeholder="Марка и модель авто (например: Приора 2012)">
+    <textarea id="bmProblem" class="inp" rows="3" placeholder="Что нужно сделать или какая проблема?" style="font-family:inherit;resize:none;"></textarea>
+    <input id="bmDate" class="inp" placeholder="Желаемый день (например: Завтра после обеда)">
+    <button id="bmSendBtn" class="sbtn" onclick="submitMasterBooking()">Отправить заявку</button>
+  </div>
+</div>
+
+<div id="storyViewMdl" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;flex-direction:column;justify-content:space-between;padding:calc(20px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;color:#fff;">
+  <div>
+    <div style="height:3px;background:rgba(255,255,255,0.25);border-radius:3px;margin-bottom:14px;overflow:hidden;">
+      <div style="width:100%;height:100%;background:#fff;"></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div id="svAva" style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#059669,#10b981);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;overflow:hidden;">М</div>
+        <div>
+          <div id="svName" style="font-weight:700;font-size:15px;">Мастер</div>
+          <div id="svMeta" style="font-size:12px;opacity:0.75;">Город • Сегодня</div>
+        </div>
+      </div>
+      <button onclick="document.getElementById('storyViewMdl').style.display='none'" style="border:none;background:rgba(255,255,255,0.18);color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;">✕</button>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid rgba(255,255,255,0.14);border-radius:24px;padding:28px 22px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,0.4);">
+    <div id="svSpec" style="display:inline-block;background:rgba(16,185,129,0.2);color:#34d399;font-size:12px;font-weight:700;padding:4px 10px;border-radius:10px;margin-bottom:14px;">🔧 Автомастер</div>
+    <div id="svText" style="font-size:21px;font-weight:700;line-height:1.35;word-break:break-word;">Статус мастера</div>
+  </div>
+
+  <div style="display:flex;gap:10px;">
+    <button id="svBookBtn" style="flex:1;padding:14px;border:none;border-radius:14px;background:#3b82f6;color:#fff;font-size:15px;font-weight:700;cursor:pointer;">📅 Записаться</button>
+    <a id="svWaBtn" href="#" target="_blank" style="flex:1;padding:14px;border-radius:14px;background:#22c55e;color:#fff;font-size:15px;font-weight:700;text-align:center;text-decoration:none;">💬 WhatsApp</a>
   </div>
 </div>
 
 <script>
 (function(){
   let activeBookingMaster = null;
+  let allMastersCache = [];
 
-  function patchMasterCards(){
+  const origUnpack = window.unpackMasterProfile;
+  window.unpackMasterProfile = function(p){
+    if(!p) return p;
+    if(p.company_name && p.company_name.startsWith('MASTER|')){
+      try {
+        const m = JSON.parse(p.company_name.slice(7));
+        return {
+          ...p,
+          account_type: 'master',
+          company_name: '',
+          master_spec: m.spec || '',
+          master_cars: m.cars || '',
+          master_callout: !!m.callout,
+          master_247: !!m.h247,
+          master_email: m.email || '',
+          status_text: m.status_text || '',
+          status_time: m.status_time || 0
+        };
+      } catch(e){}
+    }
+    return origUnpack ? origUnpack(p) : p;
+  };
+
+  const origOpenPD = window.openPersonalData;
+  window.openPersonalData = function(fromOnboarding){
+    origOpenPD(fromOnboarding);
+    const stInp = document.getElementById('setMasterStatus');
+    if(stInp && curProfile){
+      const isFresh = curProfile.status_time && (Date.now() - curProfile.status_time < 86400000);
+      stInp.value = isFresh ? (curProfile.status_text || '') : '';
+    }
+  };
+
+  window.saveProfile = async function(silent = false){
+    const uid = getUserIdFromToken();
+    const email = localStorage.getItem('sb_user_email');
+    if(!uid) return alert('Ошибка сессии, перезайдите в аккаунт');
+    saveProfBtn.disabled = true;
+    saveProfBtn.innerText = 'Сохраняем...';
+
+    const compName = setCompName.value.trim();
+    const phoneVal = setPhone.value.trim();
+    const cityVal = setCity.value.trim();
+
+    if(accType === 'company' && !compName){
+      saveProfBtn.disabled = false;
+      saveProfBtn.innerText = isOnboardingReg ? 'Завершить регистрацию' : 'Сохранить';
+      return alert('Укажите название вашего автомагазина');
+    }
+
+    let dbAccType = accType;
+    let dbCompName = compName;
+    if(accType === 'master'){
+      dbAccType = 'private';
+      const stText = (document.getElementById('setMasterStatus')?.value || '').trim();
+      const prevTime = (curProfile && curProfile.status_text === stText) ? (curProfile.status_time || Date.now()) : Date.now();
+      dbCompName = 'MASTER|' + JSON.stringify({
+        spec: setMasterSpec.value.trim(),
+        cars: setMasterCars.value.trim(),
+        callout: setMasterCallout.checked,
+        h247: setMaster247.checked,
+        email: email || '',
+        status_text: stText,
+        status_time: stText ? prevTime : 0
+      });
+    }
+
+    const payload = {
+      id: uid,
+      account_type: dbAccType,
+      company_name: dbCompName,
+      first_name: setFirstName.value.trim(),
+      last_name: setLastName.value.trim(),
+      middle_name: setMidName.value.trim(),
+      short_name: setShort.value.trim(),
+      phone: phoneVal,
+      city: cityVal,
+      avatar_url: tempAvaUrl || (curProfile && curProfile.avatar_url) || ''
+    };
+
+    try {
+      const res = await sbFetch('/rest/v1/profiles?on_conflict=id', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=representation' },
+        body: JSON.stringify(payload)
+      });
+      if(!res.ok) throw new Error('Не удалось сохранить профиль (' + res.status + ')');
+
+      const saved = await res.json();
+      curProfile = unpackMasterProfile((saved && saved[0]) || payload);
+
+      if(accType === 'company' && compName){
+        const digits = phoneVal.replace(/\D/g, '');
+        const cleanPhone = digits.length === 10 ? '7' + digits : (digits.replace(/^8/, '7') || '79000000000');
+        const existingShop = db.find(x => x.type === 'shop' && x.user_email === email);
+        if(!existingShop){
+          await sbFetch('/rest/v1/listings', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+            body: JSON.stringify({
+              type: 'shop', title: compName, spec: 'Магазин автозапчастей',
+              price: 0, shop_city: cityVal || 'Серноводск', phone: cleanPhone,
+              media_url: payload.avatar_url || null, user_email: email
+            })
+          });
+        }
+        await loadFromCloud();
+      }
+
+      loadMasterStories();
+      haptic(20);
+      if(!silent){
+        if(isOnboardingReg){ isOnboardingReg = false; openProfile(); }
+        else openSettings();
+      }
+    } catch(e) {
+      alert(e.message || 'Ошибка при сохранении.');
+    } finally {
+      saveProfBtn.disabled = false;
+      saveProfBtn.innerText = isOnboardingReg ? 'Завершить регистрацию' : 'Сохранить';
+    }
+  };
+
+  window.loadMasterStories = async function(){
+    const row = document.getElementById('masterStoriesRow');
+    if(!row) return;
+    try {
+      const res = await fetch(SB_URL + '/rest/v1/profiles?select=*', { headers: { 'apikey': SB_KEY } });
+      if(!res.ok) return;
+      const list = await res.json();
+      allMastersCache = list.map(unpackMasterProfile).filter(x => x.account_type === 'master');
+      const now = Date.now();
+      const activeStories = allMastersCache.filter(m => m.status_text && m.status_time && (now - m.status_time < 86400000));
+
+      row.innerHTML = activeStories.map(m => {
+        const name = m.short_name || m.first_name || 'Мастер';
+        const ava = renderAvaHTML(m, name);
+        return `
+          <div class="str" style="flex:0 0 82px" onclick="openMasterStory('${esc(m.id)}')">
+            <div class="sring" style="background:linear-gradient(135deg,#f59e0b,#ef4444,#8b5cf6)">
+              <div class="sin" style="overflow:hidden;padding:0">${ava}</div>
+            </div>
+            <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(name)}</div>
+          </div>`;
+      }).join('');
+    } catch(e){}
+  };
+
+  window.openMasterStory = function(masterId){
+    const m = allMastersCache.find(x => String(x.id) === String(masterId));
+    if(!m) return;
+    haptic(10);
+    const name = m.short_name || [m.first_name, m.last_name].filter(Boolean).join(' ') || 'Автомастер';
+    const hrsAgo = Math.max(1, Math.floor((Date.now() - m.status_time) / 3600000));
+    document.getElementById('svAva').innerHTML = renderAvaHTML(m, name);
+    document.getElementById('svName').innerText = name;
+    document.getElementById('svMeta').innerText = `${m.city || 'Кавказ'} • ${hrsAgo} ч. назад`;
+    document.getElementById('svSpec').innerText = '🔧 ' + (m.master_spec || 'Автомастер / СТО');
+    document.getElementById('svText').innerText = m.status_text;
+
+    const waPhone = cleanWaPhone(m.phone);
+    document.getElementById('svWaBtn').href = `https://wa.me{waPhone}?text=${encodeURIComponent('Здравствуйте! Увидел ваш статус в АвтоПоиск Кавказ: «' + m.status_text + '»')}`;
+    document.getElementById('svBookBtn').onclick = () => {
+      document.getElementById('storyViewMdl').style.display = 'none';
+      openMasterBookingModal(m);
+    };
+    document.getElementById('storyViewMdl').style.display = 'flex';
+  };
+
+  window.openMasterBookingModal = function(masterObj){
+    if(needAuth()) return;
+    const me = localStorage.getItem('sb_user_email');
+    if(masterObj.master_email && masterObj.master_email === me){
+      return alert('Нельзя записаться на ремонт к самому себе');
+    }
+    activeBookingMaster = masterObj;
+    const name = masterObj.short_name || masterObj.first_name || 'Мастер';
+    document.getElementById('bmTitle').innerText = 'Запись: ' + name;
+    document.getElementById('bmCar').value = '';
+    document.getElementById('bmProblem').value = '';
+    document.getElementById('bmDate').value = '';
+    document.getElementById('bookMasterMdl').style.display = 'flex';
+  };
+
+  function injectBookingButtons(){
     if(typeof loadedMasters === 'undefined') return;
-    document.querySelectorAll('[onclick*="shareMasterContact"]').forEach((btn, i) => {
-      const card = btn.closest('div[style*="border"]') || btn.parentElement.parentElement;
-      if(!card || card.querySelector('.book-master-btn')) return;
-      const m = loadedMasters[i];
-      if(!m || !m.id) return;
+    document.querySelectorAll('#mastersChechnyaBody .btns').forEach((btnBar, idx) => {
+      if(btnBar.parentElement.querySelector('.book-master-btn')) return;
+      const m = loadedMasters[idx];
+      if(!m) return;
       const b = document.createElement('button');
       b.className = 'book-master-btn';
       b.innerText = '📅 Записаться на ремонт';
-      b.style.cssText = 'width:100%;margin-top:8px;padding:10px;background:#007aff;color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:600;cursor:pointer;';
+      b.style.cssText = 'width:100%;margin-top:8px;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:600;cursor:pointer;';
       b.onclick = (e) => {
         e.stopPropagation();
-        if(typeof needAuth === 'function' && needAuth()) return;
-        activeBookingMaster = m;
-        document.getElementById('bmTitle').innerText = 'Запись: ' + (m.first_name || m.short_name || 'Мастер');
-        document.getElementById('bmCar').value = '';
-        document.getElementById('bmProblem').value = '';
-        document.getElementById('bmDate').value = '';
-        document.getElementById('bookMasterMdl').style.display = 'flex';
+        openMasterBookingModal(m);
       };
-      card.appendChild(b);
+      btnBar.parentElement.appendChild(b);
     });
   }
+
+  const origRenderMasters = window.renderChechnyaMasters;
+  window.renderChechnyaMasters = function(){
+    origRenderMasters();
+    injectBookingButtons();
+  };
 
   window.submitMasterBooking = async function(){
     if(!activeBookingMaster) return;
@@ -1934,37 +2152,48 @@ loadFromCloud();
     btn.disabled = true; btn.innerText = 'Отправка...';
 
     try {
-            const uid = getUserIdFromToken();
-      if(uid === activeBookingMaster.id) throw new Error('Нельзя записаться на ремонт к самому себе');
-      const myPhone = (typeof curProfile !== 'undefined' && curProfile && curProfile.phone) ? curProfile.phone : '';
+      const me = localStorage.getItem('sb_user_email');
+      const myPhone = (curProfile && curProfile.phone) ? curProfile.phone : '';
+      let targetEmail = activeBookingMaster.master_email;
+
+      if(!targetEmail && activeBookingMaster.phone){
+        const cleanM = cleanWaPhone(activeBookingMaster.phone);
+        const foundAd = db.find(x => cleanWaPhone(x.phone) === cleanM && x.user_email);
+        if(foundAd) targetEmail = foundAd.user_email;
+      }
+
       const payload = 'BOOKING|' + JSON.stringify({
-        car, problem, desired, phone: myPhone, status: 'pending', appointed: ''
+        car, problem, desired, phone: myPhone
       });
 
-      const res = await sbFetch('/rest/v1/messages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-        body: JSON.stringify({
-          sender_id: uid,
-          receiver_id: activeBookingMaster.id,
-          content: payload
-        })
-      });
-
-      if(!res.ok){
-        const errInfo = await res.text();
-        throw new Error('Ошибка базы (' + res.status + '): ' + errInfo);
+      if(targetEmail){
+        const res = await sbFetch('/rest/v1/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify({
+            listing_id: 0,
+            listing_title: 'Запись на ремонт: ' + car,
+            sender_email: me,
+            receiver_email: targetEmail,
+            text: payload
+          })
+        });
+        if(!res.ok) throw new Error('Ошибка отправки в чат (' + res.status + ')');
       }
 
       document.getElementById('bookMasterMdl').style.display = 'none';
+      haptic(20);
 
-      const mPhone = (activeBookingMaster.phone || '').replace(/\D/g, '');
-      const cleanMPhone = mPhone.length === 10 ? '7' + mPhone : mPhone.replace(/^8/, '7');
-      if(cleanMPhone && confirm('Заявка отправлена мастеру на сайте! Продублировать её сразу в WhatsApp мастера?')){
-        const waText = encodeURIComponent(`Здравствуйте! Оставил заявку на ремонт через Кавказ-Авто:\nАвто: ${car}\nПроблема: ${problem}\nЖелаемый день: ${desired}`);
+      const cleanMPhone = cleanWaPhone(activeBookingMaster.phone);
+      if(!targetEmail && cleanMPhone){
+        alert('Этот мастер ещё не обновил профиль для внутреннего чата. Сейчас откроем WhatsApp для отправки заявки напрямую.');
+        const waText = encodeURIComponent(`Здравствуйте! Заявка на ремонт с АвтоПоиск Кавказ:\nАвто: ${car}\nПроблема: ${problem}\nЖелаемый день: ${desired}`);
+        window.open(`https://wa.me{cleanMPhone}?text=${waText}`, '_blank');
+      } else if(cleanMPhone && confirm('Заявка отправлена мастеру в чат приложения! Продублировать её сразу в WhatsApp мастера?')){
+        const waText = encodeURIComponent(`Здравствуйте! Оставил заявку на ремонт в АвтоПоиск Кавказ:\nАвто: ${car}\nПроблема: ${problem}\nЖелаемый день: ${desired}`);
         window.open(`https://wa.me{cleanMPhone}?text=${waText}`, '_blank');
       } else {
-        alert('Заявка успешно отправлена! Статус можно смотреть в разделе Сообщения.');
+        alert('Заявка успешно отправлена! Ответ мастера появится в разделе «Общение».');
       }
     } catch(e) {
       alert(e.message || 'Ошибка при отправке заявки');
@@ -1973,7 +2202,8 @@ loadFromCloud();
     }
   };
 
-  window.respondToBooking = async function(msgId, receiverId, car, problem, accept){
+  window.respondToBooking = async function(car, problem, accept){
+    if(!curChat) return;
     let appointed = '';
     if(accept){
       appointed = prompt('Напишите дату и время приёма (например: Завтра в 11:00):');
@@ -1987,52 +2217,40 @@ loadFromCloud();
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
       body: JSON.stringify({
-        sender_id: getUserIdFromToken(),
-        receiver_id: receiverId,
-        content: statusText
+        listing_id: curChat.listingId || 0,
+        listing_title: curChat.title || 'Запись на ремонт',
+        sender_email: localStorage.getItem('sb_user_email'),
+        receiver_email: curChat.otherEmail,
+        text: statusText
       })
     });
-    if(res.ok && typeof openChat === 'function') openChat(receiverId);
+    if(res.ok) loadRoomMsgs();
   };
 
-  function beautifyBookingMessages(){
-    const myId = typeof getUserIdFromToken === 'function' ? getUserIdFromToken() : null;
-    document.querySelectorAll('#chatMsgs div, #chatBox div').forEach(el => {
-      if(el.children.length > 0) return;
-      const txt = el.textContent || '';
-      if(!txt.startsWith('BOOKING|')) return;
+  const origLoadRoomMsgs = window.loadRoomMsgs;
+  window.loadRoomMsgs = async function(){
+    await origLoadRoomMsgs();
+    const box = document.getElementById('roomMsgs');
+    if(!box) return;
+    box.querySelectorAll('.bub').forEach(el => {
+      if(el.dataset.formatted) return;
+      const rawText = el.childNodes[0] ? el.childNodes[0].textContent.trim() : '';
+      if(!rawText.startsWith('BOOKING|')) return;
+      el.dataset.formatted = '1';
       try {
-        const data = JSON.parse(txt.slice(8));
-        el.innerHTML = `
-          <div style="background:#f0f7ff;border:1px solid #cce3ff;border-radius:12px;padding:10px;color:#111;text-align:left;">
-            <div style="font-weight:700;color:#0066cc;margin-bottom:4px;">🔧 Заявка на ремонт</div>
-            <div><b>Авто:</b> ${data.car}</div>
-            <div><b>Работа:</b> ${data.problem}</div>
-            <div><b>Когда:</b> ${data.desired}</div>
-            ${data.phone ? `<div><b>Тел:</b> ${data.phone}</div>` : ''}
-          </div>
-        `;
-        const parentRow = el.parentElement;
-        if(parentRow && myId && !parentRow.dataset.bActions){
-          parentRow.dataset.bActions = '1';
-          const bar = document.createElement('div');
-          bar.style.cssText = 'display:flex;gap:6px;margin-top:6px;';
-          bar.innerHTML = `
-            <button onclick="respondToBooking(null, window.curChatPeer, '${data.car.replace(/'/g,"")}', '${data.problem.replace(/'/g,"")}', true)" style="flex:1;padding:7px;background:#28a745;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;">✅ Принять и назначить дату</button>
-            <button onclick="respondToBooking(null, window.curChatPeer, '${data.car.replace(/'/g,"")}', '${data.problem.replace(/'/g,"")}', false)" style="padding:7px 10px;background:#dc3545;color:#fff;border:none;border-radius:8px;font-size:12px;">✕</button>
-          `;
-          el.appendChild(bar);
-        }
+        const data = JSON.parse(rawText.slice(8));
+        const timeEl = el.querySelector('.bub-t');
+        const timeHtml = timeEl ? timeEl.outerHTML : '';
+        const isIncoming = el.classList.contains('them');
+        const safeCar = esc(data.car).replace(/'/g, '');
+        const safeProb = esc(data.problem).replace(/'/g, '');
+        el.innerHTML = `<div style="font-weight:700;margin-bottom:4px;">🔧 Заявка на ремонт</div><div><b>Авто:</b> ${esc(data.car)}</div><div><b>Работа:</b> ${esc(data.problem)}</div><div><b>Когда:</b> ${esc(data.desired)}</div>${data.phone ? `<div><b>Тел:</b> ${esc(data.phone)}</div>` : ''}${isIncoming ? `<div style="display:flex;gap:6px;margin-top:8px;"><button onclick="respondToBooking('${safeCar}','${safeProb}',true)" style="flex:1;padding:7px;background:#22c55e;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">✅ Принять</button><button onclick="respondToBooking('${safeCar}','${safeProb}',false)" style="padding:7px 10px;background:#ef4444;color:#fff;border:none;border-radius:8px;font-size:12px;cursor:pointer;">✕</button></div>` : ''}${timeHtml}`;
       } catch(e){}
     });
-  }
+  };
 
-  setInterval(() => {
-    patchMasterCards();
-    beautifyBookingMessages();
-  }, 600);
+  loadMasterStories();
 })();
 </script>
-
 </body>
 </html>
