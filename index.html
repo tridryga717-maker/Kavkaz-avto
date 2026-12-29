@@ -2370,6 +2370,7 @@ loadFromCloud();
     }
   };
 
+    let storyAutoTimer = null;
   const origOpenStory = window.openMasterStory;
   window.openMasterStory = function(masterId){
     origOpenStory(masterId);
@@ -2378,6 +2379,23 @@ loadFromCloud();
     if(m && txtBox){
       txtBox.innerHTML = (m.status_img ? `<img src="${esc(m.status_img)}" style="width:100%;max-height:280px;object-fit:cover;border-radius:14px;margin-bottom:12px;">` : '') + esc(m.status_text || '');
     }
+
+    const waBtn = document.getElementById('svWaBtn');
+    if(waBtn && waBtn.parentElement) waBtn.parentElement.style.display = 'none';
+
+    const mdl = document.getElementById('storyViewMdl');
+    const bar = mdl ? mdl.querySelector('div > div > div') : null;
+    if(storyAutoTimer) clearTimeout(storyAutoTimer);
+    if(bar){
+      bar.style.transition = 'none';
+      bar.style.width = '0%';
+      void bar.offsetWidth;
+      bar.style.transition = 'width 5s linear';
+      bar.style.width = '100%';
+    }
+    storyAutoTimer = setTimeout(() => {
+      if(mdl) mdl.style.display = 'none';
+    }, 5000);
   };
 
   loadMasterStories();
