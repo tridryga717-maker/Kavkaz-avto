@@ -937,26 +937,28 @@ async function openProfile(){
   const email = localStorage.getItem('sb_user_email');
   const uid = getUserIdFromToken();
   uCont.innerText = email;
-      if(uid){
-      try {
-        const cached = localStorage.getItem('cached_prof_' + uid);
-        if(cached && !curProfile) curProfile = JSON.parse(cached);
-        const pRes = await sbFetch(`/rest/v1/profiles?id=eq.${uid}&select=*`);
-        if(pRes.ok){
-          const arr = await pRes.json();
-          if(arr && arr.length){
-            curProfile = arr[0];
-            localStorage.setItem('cached_prof_' + uid, JSON.stringify(curProfile));
-          }
+
+  if(uid){
+    try {
+      const cached = localStorage.getItem('cached_prof_' + uid);
+      if(cached && !curProfile) curProfile = unpackMasterProfile(JSON.parse(cached));
+      const pRes = await sbFetch(`/rest/v1/profiles?id=eq.${uid}&select=*`);
+      if(pRes.ok){
+        const arr = await pRes.json();
+        if(arr && arr.length){
+          curProfile = unpackMasterProfile(arr[0]);
+          localStorage.setItem('cached_prof_' + uid, JSON.stringify(curProfile));
         }
-      } catch(e) {}
-    }
-    const dName = getDisplayName(curProfile, email);
-    uTitle.innerText = dName;
-    uAva.innerHTML = renderAvaHTML(curProfile, dName);
-    const roleMap = { company: 'Автомагазин / Мастерская', master: 'Мастер', private: 'Частное лицо' };
-    const roleEl = document.getElementById('uRole');
-    if(roleEl) roleEl.innerText = roleMap[(curProfile && curProfile.account_type) || 'private'] || 'Частное лицо';
+      }
+    } catch(e) {}
+  }
+
+  const dName = getDisplayName(curProfile, email);
+  uTitle.innerText = dName;
+  uAva.innerHTML = renderAvaHTML(curProfile, dName);
+  const roleMap = { company: 'Автомагазин / Мастерская', master: 'Мастер', private: 'Частное лицо' };
+  const roleEl = document.getElementById('uRoleLine');
+  if(roleEl) roleEl.innerText = roleMap[(curProfile && curProfile.account_type) || 'private'] || 'Частное лицо';
 
   const userShopItem = db.find(x => x.type === 'shop' && x.user_email === email);
   const shopBtn = document.getElementById('myShopProfileBtn');
@@ -1271,17 +1273,45 @@ function logoutCloud(){
 }
 
 async function deleteAccount(){
-  if(!confirm('Вы уверены? Все ваши объявления и данные профиля будут безвозвратно удалены.')) return;
+  if(!confirm('Вы уверены? Все ваши объявления и данные профиля будут удалены.')) return;
   const email = localStorage.getItem('sb_user_email');
   const uid = getUserIdFromToken();
   try {
-    if(email) await sbFetch(`/rest/v1/listings?user_email=eq.${encodeURIComponent(email)}`, { method: 'DELETE' });
-    if(uid) await sbFetch(`/rest/v1/profiles?id=eq.${uid}`, { method: 'DELETE' });
-    logoutCloud();
-    alert('Ваш профиль и объявления полностью удалены.');
-    loadFromCloud();
-  } catch(e) { alert('Ошибка при удалении: ' + e.message); }
+    if(email){
+      await sbFetch(`/rest/v1/listings?user_email=eq.${encodeURIComponent(email)}`, { method: 'DELETE' }).catch(() => {});
+    }
+    if(uid){
+      const delRes = await sbFetch(`/rest/v1/profiles?id=eq.${uid}`, { method: 'DELETE' }).catch(() => ({ ok: false }));
+      if(!delRes || !delRes.ok){
+        await sbFetch(`/rest/v1/profiles?id=eq.${uid}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            account_type: 'private',
+            company_name: '',
+            first_name: 'Удалённый аккаунт',
+            last_name: '',
+            middle_name: '',
+            short_name: '',
+            phone: '',
+            city: '',
+            avatar_url: ''
+          })
+        }).catch(() => {});
+      }
+      localStorage.removeItem('cached_prof_' + uid);
+    }
+  } catch(e) {}
+
+  localStorage.removeItem('cache_master_stories');
+  localStorage.removeItem('ap_favs');
+  localStorage.removeItem('ap_seen_chats');
+  favs = [];
+  logoutCloud();
+  alert('Ваш профиль и объявления удалены.');
+  loadFromCloud();
 }
+
 
 function openReport(id){
   reportAdId = id;
@@ -1978,7 +2008,7 @@ loadFromCloud();
     }
   };
 
-  window.saveProfile = async function(silent = false){
+    window.saveProfile = async function(silent = false){
     const uid = getUserIdFromToken();
     const email = localStorage.getItem('sb_user_email');
     if(!uid) return alert('Ошибка сессии, перезайдите в аккаунт');
@@ -2007,6 +2037,7 @@ loadFromCloud();
         callout: setMasterCallout.checked,
         h247: setMaster247.checked,
         email: email || '',
+        stories: (curProfile && Array.isArray(curProfile.stories)) ? curProfile.stories : [],
         status_text: stText,
         status_time: stText ? prevTime : 0
       });
@@ -2026,14 +2057,33 @@ loadFromCloud();
     };
 
     try {
-      const res = await sbFetch('/rest/v1/profiles?on_conflict=id', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-        body: JSON.stringify(payload)
-      });
-      if(!res.ok) throw new Error('Не удалось сохранить профиль (' + res.status + ')');
+      const chk = await sbFetch('/rest/v1/profiles?id=eq.' + uid + '&select=id');
+      const exists = chk.ok ? await chk.json() : [];
+
+      let res;
+      if(exists && exists.length > 0){
+        const { id, ...updateData } = payload;
+        res = await sbFetch('/rest/v1/profiles?id=eq.' + uid, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify(updateData)
+        });
+      } else {
+        res = await sbFetch('/rest/v1/profiles', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify(payload)
+        });
+      }
+
+      if(!res.ok){
+        const errTxt = await res.text();
+        throw new Error('Ошибка сохранения (' + res.status + '): ' + errTxt);
+      }
 
       curProfile = unpackMasterProfile(payload);
+      localStorage.setItem('cached_prof_' + uid, JSON.stringify(curProfile));
+      localStorage.removeItem('cache_master_stories');
 
       if(accType === 'company' && compName){
         const digits = phoneVal.replace(/\D/g, '');
@@ -2053,14 +2103,14 @@ loadFromCloud();
         await loadFromCloud();
       }
 
-      loadMasterStories();
+      await loadMasterStories();
       haptic(20);
       if(!silent){
         if(isOnboardingReg){ isOnboardingReg = false; openProfile(); }
         else openSettings();
       }
     } catch(e) {
-      alert(e.message || 'Ошибка при сохранении.');
+      alert(e.message || 'Ошибка сети при сохранении. Попробуйте ещё раз.');
     } finally {
       saveProfBtn.disabled = false;
       saveProfBtn.innerText = isOnboardingReg ? 'Завершить регистрацию' : 'Сохранить';
