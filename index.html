@@ -2247,38 +2247,25 @@ loadFromCloud();
       } catch(e){}
     });
   };
-    const stModal = document.createElement('div');
+      const stModal = document.createElement('div');
   stModal.id = 'addStatusSheet';
   stModal.onclick = (e) => { if(e.target === stModal) stModal.style.display = 'none'; };
   stModal.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;align-items:flex-end;justify-content:center;';
-  stModal.innerHTML = `
-    <div style="background:var(--bg);color:var(--txt);width:100%;max-width:480px;max-height:85vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <b style="font-size:17px;">Мои статусы (до 15 на 24 ч.)</b>
-        <button onclick="document.getElementById('addStatusSheet').style.display='none'" style="border:none;background:var(--fill);color:var(--txt);width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;">✕</button>
-      </div>
-      <div id="stChoiceStep" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <label style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;background:var(--fill);border-radius:16px;cursor:pointer;font-weight:600;font-size:14px;">
-          <span style="font-size:28px;">📷</span>
-          <span>Фото / Камера</span>
-          <input type="file" accept="image/*" style="display:none" onchange="handleMasterPhotoStatus(this)">
-        </label>
-        <button onclick="document.getElementById('stChoiceStep').style.display='none';document.getElementById('stTextStep').style.display='block';" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;background:var(--fill);border:none;color:var(--txt);border-radius:16px;cursor:pointer;font-weight:600;font-size:14px;">
-          <span style="font-size:28px;">✏️</span>
-          <span>Текстовый статус</span>
-        </button>
-      </div>
-      <div id="stTextStep" style="display:none;">
-        <textarea id="stQuickText" class="inp" rows="3" maxlength="120" placeholder="Например: Свободен сегодня на диагностику! Заезжайте" style="font-family:inherit;resize:none;"></textarea>
-        <button id="stPubBtn" class="sbtn" onclick="publishMasterStatus(document.getElementById('stQuickText').value, '')">Опубликовать статус</button>
-      </div>
-      <div id="stUploadHint" style="display:none;text-align:center;padding:14px;font-weight:600;">Загружаем фото...</div>
-      <div id="stMyListWrap" style="margin-top:16px;"></div>
-    </div>
-  `;
+  stModal.innerHTML = `<div style="background:var(--bg);color:var(--txt);width:100%;max-width:480px;max-height:85vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:20px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><b style="font-size:17px;">Мои статусы (до 15 на 24 ч.)</b><button onclick="document.getElementById('addStatusSheet').style.display='none'" style="border:none;background:var(--fill);color:var(--txt);width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;">✕</button></div><div id="stChoiceStep" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><label style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;background:var(--fill);border-radius:16px;cursor:pointer;font-weight:600;font-size:14px;"><span style="font-size:28px;">📷</span><span>Фото / Камера</span><input type="file" accept="image/*" style="display:none" onchange="handleMasterPhotoStatus(this)"></label><button onclick="document.getElementById('stChoiceStep').style.display='none';document.getElementById('stTextStep').style.display='block';" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;background:var(--fill);border:none;color:var(--txt);border-radius:16px;cursor:pointer;font-weight:600;font-size:14px;"><span style="font-size:28px;">✏️</span><span>Текстовый статус</span></button></div><div id="stTextStep" style="display:none;"><textarea id="stQuickText" class="inp" rows="3" maxlength="120" placeholder="Например: Свободен сегодня на диагностику! Заезжайте" style="font-family:inherit;resize:none;"></textarea><button id="stPubBtn" class="sbtn" onclick="publishMasterStatus(document.getElementById('stQuickText').value, '')">Опубликовать статус</button></div><div id="stUploadHint" style="display:none;text-align:center;padding:14px;font-weight:600;">Загружаем фото...</div><div id="stMyListWrap" style="margin-top:16px;"></div></div>`;
   document.body.appendChild(stModal);
 
+  function getSafeMyMasterProfile(){
+    const uid = typeof getUserIdFromToken === 'function' ? getUserIdFromToken() : null;
+    if(curProfile && curProfile.account_type === 'master') return curProfile;
+    if(uid && Array.isArray(allMastersCache)){
+      const found = allMastersCache.find(m => String(m.id) === String(uid));
+      if(found) return found;
+    }
+    return curProfile || null;
+  }
+
   function getFreshStoriesList(p){
+    if(!p || typeof p !== 'object') return new Array();
     const now = Date.now();
     if(Array.isArray(p.stories)){
       return p.stories.filter(s => s && s.time && (now - s.time < 86400000));
@@ -2300,24 +2287,17 @@ loadFromCloud();
 
   function renderMyActiveStoriesList(){
     const wrap = document.getElementById('stMyListWrap');
-    if(!wrap || !curProfile) return;
-    const list = getFreshStoriesList(curProfile);
+    const me = getSafeMyMasterProfile();
+    if(!wrap || !me){
+      if(wrap) wrap.innerHTML = '';
+      return;
+    }
+    const list = getFreshStoriesList(me);
     if(!list.length){
       wrap.innerHTML = '';
       return;
     }
-    wrap.innerHTML = `
-      <div style="font-size:13px;font-weight:700;opacity:0.7;margin-bottom:8px;">Активные статусы (${list.length} из 15):</div>
-      ${list.map((s, idx) => `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--fill);border-radius:12px;margin-bottom:6px;">
-          <div style="display:flex;align-items:center;gap:8px;overflow:hidden;">
-            ${s.img ? `<img src="${esc(s.img)}" style="width:36px;height:36px;border-radius:8px;object-fit:cover;flex-shrink:0;">` : `<span style="font-size:20px;">💬</span>`}
-            <div style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.text || 'Фото')}</div>
-          </div>
-          <button onclick="deleteMasterStoryByIndex(${idx})" style="border:none;background:rgba(239,68,68,0.16);color:#ef4444;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;">Удалить</button>
-        </div>
-      `).join('')}
-    `;
+    wrap.innerHTML = `<div style="font-size:13px;font-weight:700;opacity:0.7;margin-bottom:8px;">Активные статусы (${list.length} из 15):</div>` + list.map((s, idx) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--fill);border-radius:12px;margin-bottom:6px;"><div style="display:flex;align-items:center;gap:8px;overflow:hidden;">${s.img ? `<img src="${esc(s.img)}" style="width:36px;height:36px;border-radius:8px;object-fit:cover;flex-shrink:0;">` : `<span style="font-size:20px;">💬</span>`}<div style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.text || 'Фото')}</div></div><button onclick="deleteMasterStoryByIndex(${idx})" style="border:none;background:rgba(239,68,68,0.16);color:#ef4444;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;">Удалить</button></div>`).join('');
   }
 
   window.handleMasterPhotoStatus = async function(inp){
@@ -2333,7 +2313,7 @@ loadFromCloud();
         headers: { 'Content-Type': file.type || 'image/jpeg', 'x-upsert': 'true' },
         body: file
       });
-      if(!upRes.ok) throw new Error('Не удалось загрузить фото');
+      if(!upRes.ok) throw new Error('Не удалось загрузить фото (' + upRes.status + ')');
       const photoUrl = SB_URL + '/storage/v1/object/public/media/' + path;
       const caption = prompt('Подпись к фото (необязательно):') || 'Фото из бокса';
       await publishMasterStatus(caption, photoUrl);
@@ -2343,19 +2323,30 @@ loadFromCloud();
     }
     inp.value = '';
   };
-
   async function saveStoriesArrayToDb(storiesArr){
-    const uid = getUserIdFromToken();
-    const email = localStorage.getItem('sb_user_email');
-    if(!uid || !curProfile) return alert('Войдите в аккаунт мастера');
+    const uid = typeof getUserIdFromToken === 'function' ? getUserIdFromToken() : null;
+    const email = localStorage.getItem('sb_user_email') || '';
+    if(!uid) return alert('Войдите в аккаунт мастера');
+
+    let me = getSafeMyMasterProfile();
+    if(!me){
+      try {
+        const pRes = await fetch(SB_URL + '/rest/v1/profiles?id=eq.' + uid, { headers: { 'apikey': SB_KEY } });
+        if(pRes.ok){
+          const pData = await pRes.json();
+          if(Array.isArray(pData) && pData.length) me = unpackMasterProfile(pData.at(0));
+        }
+      } catch(e){}
+    }
+    if(!me) me = {};
 
     const latest = storiesArr.length ? storiesArr.at(-1) : null;
     const newComp = 'MASTER|' + JSON.stringify({
-      spec: curProfile.master_spec || '',
-      cars: curProfile.master_cars || '',
-      callout: !!curProfile.master_callout,
-      h247: !!curProfile.master_247,
-      email: email || '',
+      spec: me.master_spec || '',
+      cars: me.master_cars || '',
+      callout: !!me.master_callout,
+      h247: !!me.master_247,
+      email: email || me.master_email || '',
       stories: storiesArr,
       status_text: latest ? latest.text : '',
       status_img: latest ? latest.img : '',
@@ -2368,16 +2359,17 @@ loadFromCloud();
       body: JSON.stringify({ company_name: newComp })
     });
     if(res.ok){
-      curProfile.stories = storiesArr;
-      curProfile.status_text = latest ? latest.text : '';
-      curProfile.status_img = latest ? latest.img : '';
-      curProfile.status_time = latest ? latest.time : 0;
+      me.stories = storiesArr;
+      me.status_text = latest ? latest.text : '';
+      me.status_img = latest ? latest.img : '';
+      me.status_time = latest ? latest.time : 0;
+      curProfile = me;
       localStorage.removeItem('cache_master_stories');
       haptic(20);
       loadMasterStories();
       return true;
     } else {
-      alert('Ошибка сохранения статуса');
+      alert('Ошибка сохранения статуса (' + res.status + ')');
       return false;
     }
   }
@@ -2385,7 +2377,8 @@ loadFromCloud();
   window.publishMasterStatus = async function(text, imgUrl){
     const cleanText = (text || '').trim();
     if(!cleanText && !imgUrl) return alert('Напишите текст статуса');
-    const current = getFreshStoriesList(curProfile);
+    const me = getSafeMyMasterProfile();
+    const current = getFreshStoriesList(me);
     if(current.length >= 15) return alert('Максимум 15 статусов за 24 часа. Удалите старый, чтобы добавить новый.');
     current.push({ text: cleanText, img: imgUrl || '', time: Date.now() });
     const ok = await saveStoriesArrayToDb(current);
@@ -2393,7 +2386,8 @@ loadFromCloud();
   };
 
   window.deleteMasterStoryByIndex = async function(idx){
-    const current = getFreshStoriesList(curProfile);
+    const me = getSafeMyMasterProfile();
+    const current = getFreshStoriesList(me);
     current.splice(idx, 1);
     const ok = await saveStoriesArrayToDb(current);
     if(ok) renderMyActiveStoriesList();
@@ -2401,7 +2395,7 @@ loadFromCloud();
 
   const origUnpack2 = window.unpackMasterProfile;
   window.unpackMasterProfile = function(p){
-    const res = origUnpack2(p);
+    const res = origUnpack2 ? origUnpack2(p) : p;
     if(p && p.company_name && p.company_name.startsWith('MASTER|')){
       try {
         const m = JSON.parse(p.company_name.slice(7));
@@ -2419,38 +2413,35 @@ loadFromCloud();
       const res = await fetch(SB_URL + '/rest/v1/profiles?select=*', { headers: { 'apikey': SB_KEY } });
       if(res.ok){
         const list = await res.json();
-        allMastersCache = list.map(unpackMasterProfile).filter(x => x.account_type === 'master');
+        allMastersCache = list.map(unpackMasterProfile).filter(x => x && x.account_type === 'master');
       }
     } catch(e){}
 
     const uid = typeof getUserIdFromToken === 'function' ? getUserIdFromToken() : null;
     if(uid){
       const meInCache = allMastersCache.find(m => String(m.id) === String(uid));
-      if(meInCache && curProfile){
-        curProfile.stories = meInCache.stories;
-        curProfile.status_text = meInCache.status_text;
-        curProfile.status_img = meInCache.status_img;
-        curProfile.status_time = meInCache.status_time;
+      if(meInCache){
+        if(!curProfile) curProfile = meInCache;
+        else {
+          curProfile.stories = meInCache.stories;
+          curProfile.status_text = meInCache.status_text;
+          curProfile.status_img = meInCache.status_img;
+          curProfile.status_time = meInCache.status_time;
+        }
       }
     }
 
     const isMaster = (curProfile && curProfile.account_type === 'master') || (uid && allMastersCache.some(m => String(m.id) === String(uid)));
     let html = '';
     if(isMaster){
-      html += `
-        <div class="str" style="flex:0 0 82px" onclick="openAddMasterStatus()">
-          <div class="sring" style="background:linear-gradient(135deg,#10b981,#3b82f6)">
-            <div class="sin" style="font-size:24px;font-weight:700;">+</div>
-          </div>
-          <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Мой статус</div>
-        </div>`;
+      html += `<div class="str" style="flex:0 0 82px" onclick="openAddMasterStatus()"><div class="sring" style="background:linear-gradient(135deg,#10b981,#3b82f6)"><div class="sin" style="font-size:24px;font-weight:700;">+</div></div><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Мой статус</div></div>`;
     }
 
     const activeMasters = allMastersCache.filter(m => getFreshStoriesList(m).length > 0);
     html += activeMasters.map(m => {
       const name = m.short_name || m.first_name || 'Мастер';
       const ava = renderAvaHTML(m, name);
-       return `<div class="str" style="flex:0 0 82px" onclick="openMasterStory('${esc(m.id)}')"><div class="sring" style="background:linear-gradient(135deg,#f59e0b,#ef4444,#8b5cf6)"><div class="sin" style="overflow:hidden;padding:0">${ava}</div></div><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(name)}</div></div>`;
+      return `<div class="str" style="flex:0 0 82px" onclick="openMasterStory('${esc(m.id)}')"><div class="sring" style="background:linear-gradient(135deg,#f59e0b,#ef4444,#8b5cf6)"><div class="sin" style="overflow:hidden;padding:0">${ava}</div></div><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(name)}</div></div>`;
     }).join('');
 
     row.innerHTML = html;
@@ -2535,4 +2526,3 @@ loadFromCloud();
 </script>
 </body>
 </html>
-
