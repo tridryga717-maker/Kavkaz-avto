@@ -2397,6 +2397,44 @@ loadFromCloud();
       if(mdl) mdl.style.display = 'none';
     }, 5000);
   };
+  // === УСКОРЕНИЕ И ПЛАВНОСТЬ IOS ===
+  const uxStyle = document.createElement('style');
+  uxStyle.textContent = `
+    .str, .sbtn, .card, .cat, .bnav > div, button {
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.16s ease !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .str:active, .sbtn:active, .card:active, .cat:active, .bnav > div:active, button:active {
+      transform: scale(0.95) !important;
+      opacity: 0.85;
+    }
+    @keyframes iosSlideUp {
+      from { transform: translateY(100%); opacity: 0.5; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes iosFadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    #bookMasterMdl > div, #addStatusSheet > div {
+      animation: iosSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #storyViewMdl {
+      animation: iosFadeIn 0.22s ease-out;
+    }
+  `;
+  document.head.appendChild(uxStyle);
+
+  const cachedStoriesHtml = localStorage.getItem('cache_master_stories');
+  const rowInit = document.getElementById('masterStoriesRow');
+  if(rowInit && cachedStoriesHtml) rowInit.innerHTML = cachedStoriesHtml;
+
+  const origLoadStoriesCache = window.loadMasterStories;
+  window.loadMasterStories = async function(){
+    await origLoadStoriesCache();
+    const r = document.getElementById('masterStoriesRow');
+    if(r && r.innerHTML) localStorage.setItem('cache_master_stories', r.innerHTML);
+  };
 
   loadMasterStories();
 })();
