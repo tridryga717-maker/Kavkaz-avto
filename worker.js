@@ -1,14 +1,14 @@
 export default {
   async fetch(request) {
+    const corsHeaders = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+      "Access-Control-Allow-Headers": "Authorization, apikey, Content-Type, Prefer, x-client-info, Range",
+      "Access-Control-Expose-Headers": "Content-Range, Range"
+    };
+
     if (request.method === "OPTIONS") {
-      return new Response(null, {
-        status: 204,
-        headers: {
-          "Access-Control-Allow-Origin": "*",
-          "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
-          "Access-Control-Allow-Headers": "*"
-        }
-      });
+      return new Response(null, { status: 204, headers: corsHeaders });
     }
 
     const url = new URL(request.url);
@@ -25,9 +25,7 @@ export default {
     });
 
     const respHeaders = new Headers(response.headers);
-    respHeaders.set("Access-Control-Allow-Origin", "*");
-    respHeaders.set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
-    respHeaders.set("Access-Control-Allow-Headers", "*");
+    Object.entries(corsHeaders).forEach(([k, v]) => respHeaders.set(k, v));
 
     return new Response(response.body, {
       status: response.status,
