@@ -869,12 +869,13 @@ async function sendEmailOtp(){
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 12000);
   try {
-    const res = await fetch(SB_URL + '/auth/v1/otp', {
+        const res = await fetch(SB_URL.replace(/\s+/g, '') + '/auth/v1/otp', {
       method: 'POST',
       signal: ctrl.signal,
-      headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+      headers: { 'apikey': SB_KEY.trim(), 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, create_user: true })
     });
+
     const data = await res.json();
     if(!res.ok) throw new Error(data.msg || data.error_description || 'Ошибка отправки кода');
     authHint.innerText = 'Код отправлен на ' + email + '. Проверьте «Входящие» или «Спам».';
@@ -894,11 +895,12 @@ async function verifyEmailOtp(){
   if(token.length < 6) return alert('Введите 6-значный код из письма');
   btnVerifyCode.disabled = true; btnVerifyCode.innerText = 'Проверяем код...';
   try {
-    const res = await fetch(SB_URL + '/auth/v1/verify', {
+        const res = await fetch(SB_URL.replace(/\s+/g, '') + '/auth/v1/verify', {
       method: 'POST',
-      headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+      headers: { 'apikey': SB_KEY.trim(), 'Content-Type': 'application/json' },
       body: JSON.stringify({ email, token, type: 'email' })
     });
+
     const data = await res.json();
     if(!res.ok) throw new Error(data.error_description || data.msg || 'Неверный или просроченный код');
     localStorage.setItem('sb_access_token', data.access_token);
