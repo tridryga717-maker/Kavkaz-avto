@@ -644,26 +644,38 @@ async function sbFetch(path, opts = {}){
   const cleanUrl = SB_URL.replace(/\s+/g, '');
   const headers = { 'apikey': SB_KEY.trim(), ...(opts.headers || {}) };
   if(token) headers['Authorization'] = 'Bearer ' + token;
-  let res = await fetch(cleanUrl + path, { ...opts, headers });
 
-  if(res.status === 401 && localStorage.getItem('sb_refresh_token')){
-    const rRes = await fetch(SB_URL + '/auth/v1/token?grant_type=refresh_token', {
-      method: 'POST',
-      headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refresh_token: localStorage.getItem('sb_refresh_token') })
-    });
-    if(rRes.ok){
-      const rData = await rRes.json();
-      localStorage.setItem('sb_access_token', rData.access_token);
-      localStorage.setItem('sb_refresh_token', rData.refresh_token);
-      headers['Authorization'] = 'Bearer ' + rData.access_token;
-      res = await fetch(SB_URL + path, { ...opts, headers });
-    } else {
-      logoutCloud();
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12000);
+
+  try {
+    let res = await fetch(cleanUrl + path, { ...opts, headers, signal: ctrl.signal });
+
+    if(res.status === 401 && localStorage.getItem('sb_refresh_token')){
+      const rRes = await fetch(cleanUrl + '/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST',
+        headers: { 'apikey': SB_KEY.trim(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: localStorage.getItem('sb_refresh_token') })
+      });
+      if(rRes.ok){
+        const rData = await rRes.json();
+        localStorage.setItem('sb_access_token', rData.access_token);
+        localStorage.setItem('sb_refresh_token', rData.refresh_token);
+        headers['Authorization'] = 'Bearer ' + rData.access_token;
+        res = await fetch(cleanUrl + path, { ...opts, headers });
+      } else {
+        logoutCloud();
+      }
     }
+    return res;
+  } catch(e) {
+    if(e.name === 'AbortError') throw new Error('Сервер не ответил за 12 сек. Проверьте сеть или VPN.');
+    throw new Error('Сбой сети (Load failed). Домен workers.dev недоступен в текущей сети.');
+  } finally {
+    clearTimeout(timer);
   }
-  return res;
 }
+
 
 async function openAdd(keepEdit = false){
   if(needAuth()) return;
@@ -1153,15 +1165,21 @@ async function saveProfile(silent = false){
 
   let dbAccType = accType;
   let dbCompName = compName;
-  if(accType === 'master'){
+    if(accType === 'master'){
     dbAccType = 'private';
     dbCompName = 'MASTER|' + JSON.stringify({
       spec: setMasterSpec.value.trim(),
       cars: setMasterCars.value.trim(),
       callout: setMasterCallout.checked,
-      h247: setMaster247.checked
+      h247: setMaster247.checked,
+      email: email || '',
+      stories: (curProfile && Array.isArray(curProfile.stories)) ? curProfile.stories : [],
+      status_text: (curProfile && curProfile.status_text) || '',
+      status_img: (curProfile && curProfile.status_img) || '',
+      status_time: (curProfile && curProfile.status_time) || 0
     });
   }
+
 
   const payload = {
     id: uid,
@@ -2008,114 +2026,7 @@ loadFromCloud();
     }
   };
 
-    window.saveProfile = async function(silent = false){
-    const uid = getUserIdFromToken();
-    const email = localStorage.getItem('sb_user_email');
-    if(!uid) return alert('Ошибка сессии, перезайдите в аккаунт');
-    saveProfBtn.disabled = true;
-    saveProfBtn.innerText = 'Сохраняем...';
-
-    const compName = setCompName.value.trim();
-    const phoneVal = setPhone.value.trim();
-    const cityVal = setCity.value.trim();
-
-    if(accType === 'company' && !compName){
-      saveProfBtn.disabled = false;
-      saveProfBtn.innerText = isOnboardingReg ? 'Завершить регистрацию' : 'Сохранить';
-      return alert('Укажите название вашего автомагазина');
-    }
-
-    let dbAccType = accType;
-    let dbCompName = compName;
-    if(accType === 'master'){
-      dbAccType = 'private';
-      const stText = (document.getElementById('setMasterStatus')?.value || '').trim();
-      const prevTime = (curProfile && curProfile.status_text === stText) ? (curProfile.status_time || Date.now()) : Date.now();
-      dbCompName = 'MASTER|' + JSON.stringify({
-        spec: setMasterSpec.value.trim(),
-        cars: setMasterCars.value.trim(),
-        callout: setMasterCallout.checked,
-        h247: setMaster247.checked,
-        email: email || '',
-        stories: (curProfile && Array.isArray(curProfile.stories)) ? curProfile.stories : [],
-        status_text: stText,
-        status_time: stText ? prevTime : 0
-      });
-    }
-
-    const payload = {
-      id: uid,
-      account_type: dbAccType,
-      company_name: dbCompName,
-      first_name: setFirstName.value.trim(),
-      last_name: setLastName.value.trim(),
-      middle_name: setMidName.value.trim(),
-      short_name: setShort.value.trim(),
-      phone: phoneVal,
-      city: cityVal,
-      avatar_url: tempAvaUrl || (curProfile && curProfile.avatar_url) || ''
-    };
-
-    try {
-      const chk = await sbFetch('/rest/v1/profiles?id=eq.' + uid + '&select=id');
-      const exists = chk.ok ? await chk.json() : [];
-
-      let res;
-      if(exists && exists.length > 0){
-        const { id, ...updateData } = payload;
-        res = await sbFetch('/rest/v1/profiles?id=eq.' + uid, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-          body: JSON.stringify(updateData)
-        });
-      } else {
-        res = await sbFetch('/rest/v1/profiles', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-          body: JSON.stringify(payload)
-        });
-      }
-
-      if(!res.ok){
-        const errTxt = await res.text();
-        throw new Error('Ошибка сохранения (' + res.status + '): ' + errTxt);
-      }
-
-      curProfile = unpackMasterProfile(payload);
-      localStorage.setItem('cached_prof_' + uid, JSON.stringify(curProfile));
-      localStorage.removeItem('cache_master_stories');
-
-      if(accType === 'company' && compName){
-        const digits = phoneVal.replace(/\D/g, '');
-        const cleanPhone = digits.length === 10 ? '7' + digits : (digits.replace(/^8/, '7') || '79000000000');
-        const existingShop = db.find(x => x.type === 'shop' && x.user_email === email);
-        if(!existingShop){
-          await sbFetch('/rest/v1/listings', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-            body: JSON.stringify({
-              type: 'shop', title: compName, spec: 'Магазин автозапчастей',
-              price: 0, shop_city: cityVal || 'Серноводск', phone: cleanPhone,
-              media_url: payload.avatar_url || null, user_email: email
-            })
-          });
-        }
-        await loadFromCloud();
-      }
-
-      await loadMasterStories();
-      haptic(20);
-      if(!silent){
-        if(isOnboardingReg){ isOnboardingReg = false; openProfile(); }
-        else openSettings();
-      }
-    } catch(e) {
-      alert(e.message || 'Ошибка сети при сохранении. Попробуйте ещё раз.');
-    } finally {
-      saveProfBtn.disabled = false;
-      saveProfBtn.innerText = isOnboardingReg ? 'Завершить регистрацию' : 'Сохранить';
-    }
-  };
+    
 
   window.loadMasterStories = async function(){
     const row = document.getElementById('masterStoriesRow');
@@ -2155,7 +2066,7 @@ loadFromCloud();
     document.getElementById('svText').innerText = m.status_text;
 
     const waPhone = cleanWaPhone(m.phone);
-    document.getElementById('svWaBtn').href = `https://wa.me{waPhone}?text=${encodeURIComponent('Здравствуйте! Увидел ваш статус в АвтоПоиск Кавказ: «' + m.status_text + '»')}`;
+    document.getElementById('svWaBtn').href = `https://wa.me/{waPhone}?text=${encodeURIComponent('Здравствуйте! Увидел ваш статус в АвтоПоиск Кавказ: «' + m.status_text + '»')}`;
     document.getElementById('svBookBtn').onclick = () => {
       document.getElementById('storyViewMdl').style.display = 'none';
       openMasterBookingModal(m);
@@ -2249,10 +2160,10 @@ loadFromCloud();
       if(!targetEmail && cleanMPhone){
         alert('Этот мастер ещё не обновил профиль для внутреннего чата. Сейчас откроем WhatsApp для отправки заявки напрямую.');
         const waText = encodeURIComponent(`Здравствуйте! Заявка на ремонт с АвтоПоиск Кавказ:\nАвто: ${car}\nПроблема: ${problem}\nЖелаемый день: ${desired}`);
-        window.open(`https://wa.me{cleanMPhone}?text=${waText}`, '_blank');
+        window.open(`https://wa.me/{cleanMPhone}?text=${waText}`, '_blank');
       } else if(cleanMPhone && confirm('Заявка отправлена мастеру в чат приложения! Продублировать её сразу в WhatsApp мастера?')){
         const waText = encodeURIComponent(`Здравствуйте! Оставил заявку на ремонт в АвтоПоиск Кавказ:\nАвто: ${car}\nПроблема: ${problem}\nЖелаемый день: ${desired}`);
-        window.open(`https://wa.me{cleanMPhone}?text=${waText}`, '_blank');
+        window.open(`https://wa.me/{cleanMPhone}?text=${waText}`, '_blank');
       } else {
         alert('Заявка успешно отправлена! Ответ мастера появится в разделе «Общение».');
       }
